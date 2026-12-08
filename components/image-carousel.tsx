@@ -134,7 +134,7 @@ export default function ImageCarousel({
 
       {/* Bottom Editorial Control Bar */}
       <div className="absolute bottom-8 inset-x-0 z-20 pointer-events-none">
-        <div className="max-w-[1360px] mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="max-w-340 mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Monospace Slide Counter */}
           <div className="font-mono text-xs tracking-[0.08em] uppercase text-[#F7F5F0]/80">
             <span className="text-[#E5A93C]">
@@ -171,7 +171,7 @@ export default function ImageCarousel({
 
 function SlideOverlay({ image }: { image: CarouselImage }) {
   return (
-    <div className="relative z-10 h-full max-w-[1360px] mx-auto px-6 md:px-12 flex flex-col justify-center text-left">
+    <div className="relative z-10 h-full max-w-340 mx-auto px-6 md:px-12 flex flex-col justify-center text-left">
       <div className="max-w-3xl">
         {image.eyebrow && (
           <p
@@ -184,7 +184,7 @@ function SlideOverlay({ image }: { image: CarouselImage }) {
 
         <h1
           data-swiper-parallax="-240"
-          className="font-serif font-medium text-[#F7F5F0] text-[clamp(42px,6.5vw,92px)] leading-[0.98] tracking-[-0.025em]"
+          className="font-serif font-medium text-[#F7F5F0] text-[clamp(42px,6.5vw,92px)] leading-[0.98] tracking-tight"
         >
           {image.title}
         </h1>
