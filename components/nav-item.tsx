@@ -1,13 +1,10 @@
 import { NavItem as Item } from "@/types/types";
 import Link from "next/link";
 
-export default function NavItem(navItem: Item) {
+export default function NavItem({ href, label }: Omit<Item, "key">) {
   return (
-    <Link 
-      key={navItem.key}
-      href={navItem.href} 
-    >
-      {navItem.lable}
+    <Link href={href}>
+      {label}
     </Link>
-)
+  );
 }

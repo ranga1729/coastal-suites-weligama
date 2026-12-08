@@ -1,5 +1,5 @@
 export type NavItem = {
   key: string,
-  lable: string,
+  label: string,
   href: string,
 }

@@ -1,7 +1,6 @@
 import { NavItems } from "@/data/data"
 import logo from "@/public/logo/logo.jpeg"
 import Image from "next/image"
-import Link from "next/link"
 import NavItem from "./nav-item"
 
 export default function Header() {
@@ -19,7 +18,7 @@ export default function Header() {
                   <NavItem 
                     key={item.key}
                     href={item.href}
-                    lable={item.lable} 
+                    label={item.label} 
                   />
                 )
               })
