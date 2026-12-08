@@ -2,7 +2,7 @@ import Hero from "@/components/hero";
 
 export default function Home() {
   return (
-    <main className="w-full min-h-screen bg-[#EFE8DA] text-[#0B222E]">
+    <main className="w-full bg-(--bg-canvas) text-(--text-primary)">
       <Hero />
     </main>
   );

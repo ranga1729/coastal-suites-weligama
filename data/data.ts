@@ -1,6 +1,6 @@
 import { CarouselImage, NavItem } from "@/types/types";
 
-export const NavItems:NavItem[] = [
+export const NavItems: NavItem[] = [
   {
     key: "gallery",
     label: "Gallery",
@@ -15,12 +15,12 @@ export const NavItems:NavItem[] = [
     key: "blog",
     label: "Blog",
     href: "/blog",
-  }
-]
+  },
+];
 
 export const CarouselImages: CarouselImage[] = [
   {
-    src: "/carousel-images/hero-1.jpg",
+    src: "/carousel-images/slide_1.jpg",
     alt: "Weligama Bay coastline at golden hour",
     eyebrow: "5.9750° N, 80.4297° E · WELIGAMA BAY",
     title: "Where the southern swell meets quiet coastal living",

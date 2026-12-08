@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -12,6 +12,7 @@ import {
   Parallax,
   EffectCreative,
 } from "swiper/modules";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CarouselImage } from "@/types/types";
 
 import "swiper/css";
@@ -24,16 +25,14 @@ type ImageCarouselProps = {
   autoplay?: boolean;
 };
 
+const emptySubscribe = () => () => {};
+
 export default function ImageCarousel({
   images,
   autoplay = true,
 }: ImageCarouselProps) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!images || images.length === 0) return null;
 
@@ -41,23 +40,28 @@ export default function ImageCarousel({
   if (!mounted) {
     const first = images[0];
     return (
-      <div className="relative w-full h-full bg-[#0F3547] overflow-hidden">
+      <div className="relative h-full min-h-svh w-full overflow-hidden bg-(--bg-subtle)">
         <Image
           src={first.src}
           alt={first.alt}
           fill
           priority
           sizes="100vw"
-          className="object-cover scale-105"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-[#0B222E]/45" />
+        <div
+          className="absolute inset-0"
+          style={{ backgroundColor: "rgba(24, 23, 21, 0.28)" }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[rgba(24,23,21,0.35)] to-transparent" aria-hidden="true" />
         <SlideOverlay image={first} />
       </div>
     );
   }
 
   return (
-    <div className="relative w-full h-full bg-[#0F3547] overflow-hidden select-none">
+    <div className="relative h-full min-h-svh w-full overflow-hidden bg-(--bg-subtle) select-none">
       <Swiper
         modules={[
           Navigation,
@@ -75,14 +79,14 @@ export default function ImageCarousel({
         creativeEffect={{
           limitProgress: 2,
           prev: {
-            shadow: true,
-            translate: ["-28%", 0, -120],
-            scale: 0.94,
-            opacity: 0.45,
+            shadow: false,
+            translate: ["-24%", 0, -1],
+            scale: 0.96,
+            opacity: 0.55,
           },
           next: {
             translate: ["100%", 0, 0],
-            scale: 1.04,
+            scale: 1.03,
           },
         }}
         keyboard={{ enabled: true }}
@@ -101,14 +105,14 @@ export default function ImageCarousel({
           clickable: true,
         }}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        className="w-full h-full super-flow-swiper"
+        className="super-flow-swiper h-full w-full"
       >
         {images.map((image, index) => (
           <SwiperSlide key={`${image.src}-${index}`} className="overflow-hidden">
-            <div className="relative w-full h-full overflow-hidden">
-              {/* Parallax Image Layer */}
+            <div className="relative h-full min-h-svh w-full overflow-hidden">
+              {/* Parallax image layer */}
               <div
-                className="absolute inset-0 w-full h-full"
+                className="absolute inset-0 h-full w-full"
                 data-swiper-parallax="22%"
                 data-swiper-parallax-scale="1.08"
               >
@@ -122,45 +126,50 @@ export default function ImageCarousel({
                 />
               </div>
 
-              {/* Deep Ocean Atmospheric Veil for text contrast */}
-              <div className="absolute inset-0 bg-[#0B222E]/45" />
+              {/* DESIGN.md: subtle translucent scrim for full-bleed hero legibility */}
+              <div
+                className="absolute inset-0"
+                style={{ backgroundColor: "rgba(24, 23, 21, 0.28)" }}
+                aria-hidden="true"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-[rgba(24,23,21,0.40)] to-transparent"
+                aria-hidden="true"
+              />
 
-              {/* Editorial Content Layer */}
               <SlideOverlay image={image} />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
 
-      {/* Bottom Editorial Control Bar */}
-      <div className="absolute bottom-8 inset-x-0 z-20 pointer-events-none">
-        <div className="max-w-340 mx-auto px-6 md:px-12 flex items-center justify-between">
-          {/* Monospace Slide Counter */}
-          <div className="font-mono text-xs tracking-[0.08em] uppercase text-[#F7F5F0]/80">
-            <span className="text-[#E5A93C]">
+      {/* Bottom editorial control bar */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-7 pt-16 sm:pb-8">
+        <div className="mx-auto flex w-full max-w-7xl items-end justify-between gap-4 px-5 md:px-8">
+          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCFBF7]/80">
+            <span className="text-(--accent-primary)">
               {String(activeIndex + 1).padStart(2, "0")}
             </span>{" "}
-            / {String(images.length).padStart(2, "0")}
+            <span className="text-[#FCFBF7]/45">/</span>{" "}
+            {String(images.length).padStart(2, "0")}
           </div>
 
-          {/* Pagination Bullets */}
           <div className="hero-pagination pointer-events-auto flex items-center gap-2.5" />
 
-          {/* Minimalist Prev / Next Arrows */}
-          <div className="pointer-events-auto flex items-center gap-3">
+          <div className="pointer-events-auto hidden items-center gap-3 sm:flex">
             <button
               type="button"
               aria-label="Previous slide"
-              className="hero-prev h-11 w-11 rounded-full border border-[#F7F5F0]/30 text-[#F7F5F0] flex items-center justify-center transition-colors hover:border-[#E5A93C] hover:text-[#E5A93C] cursor-pointer"
+              className="hero-prev inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 text-[#FCFBF7] transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.08)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
             >
-              ←
+              <ArrowLeft className="size-4" aria-hidden="true" />
             </button>
             <button
               type="button"
               aria-label="Next slide"
-              className="hero-next h-11 w-11 rounded-full border border-[#F7F5F0]/30 text-[#F7F5F0] flex items-center justify-center transition-colors hover:border-[#E5A93C] hover:text-[#E5A93C] cursor-pointer"
+              className="hero-next inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 text-[#FCFBF7] transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.08)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
             >
-              →
+              <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -171,44 +180,46 @@ export default function ImageCarousel({
 
 function SlideOverlay({ image }: { image: CarouselImage }) {
   return (
-    <div className="relative z-10 h-full max-w-340 mx-auto px-6 md:px-12 flex flex-col justify-center text-left">
-      <div className="max-w-3xl">
-        {image.eyebrow && (
-          <p
-            data-swiper-parallax="-120"
-            className="font-mono text-xs md:text-[13px] tracking-[0.08em] uppercase text-[#E5A93C] mb-5"
-          >
-            {image.eyebrow}
-          </p>
-        )}
-
-        <h1
-          data-swiper-parallax="-240"
-          className="font-serif font-medium text-[#F7F5F0] text-[clamp(42px,6.5vw,92px)] leading-[0.98] tracking-tight"
-        >
-          {image.title}
-        </h1>
-
-        {image.subtitle && (
-          <p
-            data-swiper-parallax="-320"
-            className="mt-6 text-base md:text-xl text-[#F7F5F0]/80 max-w-xl leading-relaxed"
-          >
-            {image.subtitle}
-          </p>
-        )}
-
-        {image.ctaLabel && image.ctaHref && (
-          <div data-swiper-parallax="-380" className="mt-9">
-            <Link
-              href={image.ctaHref}
-              className="inline-flex items-center gap-2 rounded-full bg-[#E5A93C] px-7 py-3.5 text-[15px] font-medium text-[#0B222E] transition-colors hover:bg-[#F0BE59]"
+    <div className="relative z-10 flex h-full min-h-svh w-full items-end">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-28 pt-28 md:px-8 md:pb-32 md:pt-32">
+        <div className="max-w-3xl">
+          {image.eyebrow && (
+            <p
+              data-swiper-parallax="-120"
+              className="mb-5 font-mono text-[11px] uppercase tracking-[0.16em] text-(--accent-primary) md:text-xs"
             >
-              {image.ctaLabel}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        )}
+              {image.eyebrow}
+            </p>
+          )}
+
+          <h1
+            data-swiper-parallax="-240"
+            className="font-serif text-[clamp(2.5rem,7vw,5.75rem)] font-medium leading-[0.96] tracking-tight text-[#FCFBF7] text-balance"
+          >
+            {image.title}
+          </h1>
+
+          {image.subtitle && (
+            <p
+              data-swiper-parallax="-320"
+              className="mt-6 max-w-xl text-base leading-relaxed text-[#FCFBF7]/82 md:text-lg"
+            >
+              {image.subtitle}
+            </p>
+          )}
+
+          {image.ctaLabel && image.ctaHref && (
+            <div data-swiper-parallax="-380" className="mt-9">
+              <Link
+                href={image.ctaHref}
+                className="inline-flex items-center gap-2 rounded-full bg-(--accent-primary) px-7 py-3.5 text-[15px] font-medium text-(--text-primary) transition-colors duration-200 hover:bg-(--accent-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+              >
+                {image.ctaLabel}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

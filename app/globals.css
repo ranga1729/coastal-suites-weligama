@@ -9,7 +9,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-heading: var(--font-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,38 +50,54 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* Coastal Suites design tokens (see DESIGN.md) */
+  --bg-canvas: #FCFBF7;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4EFE4;
+  --border-hairline: #E6DFD1;
+  --text-primary: #181715;
+  --text-secondary: #57534A;
+  --text-muted: #8A8377;
+  --accent-primary: #F2B84B;
+  --accent-hover: #D99B26;
+  --accent-tint: #FDF4DC;
+  --accent-botanical: #3E6359;
+  --accent-botanical-bg: #EBF1EE;
+  --font-serif: "Iowan Old Style", "Palatino Nova", "Book Antiqua", Georgia, "Times New Roman", serif;
+
+  /* shadcn/ui semantic mapping */
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--accent-primary);
+  --primary-foreground: var(--text-primary);
+  --secondary: var(--bg-subtle);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-subtle);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--accent-tint);
+  --accent-foreground: var(--text-primary);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --border: var(--border-hairline);
+  --input: var(--border-hairline);
+  --ring: var(--accent-primary);
+  --chart-1: var(--accent-primary);
+  --chart-2: var(--accent-botanical);
+  --chart-3: #D99B26;
+  --chart-4: #8A8377;
+  --chart-5: #57534A;
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: var(--bg-canvas);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--accent-primary);
+  --sidebar-primary-foreground: var(--text-primary);
+  --sidebar-accent: var(--bg-subtle);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--border-hairline);
+  --sidebar-ring: var(--accent-primary);
 }
 
 .dark {
@@ -139,17 +156,27 @@
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-/* Custom pill pagination indicators */
+/* Hero carousel pagination (kept legible over photography) */
 .hero-pagination .swiper-pagination-bullet {
   width: 8px;
   height: 8px;
   border-radius: 9999px;
-  background: rgba(247, 245, 240, 0.4);
+  background: rgba(252, 251, 247, 0.45);
   opacity: 1;
-  transition: all 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 400ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms ease;
+}
+
+.hero-pagination .swiper-pagination-bullet:hover {
+  background: rgba(252, 251, 247, 0.75);
 }
 
 .hero-pagination .swiper-pagination-bullet-active {
   width: 28px;
-  background: #e5a93c;
+  background: var(--accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pagination .swiper-pagination-bullet {
+    transition: none;
+  }
 }

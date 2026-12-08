@@ -16,12 +16,14 @@
 - `public/` — static assets (`public/carousel-images/`, `public/logo/`). `@/*` path alias maps to the repo root (`tsconfig.json`).
 
 ## Design & content sources of truth
-- `DESIGN.md` is the brand/design reference ("Sunlit Coastal Sanctuary" palette, contrast rules, component styling). Prefer it over ad-hoc colors.
-- Current implementation is partially transitional: `app/globals.css` still uses default shadcn oklch tokens and `components/hero.tsx`/`components/image-carousel.tsx` use an older dark-ocean palette; `components/header.tsx` and `components/footer.tsx` still contain placeholder `border-red-500` debug styling. Reconcile new UI work with `DESIGN.md`, not with these placeholders.
+- `DESIGN.md` is the brand/design reference ("Sunlit Coastal Sanctuary"). Prefer it over ad-hoc colors.
+- Design tokens are defined as CSS variables in `app/globals.css` (`--bg-canvas`, `--text-primary`, `--accent-primary`, etc.) and mapped to shadcn semantic vars (`--background`, `--primary`, etc.). Use these tokens (e.g. `bg-[var(--bg-canvas)]`, `text-[var(--text-primary)]`) instead of hard-coded hex values.
+- `app/layout.tsx` loads Inter (`--font-sans`) and Geist Mono (`--font-geist-mono`); `--font-serif` is a system-serif stack defined in `app/globals.css` (used for hero/display headings via `font-serif`).
 - Repo-local skills live in `.opencode/skills/` (design/brand/ui-styling/ui-ux-pro-max etc.); use them when a task matches.
 
 ## Gotchas
 - `next.config.ts` enables `cacheComponents: true`, `partialPrefetching: true`, and a Turbopack rule mapping `*.css` to `@tailwindcss/turbopack` (Tailwind v4). Keep config changes consistent with this setup.
 - `components/image-carousel.tsx` is a client component with an SSR/static fallback for the first slide; preserve a no-runtime-error first render (it guards on mount / missing images).
-- Asset names must match `data/data.ts` exactly. Current mismatch: data references `/carousel-images/hero-1.jpg` but `public/carousel-images/` contains `slide_1.jpg`, `slide_2.jpg`, `slide_3.jpg`.
+- Hero is full-viewport (`min-h-svh`) and sits under a fixed `Header`. Header is transparent at top (over hero) and becomes frosted/scrimmed on scroll or hover; mobile nav uses `components/ui/sheet.tsx`. Keep this behavior when editing header/hero.
+- Asset names in `data/data.ts` must match files in `public/` exactly (hero slides: `/carousel-images/slide_1.jpg`..`slide_3.jpg`).
 - `README.md` is the default create-next-app template; do not treat it as product/spec documentation.
