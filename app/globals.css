@@ -131,3 +131,25 @@
     @apply font-sans;
   }
 }
+
+/* Super Flow kinetic easing */
+.super-flow-swiper .swiper-wrapper,
+.super-flow-swiper .swiper-slide,
+.super-flow-swiper [data-swiper-parallax] {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Custom pill pagination indicators */
+.hero-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(247, 245, 240, 0.4);
+  opacity: 1;
+  transition: all 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-pagination .swiper-pagination-bullet-active {
+  width: 28px;
+  background: #e5a93c;
+}
