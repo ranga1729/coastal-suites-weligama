@@ -2,15 +2,15 @@ import { BedType, CarouselImage, NavItem } from "@/types/types";
 import { VillaSuite } from "@/types/types";
 
 export const NavItems: NavItem[] = [
+    {
+    key: "about",
+    label: "About Us",
+    href: "/#about",
+  },
   {
     key: "gallery",
     label: "Gallery",
-    href: "/gallery",
-  },
-  {
-    key: "about",
-    label: "About",
-    href: "/about",
+    href: "/#gallery",
   },
   {
     key: "blog",
