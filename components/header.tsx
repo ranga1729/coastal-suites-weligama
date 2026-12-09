@@ -53,17 +53,16 @@ export default function Header() {
           >
             <Image
               src={logo}
-              alt="Coastal Suites logo"
+              alt="Coastal Suites Weligama logo"
               fill
               sizes="40px"
               className="object-cover"
-              priority
             />
           </span>
           <span className="hidden sm:block">
             <span
               className={cn(
-                "block font-serif text-lg leading-none tracking-tight transition-colors duration-300",
+                "block font-sans font-semibold text-lg leading-none tracking-tight transition-colors duration-300",
                 solid ? "text-(--text-primary)" : "text-[#FCFBF7]",
               )}
             >
@@ -71,7 +70,7 @@ export default function Header() {
             </span>
             <span
               className={cn(
-                "mt-1 block font-mono text-[10px] uppercase tracking-[0.18em] transition-colors duration-300",
+                "mt-1 block font-mono font-semibold text-[10px] uppercase tracking-[0.18em] transition-colors duration-300",
                 solid ? "text-(--text-muted)" : "text-[#FCFBF7]/75",
               )}
             >
