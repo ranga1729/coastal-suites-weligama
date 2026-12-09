@@ -62,7 +62,7 @@ export const CarouselImages: CarouselImage[] = [
 export const VILLA_SUITES: VillaSuite[] = [
   {
     id: "room-1",
-    code: "ROOM 1",
+    code: "SUITE 1",
     name: "West Garden Room",
     level: "Ground Level",
     levelPosition: "Outer Wing",
@@ -98,7 +98,7 @@ export const VILLA_SUITES: VillaSuite[] = [
   },
   {
     id: "room-2",
-    code: "ROOM 2",
+    code: "SUITE 2",
     name: "Center Sanctuary Room",
     level: "Ground Level",
     levelPosition: "Middle Wing",
@@ -134,7 +134,7 @@ export const VILLA_SUITES: VillaSuite[] = [
   },
   {
     id: "room-3",
-    code: "ROOM 3",
+    code: "SUITE 3",
     name: "East Garden Room",
     level: "Ground Level",
     levelPosition: "Outer Wing",

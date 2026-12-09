@@ -24,6 +24,10 @@ export default function VillaFloorplan() {
     setActiveSuiteId(id);
   };
 
+  const suite01Active = isHighlighted("room-1");
+  const suite02Active = isHighlighted("room-2");
+  const suite03Active = isHighlighted("room-3");
+
   return (
     <div className="rounded-2xl border border-[#E6DFD1] bg-white p-6 md:p-8">
       {/* Top Control Header */}
@@ -36,8 +40,8 @@ export default function VillaFloorplan() {
             Three Independent Suites, Zero Shared Hallways
           </h3>
           <p className="mt-1 text-sm text-[#57534A]">
-            Hover or tap any suite on the villa plan to inspect room size,
-            amenities, and private garden access.
+            Hover or tap any suite on the villa plan to inspect interior layout,
+            private entrances, and shared garden access.
           </p>
         </div>
 
@@ -74,13 +78,13 @@ export default function VillaFloorplan() {
 
       {/* Main Blueprint + Live Inspector Grid */}
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-        {/* Left 7 Cols: Custom 2.5D Interactive SVG Blueprint */}
+        {/* Left 7 Cols: Accurate 2.5D Interactive SVG Blueprint */}
         <div className="lg:col-span-7 flex flex-col justify-between rounded-xl border border-[#E6DFD1] bg-[#FCFBF7] p-3 md:p-4">
           <svg
-            viewBox="0 0 760 460"
+            viewBox="0 0 820 482"
             className="w-full h-auto select-none overflow-visible"
             role="img"
-            aria-label="Interactive architectural floor plan of Coastal Suites Weligama showing three separate suites with private external entrances facing a shared tropical garden"
+            aria-label="Interactive architectural floor plan of Coastal Suites Weligama showing three private suites with front entrance doors, rear door windows opening to a shared tropical garden, and two outdoor mini-kitchens"
           >
             <defs>
               {/* Subtle architectural grid pattern */}
@@ -117,283 +121,387 @@ export default function VillaFloorplan() {
               </filter>
             </defs>
 
-            {/* Plot Background & Grid */}
+            {/* Outer Property Boundary & Grid */}
             <rect
-              x="8"
-              y="8"
-              width="744"
-              height="444"
+              x="10"
+              y="10"
+              width="800"
+              height="462"
               rx="16"
               fill="#F4EFE4"
               stroke="#E6DFD1"
               strokeWidth="1.5"
             />
             <rect
-              x="8"
-              y="8"
-              width="744"
-              height="444"
+              x="10"
+              y="10"
+              width="800"
+              height="462"
               rx="16"
               fill="url(#villa-grid)"
             />
 
-            {/* Rear Tropical Greenery Perimeter */}
-            <g opacity="0.85">
-              <circle cx="52" cy="40" r="16" fill="#EBF1EE" stroke="#3E6359" strokeWidth="1" />
-              <circle cx="195" cy="36" r="13" fill="#EBF1EE" stroke="#3E6359" strokeWidth="1" />
-              <circle cx="380" cy="34" r="15" fill="#EBF1EE" stroke="#3E6359" strokeWidth="1" />
-              <circle cx="565" cy="36" r="13" fill="#EBF1EE" stroke="#3E6359" strokeWidth="1" />
-              <circle cx="708" cy="40" r="16" fill="#EBF1EE" stroke="#3E6359" strokeWidth="1" />
-              <text
-                x="380"
-                y="40"
-                textAnchor="middle"
-                fill="#3E6359"
-                fontSize="10"
-                fontFamily="monospace"
-                letterSpacing="1.5"
-              >
-                QUIET RESIDENTIAL GARDEN PERIMETER
-              </text>
-            </g>
-
-            {/* Stationary 2.5D Foundation Slabs (creates depth when rooms lift) */}
-            <rect x="48" y="76" width="212" height="190" rx="10" fill="#E6DFD1" />
-            <rect x="268" y="76" width="224" height="190" rx="10" fill="#E6DFD1" />
-            <rect x="500" y="76" width="212" height="190" rx="10" fill="#E6DFD1" />
-
-            {/* ================= SUITE 01 (WEST WING) ================= */}
-            <RoomGroup
-              id="suite-01"
-              active={isHighlighted("room-1")}
-              onSelect={() => handleSelectSuite("room-1")}
-              x={48}
-              y={68}
-              width={212}
-              height={190}
-              code="SUITE 01"
-              subtitle="24 SQM · MINI-KITCHEN"
-              hasKitchen={true}
-            />
-
-            {/* ================= SUITE 02 (CENTER 22 SQM) ================= */}
-            <RoomGroup
-              id="suite-02"
-              active={isHighlighted("room-2")}
-              onSelect={() => handleSelectSuite("room-2")}
-              x={268}
-              y={68}
-              width={224}
-              height={190}
-              code="SUITE 02"
-              subtitle="22 SQM · SLEEP SANCTUARY"
-              hasKitchen={false}
-            />
-
-            {/* ================= SUITE 03 (EAST WING) ================= */}
-            <RoomGroup
-              id="suite-03"
-              active={isHighlighted("room-3")}
-              onSelect={() => handleSelectSuite("room-3")}
-              x={500}
-              y={68}
-              width={212}
-              height={190}
-              code="SUITE 03"
-              subtitle="24 SQM · MINI-KITCHEN"
-              hasKitchen={true}
-            />
-
-            {/* Solid Acoustic Dividing Walls (No Interconnecting Doors) */}
+            {/* ================= TOP: SHARED GARDEN SPACE & OUTDOOR MINI-KITCHENS ================= */}
             <g>
-              <rect x="261" y="66" width="6" height="196" rx="2" fill="#181715" />
-              <rect x="493" y="66" width="6" height="196" rx="2" fill="#181715" />
-
-              {/* Callout Pills Highlighting Separation */}
-              <g transform="translate(264, 158)">
-                <rect
-                  x="-34"
-                  y="-11"
-                  width="68"
-                  height="22"
-                  rx="11"
-                  fill="#181715"
-                />
-                <text
-                  x="0"
-                  y="3"
-                  textAnchor="middle"
-                  fill="#FCFBF7"
-                  fontSize="8.5"
-                  fontFamily="monospace"
-                  fontWeight="600"
-                >
-                  SOLID WALL
-                </text>
-              </g>
-
-              <g transform="translate(496, 158)">
-                <rect
-                  x="-34"
-                  y="-11"
-                  width="68"
-                  height="22"
-                  rx="11"
-                  fill="#181715"
-                />
-                <text
-                  x="0"
-                  y="3"
-                  textAnchor="middle"
-                  fill="#FCFBF7"
-                  fontSize="8.5"
-                  fontFamily="monospace"
-                  fontWeight="600"
-                >
-                  SOLID WALL
-                </text>
-              </g>
-            </g>
-
-            {/* ================= SHARED TROPICAL GARDEN & WALKWAY ================= */}
-            <g>
-              {/* Garden Lawn Area */}
               <rect
-                x="48"
-                y="296"
-                width="664"
-                height="86"
-                rx="12"
+                x="36"
+                y="24"
+                width="748"
+                height="94"
+                rx="14"
                 fill="#EBF1EE"
                 stroke="#3E6359"
-                strokeWidth="1"
+                strokeWidth="1.1"
                 strokeDasharray="4 4"
               />
 
-              {/* Three Private Entry Arrows from Garden */}
-              {[154, 380, 606].map((centerX, idx) => (
-                <g key={centerX}>
-                  <line
-                    x1={centerX}
-                    y1="296"
-                    x2={centerX}
-                    y2="269"
-                    stroke="#3E6359"
-                    strokeWidth="2"
-                  />
-                  <polygon
-                    points={`${centerX},263 ${centerX - 5},272 ${centerX + 5},272`}
-                    fill="#3E6359"
-                  />
-                  <rect
-                    x={centerX - 46}
-                    y="304"
-                    width="92"
-                    height="18"
-                    rx="9"
-                    fill="#FFFFFF"
-                    stroke="#3E6359"
-                    strokeWidth="0.8"
-                  />
-                  <text
-                    x={centerX}
-                    y="316"
-                    textAnchor="middle"
-                    fill="#3E6359"
-                    fontSize="8.5"
-                    fontFamily="monospace"
-                    fontWeight="600"
-                  >
-                    PRIVATE ENTRY 0{idx + 1}
-                  </text>
-                </g>
-              ))}
+              {/* Left Outdoor Mini-Kitchen (Behind Suite 01) */}
+              <g
+                onClick={() => handleSelectSuite("room-1")}
+                className="cursor-pointer"
+              >
+                <rect
+                  x="46"
+                  y="33"
+                  width="74"
+                  height="76"
+                  rx="8"
+                  fill={suite01Active ? "#FDF4DC" : "#FFFFFF"}
+                  stroke={suite01Active ? "#D99B26" : "#3E6359"}
+                  strokeWidth={suite01Active ? 1.8 : 1}
+                />
+                {/* Two Burner Rings + Prep Sink Line Art */}
+                <circle
+                  cx="67"
+                  cy="51"
+                  r="5.5"
+                  fill="none"
+                  stroke="#3E6359"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="84"
+                  cy="51"
+                  r="5.5"
+                  fill="none"
+                  stroke="#3E6359"
+                  strokeWidth="1"
+                />
+                <rect
+                  x="95"
+                  y="45"
+                  width="14"
+                  height="12"
+                  rx="2"
+                  fill="none"
+                  stroke="#3E6359"
+                  strokeWidth="0.9"
+                />
+                <text
+                  x="83"
+                  y="75"
+                  textAnchor="middle"
+                  fill="#181715"
+                  fontSize="7.2"
+                  fontFamily="monospace"
+                  fontWeight="700"
+                >
+                  OUTDOOR
+                </text>
+                <text
+                  x="83"
+                  y="85"
+                  textAnchor="middle"
+                  fill="#3E6359"
+                  fontSize="6.8"
+                  fontFamily="monospace"
+                  fontWeight="600"
+                >
+                  MINI-KITCHEN
+                </text>
+                <text
+                  x="83"
+                  y="98"
+                  textAnchor="middle"
+                  fill="#8A8377"
+                  fontSize="6.5"
+                  fontFamily="monospace"
+                >
+                  SUITE 01
+                </text>
+              </g>
 
-              {/* Botanical Foliage Clusters */}
-              <circle cx="80" cy="354" r="14" fill="#3E6359" fillOpacity="0.16" />
-              <circle cx="94" cy="360" r="10" fill="#3E6359" fillOpacity="0.24" />
-              <circle cx="680" cy="354" r="14" fill="#3E6359" fillOpacity="0.16" />
-              <circle cx="666" cy="360" r="10" fill="#3E6359" fillOpacity="0.24" />
+              {/* Right Outdoor Mini-Kitchen (Behind Suite 03) */}
+              <g
+                onClick={() => handleSelectSuite("room-3")}
+                className="cursor-pointer"
+              >
+                <rect
+                  x="700"
+                  y="33"
+                  width="74"
+                  height="76"
+                  rx="8"
+                  fill={suite03Active ? "#FDF4DC" : "#FFFFFF"}
+                  stroke={suite03Active ? "#D99B26" : "#3E6359"}
+                  strokeWidth={suite03Active ? 1.8 : 1}
+                />
+                {/* Prep Sink + Two Burner Rings Line Art */}
+                <rect
+                  x="711"
+                  y="45"
+                  width="14"
+                  height="12"
+                  rx="2"
+                  fill="none"
+                  stroke="#3E6359"
+                  strokeWidth="0.9"
+                />
+                <circle
+                  cx="736"
+                  cy="51"
+                  r="5.5"
+                  fill="none"
+                  stroke="#3E6359"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="753"
+                  cy="51"
+                  r="5.5"
+                  fill="none"
+                  stroke="#3E6359"
+                  strokeWidth="1"
+                />
+                <text
+                  x="737"
+                  y="75"
+                  textAnchor="middle"
+                  fill="#181715"
+                  fontSize="7.2"
+                  fontFamily="monospace"
+                  fontWeight="700"
+                >
+                  OUTDOOR
+                </text>
+                <text
+                  x="737"
+                  y="85"
+                  textAnchor="middle"
+                  fill="#3E6359"
+                  fontSize="6.8"
+                  fontFamily="monospace"
+                  fontWeight="600"
+                >
+                  MINI-KITCHEN
+                </text>
+                <text
+                  x="737"
+                  y="98"
+                  textAnchor="middle"
+                  fill="#8A8377"
+                  fontSize="6.5"
+                  fontFamily="monospace"
+                >
+                  SUITE 03
+                </text>
+              </g>
 
+              {/* Tropical Foliage Clusters */}
+              <circle cx="154" cy="54" r="14" fill="#3E6359" fillOpacity="0.14" />
+              <circle cx="168" cy="62" r="9" fill="#3E6359" fillOpacity="0.22" />
+              <circle cx="666" cy="54" r="14" fill="#3E6359" fillOpacity="0.14" />
+              <circle cx="652" cy="62" r="9" fill="#3E6359" fillOpacity="0.22" />
+
+              {/* Center Garden Title */}
               <text
-                x="380"
-                y="354"
+                x="410"
+                y="65"
                 textAnchor="middle"
                 fill="#3E6359"
-                fontSize="11"
+                fontSize="11.5"
                 fontFamily="monospace"
-                fontWeight="600"
+                fontWeight="700"
                 letterSpacing="1.8"
               >
-                SHARED TROPICAL GARDEN GROUNDS
+                SHARED GARDEN SPACE
               </text>
               <text
-                x="380"
-                y="370"
+                x="410"
+                y="82"
                 textAnchor="middle"
                 fill="#57534A"
-                fontSize="10"
+                fontSize="9.5"
               >
-                Open-air garden access · Zero shared indoor corridors
+                Direct rear access via each suite&apos;s Door Window · Outdoor dining &amp; greenery
               </text>
             </g>
 
+            {/* Stationary 2.5D Foundation Slabs (Creates depth when rooms lift) */}
+            <rect x="36" y="145" width="238" height="226" rx="10" fill="#E6DFD1" />
+            <rect x="284" y="145" width="252" height="226" rx="10" fill="#E6DFD1" />
+            <rect x="546" y="145" width="238" height="226" rx="10" fill="#E6DFD1" />
+
+            {/* ================= SUITE 01 (WEST WING - RIGHT EN-SUITE) ================= */}
+            <SuiteRoomGroup
+              id="suite-01"
+              variant="standard"
+              active={suite01Active}
+              onSelect={() => handleSelectSuite("room-1")}
+              x={36}
+              y={138}
+              width={238}
+              height={226}
+              code="SUITE 01"
+              subtitle="25 SQM"
+            />
+
+            {/* ================= SUITE 02 (CENTER 22 SQM - MIRRORED LEFT EN-SUITE) ================= */}
+            <SuiteRoomGroup
+              id="suite-02"
+              variant="mirrored"
+              active={suite02Active}
+              onSelect={() => handleSelectSuite("room-2")}
+              x={284}
+              y={138}
+              width={252}
+              height={226}
+              code="SUITE 02"
+              subtitle="22 SQM"
+            />
+
+            {/* ================= SUITE 03 (EAST WING - RIGHT EN-SUITE) ================= */}
+            <SuiteRoomGroup
+              id="suite-03"
+              variant="standard"
+              active={suite03Active}
+              onSelect={() => handleSelectSuite("room-3")}
+              x={546}
+              y={138}
+              width={238}
+              height={226}
+              code="SUITE 03"
+              subtitle="20 SQM"
+            />
+
+            {/* Solid Acoustic Dividing Walls (Zero Interconnecting Doors) */}
+            <g>
+              <rect x="275" y="136" width="6" height="230" rx="2" fill="#181715" />
+              <rect x="539" y="136" width="6" height="230" rx="2" fill="#181715" />
+            </g>
+
+            {/* ================= FRONT PRIVATE ENTRANCE DOORS (BOTTOM) ================= */}
+            <g>
+              {[
+                { centerX: 70, label: "ENTRANCE 01", suiteId: "room-1" as SuiteId },
+                { centerX: 376, label: "ENTRANCE 02", suiteId: "room-2" as SuiteId },
+                { centerX: 580, label: "ENTRANCE 03", suiteId: "room-3" as SuiteId },
+              ].map((entry) => {
+                const active = isHighlighted(entry.suiteId);
+                return (
+                  <g
+                    key={entry.label}
+                    onClick={() => handleSelectSuite(entry.suiteId)}
+                    className="cursor-pointer"
+                  >
+                    <line
+                      x1={entry.centerX}
+                      y1="395"
+                      x2={entry.centerX}
+                      y2="373"
+                      stroke={active ? "#D99B26" : "#3E6359"}
+                      strokeWidth="1.8"
+                    />
+                    <polygon
+                      points={`${entry.centerX},367 ${entry.centerX - 4.5},375 ${entry.centerX + 4.5},375`}
+                      fill={active ? "#D99B26" : "#3E6359"}
+                    />
+                    <rect
+                      x={entry.centerX - 42}
+                      y="395"
+                      width="84"
+                      height="18"
+                      rx="9"
+                      fill={active ? "#FDF4DC" : "#FFFFFF"}
+                      stroke={active ? "#D99B26" : "#3E6359"}
+                      strokeWidth="0.9"
+                    />
+                    <text
+                      x={entry.centerX}
+                      y="407"
+                      textAnchor="middle"
+                      fill="#181715"
+                      fontSize="7.8"
+                      fontFamily="monospace"
+                      fontWeight="600"
+                    >
+                      {entry.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+
             {/* ================= BEACH PROXIMITY COMPASS BAR ================= */}
-            <g transform="translate(48, 398)">
+            <g transform="translate(36, 424)">
               <rect
                 x="0"
                 y="0"
-                width="664"
-                height="38"
-                rx="19"
+                width="748"
+                height="36"
+                rx="18"
                 fill="#FFFFFF"
                 stroke="#E6DFD1"
                 strokeWidth="1.2"
               />
-              <circle cx="24" cy="19" r="11" fill="#FDF4DC" />
+              <circle cx="22" cy="18" r="10.5" fill="#FDF4DC" />
               <text
-                x="24"
-                y="23"
+                x="22"
+                y="22"
                 textAnchor="middle"
                 fill="#181715"
-                fontSize="12"
+                fontSize="11.5"
                 fontWeight="700"
               >
                 ←
               </text>
               <text
-                x="44"
-                y="23"
+                x="42"
+                y="22"
                 fill="#181715"
-                fontSize="11"
+                fontSize="10.5"
                 fontFamily="monospace"
                 fontWeight="600"
               >
-                500M FLAT WALK (~6 MIN) TO WELIGAMA BEACH & SURF BREAK
+                500M FLAT WALK (~6 MIN) TO WELIGAMA BEACH &amp; SURF BREAK
               </text>
               <text
-                x="646"
-                y="23"
+                x="730"
+                y="22"
                 textAnchor="end"
                 fill="#8A8377"
-                fontSize="10"
+                fontSize="9.5"
                 fontFamily="monospace"
               >
-                TOWN & CAFES →
+                TOWN &amp; CAFES →
               </text>
             </g>
           </svg>
 
           {/* Compact Legend Bar under SVG */}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-[#57534A]">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-3 w-3 rounded-sm border border-[#F2B84B] bg-[#FDF4DC]" />
                 Selected Suite
               </span>
               <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-4 rounded-xs bg-[#3E6359]" />
+                Door Window / Entrance
+              </span>
+              <span className="inline-flex items-center gap-1.5">
                 <span className="h-3 w-1.5 rounded-xs bg-[#181715]" />
-                Solid Non-Connecting Wall
+                Solid Wall
               </span>
             </div>
             <span className="font-mono text-[11px] text-[#8A8377]">
@@ -420,7 +528,8 @@ export default function VillaFloorplan() {
               </h4>
               <p className="mt-1 text-sm text-[#57534A]">
                 Ideal for groups of friends or families wanting exclusive use
-                of all three independent suites and the garden grounds.
+                of all three independent suites, the shared garden, and both
+                outdoor mini-kitchens.
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-2.5 border-y border-[#E6DFD1] py-4 text-center">
@@ -448,13 +557,22 @@ export default function VillaFloorplan() {
                 <li className="flex items-start gap-2">
                   <span className="text-[#3E6359] font-bold">✓</span>
                   <span>
-                    Includes <strong className="text-[#181715]">2 suites with mini-kitchens</strong> (Suites 01 & 03) plus the <strong className="text-[#181715]">22 sqm center suite</strong> (Suite 02).
+                    Includes{" "}
+                    <strong className="text-[#181715]">
+                      2 outdoor mini-kitchens in the garden
+                    </strong>{" "}
+                    (paired with Suites 01 &amp; 03) plus the{" "}
+                    <strong className="text-[#181715]">
+                      22 sqm center suite
+                    </strong>{" "}
+                    (Suite 02).
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#3E6359] font-bold">✓</span>
                   <span>
-                    Each couple or pair enjoys a separate external door and private AC bedroom.
+                    Each suite has a private front entrance door and a rear Door
+                    Window opening to the garden.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -467,7 +585,7 @@ export default function VillaFloorplan() {
             </div>
           ) : (
             <div>
-              {/* Suite Selector Pills for Quick Mobile Switching */}
+              {/* Suite Selector Pills for Quick Switching */}
               <div className="flex items-center gap-2">
                 {VILLA_SUITES.map((suite) => (
                   <button
@@ -504,19 +622,33 @@ export default function VillaFloorplan() {
                 <div>
                   <p className="font-mono text-[11px] text-[#8A8377]">BED</p>
                   <p className="mt-0.5 text-xs font-semibold text-[#181715]">
-                    {activeSuite.beds.map((bed) => `${bed.quantity} ${bed.type + " Size"}${bed.quantity > 1 ? " Beds" : " Bed"}`).join(", ")}
+                    {activeSuite.beds
+                      .map(
+                        (bed) =>
+                          `${bed.quantity} ${bed.type + " Size"}${
+                            bed.quantity > 1 ? " Beds" : " Bed"
+                          }`
+                      )
+                      .join(", ")}
                   </p>
                 </div>
                 <div className="border-x border-[#E6DFD1]">
                   <p className="font-mono text-[11px] text-[#8A8377]">CLIMATE</p>
                   <p className="mt-0.5 text-xs font-semibold text-[#181715]">
-                    Full AC
+                    Full A/C
                   </p>
                 </div>
                 <div>
                   <p className="font-mono text-[11px] text-[#8A8377]">BATH</p>
                   <p className="mt-0.5 text-xs font-semibold text-[#181715]">
-                    {activeSuite.bathrooms.map((bath) => `${bath.quantity} ${bath.type}${bath.quantity > 1 ? "s" : ""}`).join(", ")}
+                    {activeSuite.bathrooms
+                      .map(
+                        (bath) =>
+                          `${bath.quantity} ${bath.type}${
+                            bath.quantity > 1 ? "s" : ""
+                          }`
+                      )
+                      .join(", ")}
                   </p>
                 </div>
               </div>
@@ -545,7 +677,9 @@ export default function VillaFloorplan() {
 
               <p className="mt-4 text-xs leading-relaxed text-[#57534A]">
                 <span className="text-xs text-[#57534A]">
-                  Cancellation Policy: {activeSuite.cancellationPolicy?.description || "No cancellation policy available."}
+                  Cancellation Policy:{" "}
+                  {activeSuite.cancellationPolicy?.description ||
+                    "No cancellation policy available."}
                 </span>
               </p>
             </div>
@@ -569,9 +703,10 @@ export default function VillaFloorplan() {
   );
 }
 
-/* Individual Interactive 2.5D Room Group inside the SVG */
-function RoomGroup({
+/* Individual Interactive 2.5D Suite Group matching the exact architectural plan */
+function SuiteRoomGroup({
   id,
+  variant,
   active,
   onSelect,
   x,
@@ -580,9 +715,11 @@ function RoomGroup({
   height,
   code,
   subtitle,
-  hasKitchen,
 }: {
   id: string;
+  /** "standard" = Suites 01 & 03 (Right Bathroom, Left Table & Cupboard)
+   *  "mirrored" = Suite 02 (Left Bathroom, Middle Table, Top-Right Cupboard) */
+  variant: "standard" | "mirrored";
   active: boolean;
   onSelect: () => void;
   x: number;
@@ -591,14 +728,45 @@ function RoomGroup({
   height: number;
   code: string;
   subtitle: string;
-  hasKitchen: boolean;
 }) {
-  const bathWidth = 72;
-  const bathHeight = 58;
-  const bedWidth = 84;
-  const bedHeight = 68;
-  const bedX = x + (width - bedWidth) / 2;
-  const bedY = y + 84;
+  const isMirrored = variant === "mirrored";
+  const bathWidth = isMirrored ? 56 : 54;
+
+  // Bathroom X origin (Left for Suite 02, Right for Suites 01 & 03)
+  const bathX = isMirrored ? x : x + width - bathWidth;
+  // Partition wall X coordinate separating Bathroom from Bedroom
+  const partitionX = isMirrored ? x + bathWidth : x + width - bathWidth;
+
+  // Rear Door Window position on top wall (facing Shared Garden)
+  const doorWindowW = 82;
+  const doorWindowX = isMirrored ? x + 106 : x + 48;
+
+  // Front Entrance Door position on bottom wall
+  const entranceDoorW = 36;
+  const entranceDoorX = isMirrored ? x + 74 : x + 16;
+
+  // Table coordinates
+  const tableX = isMirrored ? partitionX + 3 : x + 6;
+  const tableY = isMirrored ? y + 66 : y + 28;
+  const tableW = 24;
+  const tableH = 72;
+
+  // Cupboard coordinates
+  const cupboardW = 42;
+  const cupboardH = 48;
+  const cupboardX = isMirrored ? x + width - cupboardW - 6 : x + 6;
+  const cupboardY = isMirrored ? y + 10 : y + 108;
+
+  // King Bed coordinates (horizontal orientation against right wall / right partition)
+  const bedW = isMirrored ? 108 : 102;
+  const bedH = 60;
+  const bedX = isMirrored
+    ? x + width - bedW - 6
+    : partitionX - bedW - 4;
+  const bedY = isMirrored ? y + 100 : y + 104;
+
+  // Suite label center X inside main floor area
+  const labelCenterX = isMirrored ? x + 166 : x + 114;
 
   return (
     <motion.g
@@ -610,7 +778,7 @@ function RoomGroup({
       filter={active ? "url(#room-lift-shadow)" : undefined}
       className="cursor-pointer"
     >
-      {/* Main Room Shell */}
+      {/* Main Room Outer Shell */}
       <rect
         x={x}
         y={y}
@@ -619,194 +787,285 @@ function RoomGroup({
         rx="10"
         fill={active ? "#FDF4DC" : "#FFFFFF"}
         stroke={active ? "#F2B84B" : "#8A8377"}
-        strokeWidth={active ? 2.5 : 1.4}
+        strokeWidth={active ? 2.4 : 1.4}
       />
 
-      {/* En-Suite Bathroom Zone (Top-Left of Room) */}
+      {/* ================= EN-SUITE BATHROOM ZONE (FULL HEIGHT) ================= */}
       <rect
-        x={x + 8}
-        y={y + 8}
-        width={bathWidth}
-        height={bathHeight}
-        rx="4"
+        x={isMirrored ? bathX + 2 : bathX}
+        y={y + 2}
+        width={bathWidth - 2}
+        height={height - 4}
+        rx="6"
         fill="#FCFBF7"
-        stroke="#E6DFD1"
-        strokeWidth="1.2"
       />
-      {/* Shower & Vanity Line Art */}
+
+      {/* Bathroom Partition Wall with Top Bathroom Door Opening (y+12 to y+46) */}
+      <line
+        x1={partitionX}
+        y1={y}
+        x2={partitionX}
+        y2={y + 12}
+        stroke="#181715"
+        strokeWidth="1.6"
+      />
+      <line
+        x1={partitionX}
+        y1={y + 46}
+        x2={partitionX}
+        y2={y + height}
+        stroke="#181715"
+        strokeWidth="1.6"
+      />
+
+      {/* Bathroom Door Threshold Ticks & Label */}
+      <line
+        x1={partitionX - 4}
+        y1={y + 12}
+        x2={partitionX + 4}
+        y2={y + 12}
+        stroke="#181715"
+        strokeWidth="1.4"
+      />
+      <line
+        x1={partitionX - 4}
+        y1={y + 46}
+        x2={partitionX + 4}
+        y2={y + 46}
+        stroke="#181715"
+        strokeWidth="1.4"
+      />
+      {/* Subtle Door Leaf Line */}
+      <line
+        x1={partitionX}
+        y1={y + 12}
+        x2={isMirrored ? partitionX - 18 : partitionX + 18}
+        y2={y + 38}
+        stroke="#8A8377"
+        strokeWidth="1.1"
+        strokeDasharray="2 2"
+      />
+      <text
+        x={isMirrored ? partitionX + 6 : partitionX - 6}
+        y={y + 28}
+        textAnchor={isMirrored ? "start" : "end"}
+        fill="#57534A"
+        fontSize="6.5"
+        fontFamily="monospace"
+        fontWeight="600"
+      >
+        BATH
+      </text>
+      <text
+        x={isMirrored ? partitionX + 6 : partitionX - 6}
+        y={y + 36}
+        textAnchor={isMirrored ? "start" : "end"}
+        fill="#57534A"
+        fontSize="6.5"
+        fontFamily="monospace"
+        fontWeight="600"
+      >
+        DOOR
+      </text>
+
+      {/* Bathroom Architectural Fixtures (Shower + Vanity + Rotated Label) */}
       <rect
-        x={x + 13}
-        y={y + 13}
-        width="24"
-        height="24"
+        x={bathX + 9}
+        y={y + 62}
+        width={bathWidth - 18}
+        height={34}
         rx="2"
         fill="none"
         stroke="#8A8377"
         strokeWidth="0.9"
       />
       <line
-        x1={x + 13}
-        y1={y + 13}
-        x2={x + 37}
-        y2={y + 37}
+        x1={bathX + 9}
+        y1={y + 62}
+        x2={bathX + bathWidth - 9}
+        y2={y + 96}
         stroke="#8A8377"
         strokeWidth="0.7"
       />
       <circle
-        cx={x + 62}
-        cy={y + 22}
-        r="6"
+        cx={bathX + bathWidth / 2}
+        cy={y + 114}
+        r="7"
         fill="none"
         stroke="#8A8377"
         strokeWidth="0.9"
       />
       <text
-        x={x + 44}
-        y={y + 57}
+        x={bathX + bathWidth / 2}
+        y={y + 168}
         textAnchor="middle"
         fill="#8A8377"
         fontSize="7.5"
         fontFamily="monospace"
+        fontWeight="600"
+        letterSpacing="1"
+        transform={`rotate(90 ${bathX + bathWidth / 2} ${y + 168})`}
       >
-        EN-SUITE
+        BATHROOM
       </text>
 
-      {/* Top-Right Zone: Mini-Kitchen (Suites 01 & 03) OR Fridge/Coffee Nook (Suite 02) */}
-      {hasKitchen ? (
-        <g>
-          <rect
-            x={x + width - 78}
-            y={y + 8}
-            width="70"
-            height="32"
-            rx="4"
-            fill="#EBF1EE"
-            stroke="#3E6359"
-            strokeWidth="0.9"
-          />
-          <circle
-            cx={x + width - 60}
-            cy={y + 21}
-            r="5"
-            fill="none"
-            stroke="#3E6359"
-            strokeWidth="0.9"
-          />
-          <circle
-            cx={x + width - 44}
-            cy={y + 21}
-            r="5"
-            fill="none"
-            stroke="#3E6359"
-            strokeWidth="0.9"
-          />
-          <text
-            x={x + width - 43}
-            y={y + 36}
-            textAnchor="middle"
-            fill="#3E6359"
-            fontSize="7"
-            fontFamily="monospace"
-            fontWeight="600"
-          >
-            MINI-KITCHEN
-          </text>
-        </g>
-      ) : (
-        <g>
-          <rect
-            x={x + width - 78}
-            y={y + 8}
-            width="70"
-            height="32"
-            rx="4"
-            fill="#FCFBF7"
-            stroke="#E6DFD1"
-            strokeWidth="1"
-          />
-          <text
-            x={x + width - 43}
-            y={y + 27}
-            textAnchor="middle"
-            fill="#8A8377"
-            fontSize="7"
-            fontFamily="monospace"
-          >
-            MINI-FRIDGE
-          </text>
-        </g>
-      )}
+      {/* ================= REAR DOOR WINDOW (OPENING TO SHARED GARDEN) ================= */}
+      <g>
+        {/* Clear background break on top wall */}
+        <line
+          x1={doorWindowX}
+          y1={y}
+          x2={doorWindowX + doorWindowW}
+          y2={y}
+          stroke={active ? "#FDF4DC" : "#FFFFFF"}
+          strokeWidth="3.5"
+        />
+        {/* Double-glazed sliding door window rails */}
+        <line
+          x1={doorWindowX}
+          y1={y - 1.5}
+          x2={doorWindowX + doorWindowW}
+          y2={y - 1.5}
+          stroke="#3E6359"
+          strokeWidth="1.6"
+        />
+        <line
+          x1={doorWindowX}
+          y1={y + 1.5}
+          x2={doorWindowX + doorWindowW}
+          y2={y + 1.5}
+          stroke="#3E6359"
+          strokeWidth="1.6"
+        />
+        {/* Jamb Tick Marks */}
+        <line
+          x1={doorWindowX}
+          y1={y - 5}
+          x2={doorWindowX}
+          y2={y + 5}
+          stroke="#181715"
+          strokeWidth="1.5"
+        />
+        <line
+          x1={doorWindowX + doorWindowW}
+          y1={y - 5}
+          x2={doorWindowX + doorWindowW}
+          y2={y + 5}
+          stroke="#181715"
+          strokeWidth="1.5"
+        />
+        <text
+          x={doorWindowX + doorWindowW / 2}
+          y={y + 14}
+          textAnchor="middle"
+          fill="#3E6359"
+          fontSize="6.8"
+          fontFamily="monospace"
+          fontWeight="700"
+        >
+          DOOR WINDOW
+        </text>
+      </g>
 
-      {/* AC Unit Indicator on Upper Wall */}
-      <rect
-        x={x + bathWidth + 14}
-        y={y + 46}
-        width="36"
-        height="8"
-        rx="2"
-        fill="#EBF1EE"
-        stroke="#3E6359"
-        strokeWidth="0.8"
-      />
-      <text
-        x={x + bathWidth + 32}
-        y={y + 64}
-        textAnchor="middle"
-        fill="#3E6359"
-        fontSize="7"
-        fontFamily="monospace"
-      >
-        AC
-      </text>
+      {/* ================= TABLE ================= */}
+      <g>
+        <rect
+          x={tableX}
+          y={tableY}
+          width={tableW}
+          height={tableH}
+          rx="3"
+          fill="#FCFBF7"
+          stroke="#8A8377"
+          strokeWidth="1"
+        />
+        <text
+          x={tableX + tableW / 2}
+          y={tableY + tableH / 2 + 2}
+          textAnchor="middle"
+          fill="#57534A"
+          fontSize="6.8"
+          fontFamily="monospace"
+          fontWeight="600"
+          transform={`rotate(90 ${tableX + tableW / 2} ${tableY + tableH / 2})`}
+        >
+          TABLE
+        </text>
+      </g>
 
-      {/* King-Size Bed Architectural Symbol */}
+      {/* ================= CUPBOARD ================= */}
+      <g>
+        <rect
+          x={cupboardX}
+          y={cupboardY}
+          width={cupboardW}
+          height={cupboardH}
+          rx="5"
+          fill="#FCFBF7"
+          stroke="#8A8377"
+          strokeWidth="1"
+        />
+        <text
+          x={cupboardX + cupboardW / 2}
+          y={cupboardY + cupboardH / 2 + 2.5}
+          textAnchor="middle"
+          fill="#57534A"
+          fontSize="6.3"
+          fontFamily="monospace"
+          fontWeight="600"
+        >
+          CUPBOARD
+        </text>
+      </g>
+
+      {/* ================= KING BED (HORIZONTAL ORIENTATION) ================= */}
       <g>
         <rect
           x={bedX}
           y={bedY}
-          width={bedWidth}
-          height={bedHeight}
+          width={bedW}
+          height={bedH}
           rx="5"
           fill="#FFFFFF"
           stroke={active ? "#D99B26" : "#8A8377"}
           strokeWidth="1.2"
         />
-        {/* Headboard */}
+        {/* Headboard on Right Side (against Bathroom wall or outer wall) */}
         <rect
-          x={bedX}
+          x={bedX + bedW - 8}
           y={bedY}
-          width={bedWidth}
-          height="8"
+          width="8"
+          height={bedH}
           rx="2"
           fill={active ? "#F2B84B" : "#E6DFD1"}
         />
-        {/* Left & Right King Pillows */}
+        {/* Two King Pillows */}
         <rect
-          x={bedX + 10}
-          y={bedY + 13}
-          width="28"
-          height="14"
+          x={bedX + bedW - 24}
+          y={bedY + 7}
+          width="13"
+          height="20"
           rx="3"
           fill="#FCFBF7"
           stroke="#8A8377"
           strokeWidth="0.9"
         />
         <rect
-          x={bedX + bedWidth - 38}
-          y={bedY + 13}
-          width="28"
-          height="14"
+          x={bedX + bedW - 24}
+          y={bedY + bedH - 27}
+          width="13"
+          height="20"
           rx="3"
           fill="#FCFBF7"
           stroke="#8A8377"
           strokeWidth="0.9"
         />
         <text
-          x={x + width / 2}
-          y={bedY + 48}
+          x={bedX + (bedW - 24) / 2}
+          y={bedY + bedH / 2 + 3}
           textAnchor="middle"
           fill="#57534A"
-          fontSize="8.5"
+          fontSize="8"
           fontFamily="monospace"
           fontWeight="600"
         >
@@ -814,38 +1073,66 @@ function RoomGroup({
         </text>
       </g>
 
-      {/* Suite Code & Spec Footer inside Room */}
+      {/* ================= SUITE CODE & SPEC FOOTER ================= */}
       <text
-        x={x + width / 2}
+        x={labelCenterX}
         y={y + height - 22}
         textAnchor="middle"
         fill="#181715"
-        fontSize="12"
+        fontSize="11.5"
         fontWeight="700"
         letterSpacing="0.5"
       >
         {code}
       </text>
       <text
-        x={x + width / 2}
-        y={y + height - 9}
+        x={labelCenterX}
+        y={y + height - 10}
         textAnchor="middle"
         fill="#57534A"
-        fontSize="8"
+        fontSize="7.2"
         fontFamily="monospace"
       >
         {subtitle}
       </text>
 
-      {/* External Garden Door Swing Threshold on Bottom Wall */}
-      <line
-        x1={x + width / 2 - 16}
-        y1={y + height}
-        x2={x + width / 2 + 16}
-        y2={y + height}
-        stroke="#3E6359"
-        strokeWidth="3.5"
-      />
+      {/* ================= FRONT ROOM ENTRANCE DOOR (BOTTOM WALL) ================= */}
+      <g>
+        <line
+          x1={entranceDoorX}
+          y1={y + height}
+          x2={entranceDoorX + entranceDoorW}
+          y2={y + height}
+          stroke={active ? "#D99B26" : "#3E6359"}
+          strokeWidth="3.5"
+        />
+        {/* Door Jamb Ticks */}
+        <line
+          x1={entranceDoorX}
+          y1={y + height - 5}
+          x2={entranceDoorX}
+          y2={y + height + 5}
+          stroke="#181715"
+          strokeWidth="1.5"
+        />
+        <line
+          x1={entranceDoorX + entranceDoorW}
+          y1={y + height - 5}
+          x2={entranceDoorX + entranceDoorW}
+          y2={y + height + 5}
+          stroke="#181715"
+          strokeWidth="1.5"
+        />
+        {/* Inward Door Swing Leaf */}
+        <line
+          x1={entranceDoorX}
+          y1={y + height}
+          x2={entranceDoorX + 24}
+          y2={y + height - 20}
+          stroke="#3E6359"
+          strokeWidth="1.2"
+        />
+      </g>
     </motion.g>
   );
 }
