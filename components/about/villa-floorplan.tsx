@@ -6,6 +6,16 @@ import { VILLA_SUITES } from "@/data/data";
 import { VillaSuite } from "@/types/types";
 import HighlightPill from "./highlight-pill";
 import SuiteRoomGroup from "./suite-room-group";
+import Legend from "./legend";
+import SuiteInspectorCardFullVilla from "./full-villa-inspector-card";
+import SuiteSelector from "./suite-selector";
+import SuiteGeneralInfo from "./suite-general-info";
+import SuiteCoreSpecsRow from "./suite-core-specs-row";
+import SuiteHighlights from "./suite-highlights";
+import CancellationPolicyNote from "./suite-cancellation-policy";
+import SuiteSelectorCardBottom from "./suite-selector-card-bottom";
+import PerSuiteInspectorCard from "./per-suite-inspector-card";
+import SuiteInspectorCard from "./suite-inspector-card";
 
 type SuiteId = VillaSuite["id"];
 
@@ -14,8 +24,7 @@ export default function VillaFloorplan() {
   const [activeSuiteId, setActiveSuiteId] = useState<SuiteId>("room-2");
   const [fullVillaMode, setFullVillaMode] = useState(false);
 
-  const activeSuite =
-    VILLA_SUITES.find((suite) => suite.id === activeSuiteId) ?? VILLA_SUITES[1];
+  const activeSuite = VILLA_SUITES.find((suite) => suite.id === activeSuiteId) ?? VILLA_SUITES[1];
 
   const isHighlighted = (id: SuiteId) =>
     fullVillaMode || activeSuiteId === id;
@@ -490,213 +499,15 @@ export default function VillaFloorplan() {
           </svg>
 
           {/* Compact Legend Bar under SVG */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-2 text-xs text-[#57534A]">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-sm border border-[#F2B84B] bg-[#FDF4DC]" />
-                Selected Suite
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-4 rounded-xs bg-[#3E6359]" />
-                Door Window / Entrance
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-1.5 rounded-xs bg-[#181715]" />
-                Solid Wall
-              </span>
-            </div>
-            <span className="font-mono text-[11px] text-[#8A8377]">
-              TAP OR HOVER ROOMS TO INSPECT
-            </span>
-          </div>
+          <Legend />
         </div>
 
         {/* Right 5 Cols: Live Suite Inspector Card */}
-        <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-[#E6DFD1] bg-[#FCFBF7] p-6">
-          {fullVillaMode ? (
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-[#FDF4DC] px-3 py-1 font-mono text-xs font-semibold text-[#181715]">
-                  ENTIRE PROPERTY BUYOUT
-                </span>
-                <span className="font-mono text-xs text-[#3E6359]">
-                  3 PRIVATE SUITES
-                </span>
-              </div>
-
-              <h4 className="mt-4 text-2xl font-medium text-[#181715]">
-                Full Villa — All 3 Suites
-              </h4>
-              <p className="mt-1 text-sm text-[#57534A]">
-                Ideal for groups of friends or families wanting exclusive use
-                of all three independent suites, the shared garden, and both
-                outdoor mini-kitchens.
-              </p>
-
-              <div className="mt-5 grid grid-cols-3 gap-2.5 border-y border-[#E6DFD1] py-4 text-center">
-                <div>
-                  <p className="font-mono text-xs text-[#8A8377]">CAPACITY</p>
-                  <p className="mt-1 text-sm font-semibold text-[#181715]">
-                    Up to 6 Guests
-                  </p>
-                </div>
-                <div className="border-x border-[#E6DFD1]">
-                  <p className="font-mono text-xs text-[#8A8377]">SLEEPING</p>
-                  <p className="mt-1 text-sm font-semibold text-[#181715]">
-                    3 King Beds
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-xs text-[#8A8377]">BATHS</p>
-                  <p className="mt-1 text-sm font-semibold text-[#181715]">
-                    3 En-Suites
-                  </p>
-                </div>
-              </div>
-
-              <ul className="mt-5 space-y-2.5 text-sm text-[#57534A]">
-                <li className="flex items-start gap-2">
-                  <span className="text-[#3E6359] font-bold">✓</span>
-                  <span>
-                    Includes{" "}
-                    <strong className="text-[#181715]">
-                      2 outdoor mini-kitchens in the garden
-                    </strong>{" "}
-                    (paired with Suites 01 &amp; 03) plus the{" "}
-                    <strong className="text-[#181715]">
-                      22 sqm center suite
-                    </strong>{" "}
-                    (Suite 02).
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#3E6359] font-bold">✓</span>
-                  <span>
-                    Each suite has a private front entrance door and a rear Door
-                    Window opening to the garden.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#3E6359] font-bold">✓</span>
-                  <span>
-                    500m flat walk to Weligama Beach surf breaks and cafes.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          ) : (
-            <div>
-              {/* Suite Selector Pills for Quick Switching */}
-              <div className="flex items-center gap-2">
-                {VILLA_SUITES.map((suite) => (
-                  <button
-                    key={suite.id}
-                    type="button"
-                    onClick={() => handleSelectSuite(suite.id)}
-                    className={`cursor-pointer rounded-full px-3 py-1 font-mono text-xs transition-colors ${
-                      activeSuite.id === suite.id
-                        ? "bg-[#181715] text-[#FCFBF7]"
-                        : "border border-[#E6DFD1] bg-white text-[#57534A] hover:border-[#181715]"
-                    }`}
-                  >
-                    {suite.code}
-                  </button>
-                ))}
-              </div>
-
-              <div className="mt-5 flex items-baseline justify-between gap-2">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#3E6359]">
-                    {activeSuite.levelPosition} · {activeSuite.level}
-                  </p>
-                  <h4 className="mt-1 text-2xl font-medium text-[#181715]">
-                    {activeSuite.name}
-                  </h4>
-                </div>
-                <span className="rounded-lg bg-[#FDF4DC] px-3 py-1 font-mono text-sm font-semibold text-[#181715]">
-                  {activeSuite.sizeSqm + "sqm"}
-                </span>
-              </div>
-
-              {/* Core Specs Row */}
-              <div className="mt-4 grid grid-cols-3 gap-2 border-y border-[#E6DFD1] py-3.5 text-center">
-                <div>
-                  <p className="font-mono text-[11px] text-[#8A8377]">BED</p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#181715]">
-                    {activeSuite.beds
-                      .map(
-                        (bed) =>
-                          `${bed.quantity} ${bed.type + " Size"}${
-                            bed.quantity > 1 ? " Beds" : " Bed"
-                          }`
-                      )
-                      .join(", ")}
-                  </p>
-                </div>
-                <div className="border-x border-[#E6DFD1]">
-                  <p className="font-mono text-[11px] text-[#8A8377]">CLIMATE</p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#181715]">
-                    Full A/C
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[11px] text-[#8A8377]">BATH</p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#181715]">
-                    {activeSuite.bathrooms
-                      .map(
-                        (bath) =>
-                          `${bath.quantity} ${bath.type}${
-                            bath.quantity > 1 ? "s" : ""
-                          }`
-                      )
-                      .join(", ")}
-                  </p>
-                </div>
-              </div>
-
-              {/* Kitchen & Privacy Callout
-              <div className="mt-4 rounded-lg border border-[#E6DFD1] bg-white p-3.5 text-xs">
-                <p className="font-medium text-[#181715]">
-                  {activeSuite.kitchenNote}
-                </p>
-                <p className="mt-1 text-[#57534A]">
-                  {activeSuite.entranceNote}
-                </p>
-              </div> */}
-
-              {/* Amenity Chips */}
-              <div className="mt-4 rounded-lg border border-[#E6DFD1] bg-white p-3 text-xs">
-                <div className="flex flex-wrap gap-1.5 items-center">
-                  <p className="font-semibold text-[#181715]">Highlights:</p>
-                  {activeSuite.highlights.map((item) => (
-                    <HighlightPill key={item} text={item} />
-                  ))}
-                </div>
-              </div>
-
-              <p className="mt-4 text-xs leading-relaxed text-[#57534A]">
-                <span className="text-xs text-[#57534A]">
-                  Cancellation Policy:{" "}
-                  {activeSuite.cancellationPolicy?.description ||
-                    "No cancellation policy available."}
-                </span>
-              </p>
-            </div>
-          )}
-
-          {/* Bottom CTA */}
-          <div className="mt-6 pt-4 border-t border-[#E6DFD1] flex items-center justify-between gap-3">
-            <span className="text-xs text-[#57534A]">
-              Pay at property options
-            </span>
-            <Link
-              href="/contact"
-              className="shrink-0 rounded-full bg-[#F2B84B] px-5 py-2.5 text-xs font-semibold text-[#181715] transition-colors hover:bg-[#D99B26]"
-            >
-              Check Dates →
-            </Link>
-          </div>
-        </div>
+        <SuiteInspectorCard 
+          handleSelectSuite={handleSelectSuite} 
+          activeSuite={activeSuite} 
+          fullVillaMode={false} 
+        />
       </div>
     </div>
   );
