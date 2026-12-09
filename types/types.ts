@@ -47,8 +47,6 @@ export type VillaSuite = {
   bathrooms: BathComposition[];
   guests: number;
   hasKitchen: boolean;
-  kitchenNote: string;
-  entranceNote: string;
   highlights: string[];
   cancellationPolicy?: CancellationPolicy;
 };

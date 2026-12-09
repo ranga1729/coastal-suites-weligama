@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { VILLA_SUITES } from "@/data/data";
 import { VillaSuite } from "@/types/types";
+import HighlightPill from "./highlight-pill";
 
 type SuiteId = VillaSuite["id"];
 
@@ -653,7 +654,7 @@ export default function VillaFloorplan() {
                 </div>
               </div>
 
-              {/* Kitchen & Privacy Callout */}
+              {/* Kitchen & Privacy Callout
               <div className="mt-4 rounded-lg border border-[#E6DFD1] bg-white p-3.5 text-xs">
                 <p className="font-medium text-[#181715]">
                   {activeSuite.kitchenNote}
@@ -661,18 +662,16 @@ export default function VillaFloorplan() {
                 <p className="mt-1 text-[#57534A]">
                   {activeSuite.entranceNote}
                 </p>
-              </div>
+              </div> */}
 
               {/* Amenity Chips */}
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {activeSuite.highlights.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[#E6DFD1] bg-white px-3 py-1 text-xs text-[#57534A]"
-                  >
-                    {item}
-                  </span>
-                ))}
+              <div className="mt-4 rounded-lg border border-[#E6DFD1] bg-white p-3 text-xs">
+                <div className="flex flex-wrap gap-1.5 items-center">
+                  <p className="font-semibold text-[#181715]">Highlights:</p>
+                  {activeSuite.highlights.map((item) => (
+                    <HighlightPill key={item} text={item} />
+                  ))}
+                </div>
               </div>
 
               <p className="mt-4 text-xs leading-relaxed text-[#57534A]">

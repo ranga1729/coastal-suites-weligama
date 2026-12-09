@@ -81,15 +81,15 @@ export const VILLA_SUITES: VillaSuite[] = [
     ],
     guests: 2,
     hasKitchen: true,
-    kitchenNote: "Includes private outdoor kitchen",
-    entranceNote: "Dedicated external garden entrance · No shared hallways",
     highlights: [
       "Air Conditioning",
-      "Private Bathroom",
+      "Private En-Suite Bathroom",
       "King-Size Bed",
       "Private Mini-Kitchen",
+      "Mini-Fridge & Hair Dryer",
       "Free High-Speed Wi-Fi",
-      "Coffee & Tea Station",
+      "In-room Coffee & Tea Station",
+      "In-Room Breakfast Option"
     ],
     cancellationPolicy: {
       type: "flexible",
@@ -117,15 +117,14 @@ export const VILLA_SUITES: VillaSuite[] = [
     ],
     guests: 2,
     hasKitchen: false,
-    kitchenNote: "Sleeping sanctuary (no kitchen)",
-    entranceNote: "Dedicated external garden entrance · No shared hallways",
     highlights: [
       "Air Conditioning",
       "Private En-Suite Bathroom",
       "King-Size Bed",
       "Mini-Fridge & Hair Dryer",
       "Free High-Speed Wi-Fi",
-      "In-Room Breakfast Option",
+      "In-room Coffee & Tea Station",
+      "In-Room Breakfast Option"
     ],
     cancellationPolicy: {
       type: "flexible",
@@ -153,15 +152,15 @@ export const VILLA_SUITES: VillaSuite[] = [
     ],
     guests: 2,
     hasKitchen: true,
-    kitchenNote: "Includes private mini-kitchen",
-    entranceNote: "Dedicated external garden entrance · No shared hallways",
     highlights: [
       "Air Conditioning",
       "Private En-Suite Bathroom",
       "King-Size Bed",
       "Private Mini-Kitchen",
+      "Mini-Fridge & Hair Dryer",
       "Free High-Speed Wi-Fi",
-      "Garden View",
+      "In-room Coffee & Tea Station",
+      "In-Room Breakfast Option"
     ],
     cancellationPolicy: {
       type: "flexible",
