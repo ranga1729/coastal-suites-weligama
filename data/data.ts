@@ -10,7 +10,7 @@ export const NavItems: NavItem[] = [
   {
     key: "gallery",
     label: "Gallery",
-    href: "/#gallery",
+    href: "/gallery",
   },
   {
     key: "blog",
