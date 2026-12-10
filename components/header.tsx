@@ -62,7 +62,7 @@ export default function Header() {
           <span className="hidden sm:block">
             <span
               className={cn(
-                "block font-sans font-semibold text-lg leading-none tracking-tight transition-colors duration-300",
+                "block font-sans text-lg leading-none tracking-tight transition-colors duration-300",
                 solid ? "text-(--text-primary)" : "text-[#FCFBF7]",
               )}
             >

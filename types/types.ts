@@ -50,3 +50,14 @@ export type VillaSuite = {
   highlights: string[];
   cancellationPolicy?: CancellationPolicy;
 };
+
+export type GalleryCategory = "bedroom" | "bathroom" | "exterior" | "other";
+
+export type GalleryPhoto = {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  category: GalleryCategory;
+};
