@@ -181,7 +181,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   // 1. BEDROOM
   {
     id: "bed-1",
-    src: "/gallery/bedroom/HPP17754.jpg",
+    src: "/gallery/bedroom/HPP17754.webp",
     alt: "Sunlit king-size bed dressed in crisp white linens inside a private suite",
     title: "Sunlit King Sanctuary",
     caption: "Plush king-size bedding with soft natural daylight and garden views.",
@@ -189,7 +189,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bed-2",
-    src: "/gallery/bedroom/HPP17671.jpg",
+    src: "/gallery/bedroom/HPP17671.webp",
     alt: "Air-conditioned suite interior with warm minimalist finishes",
     title: "Cool Coastal Calm",
     caption: "Individually controlled air conditioning and uncluttered coastal interiors.",
@@ -197,7 +197,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bed-3",
-    src: "/gallery/bedroom/HPP17771.jpg",
+    src: "/gallery/bedroom/HPP17771.webp",
     alt: "Bedside lighting and natural wood textures in the sleeping area",
     title: "Unhurried Evenings",
     caption: "Warm ambient lighting designed for restful nights after dawn surf sessions.",
@@ -205,7 +205,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bed-4",
-    src: "/gallery/bedroom/HPP17830.jpg",
+    src: "/gallery/bedroom/HPP17830.webp",
     alt: "Glass doorway opening from the bedroom toward the tropical garden",
     title: "Indoor–Outdoor Flow",
     caption: "Direct step-out access to your private garden terrace with zero shared hallways.",
@@ -214,7 +214,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   
   {
     id: "bed-6",
-    src: "/gallery/bedroom/HPP17828.jpg",
+    src: "/gallery/bedroom/HPP17828.webp",
     alt: "Glass doorway opening from the bedroom toward the tropical garden",
     title: "Indoor–Outdoor Flow",
     caption: "Direct step-out access to your private garden terrace with zero shared hallways.",
@@ -222,7 +222,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bed-7",
-    src: "/gallery/bedroom/HPP17801.jpg",
+    src: "/gallery/bedroom/HPP17801.webp",
     alt: "Glass doorway opening from the bedroom toward the tropical garden",
     title: "Indoor–Outdoor Flow",
     caption: "Direct step-out access to your private garden terrace with zero shared hallways.",
@@ -230,7 +230,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bed-8",
-    src: "/gallery/bedroom/HPP17930.jpg",
+    src: "/gallery/bedroom/HPP17930.webp",
     alt: "Glass doorway opening from the bedroom toward the tropical garden",
     title: "Indoor–Outdoor Flow",
     caption: "Direct step-out access to your private garden terrace with zero shared hallways.",
@@ -238,7 +238,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bed-5",
-    src: "/gallery/bedroom/HPP17797.jpg",
+    src: "/gallery/bedroom/HPP17797.webp",
     alt: "Glass doorway opening from the bedroom toward the tropical garden",
     title: "Indoor–Outdoor Flow",
     caption: "Direct step-out access to your private garden terrace with zero shared hallways.",
@@ -248,7 +248,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   // 2. BATHROOM
   {
     id: "bath-1",
-    src: "/gallery/bathroom/HPP17684.jpg",
+    src: "/gallery/bathroom/HPP17684.webp",
     alt: "Modern private en-suite bathroom with walk-in rain shower",
     title: "Private En-Suite Bath",
     caption: "Spotless, modern en-suite bathroom attached exclusively to your suite.",
@@ -256,7 +256,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bath-2",
-    src: "/gallery/bathroom/HPP17691.jpg",
+    src: "/gallery/bathroom/HPP17691.webp",
     alt: "Walk-in rain shower with clean tiled finishes",
     title: "Post-Surf Rain Shower",
     caption: "Spacious walk-in shower to rinse off salt and sand after Weligama Bay.",
@@ -264,7 +264,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bath-3",
-    src: "/gallery/bathroom/HPP17686.jpg",
+    src: "/gallery/bathroom/HPP17686.webp",
     alt: "Minimalist bathroom vanity, mirror, and fresh towels",
     title: "Clean Architectural Vanity",
     caption: "Fresh towels, hair dryer, and thoughtful daily essentials ready on arrival.",
@@ -272,7 +272,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bath-4",
-    src: "/gallery/bathroom/HPP17711.jpg",
+    src: "/gallery/bathroom/HPP17711.webp",
     alt: "Bright natural ventilation and crisp fixtures inside the en-suite",
     title: "Airy & Well-Lit",
     caption: "Bright, well-ventilated design keeping the space fresh throughout your stay.",
@@ -280,7 +280,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bath-5",
-    src: "/gallery/bathroom/HPP17690.jpg",
+    src: "/gallery/bathroom/HPP17690.webp",
     alt: "Bright natural ventilation and crisp fixtures inside the en-suite",
     title: "Airy & Well-Lit",
     caption: "Bright, well-ventilated design keeping the space fresh throughout your stay.",
@@ -288,7 +288,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bath-6",
-    src: "/gallery/bathroom/HPP17712.jpg",
+    src: "/gallery/bathroom/HPP17712.webp",
     alt: "Bright natural ventilation and crisp fixtures inside the en-suite",
     title: "Airy & Well-Lit",
     caption: "Bright, well-ventilated design keeping the space fresh throughout your stay.",
@@ -296,7 +296,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bath-7",
-    src: "/gallery/bathroom/HPP17719.jpg",
+    src: "/gallery/bathroom/HPP17719.webp",
     alt: "Bright natural ventilation and crisp fixtures inside the en-suite",
     title: "Airy & Well-Lit",
     caption: "Bright, well-ventilated design keeping the space fresh throughout your stay.",
@@ -304,7 +304,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "bath-8",
-    src: "/gallery/bathroom/HPP17732.jpg",
+    src: "/gallery/bathroom/HPP17732.webp",
     alt: "Bright natural ventilation and crisp fixtures inside the en-suite",
     title: "Airy & Well-Lit",
     caption: "Bright, well-ventilated design keeping the space fresh throughout your stay.",
@@ -314,7 +314,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   // 3. EXTERIOR
   {
     id: "ext-1",
-    src: "/gallery/exterior/HPP17773.jpg",
+    src: "/gallery/exterior/HPP17773.webp",
     alt: "Glass-fronted suites opening onto a lush tropical garden walkway",
     title: "Garden Villa Facade",
     caption: "Three independent ground-level suites framed by tropical southern greenery.",
@@ -322,7 +322,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "ext-2",
-    src: "/gallery/exterior/HPP17774.jpg",
+    src: "/gallery/exterior/HPP17774.webp",
     alt: "Warm lantern lighting along the garden pathway at dusk",
     title: "Twilight Lantern Glow",
     caption: "Soft evening lighting across the shared exterior grounds.",
@@ -330,7 +330,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "ext-3",
-    src: "/gallery/exterior/HPP17786.jpg",
+    src: "/gallery/exterior/HPP17786.webp",
     alt: "Dedicated external entrance to a private suite",
     title: "Private External Entrances",
     caption: "Each suite has its own outdoor entry for complete boutique privacy.",
@@ -338,7 +338,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "ext-4",
-    src: "/gallery/exterior/HPP17793.jpg",
+    src: "/gallery/exterior/HPP17793.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -346,7 +346,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "ext-5",
-    src: "/gallery/exterior/HPP17949.jpg",
+    src: "/gallery/exterior/HPP17949.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -354,7 +354,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "ext-6",
-    src: "/gallery/exterior/HPP17965.jpg",
+    src: "/gallery/exterior/HPP17965.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -362,7 +362,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "ext-7",
-    src: "/gallery/exterior/HPP17966.jpg",
+    src: "/gallery/exterior/HPP17966.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -370,7 +370,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "ext-8",
-    src: "/gallery/exterior/HPP17943.jpg",
+    src: "/gallery/exterior/HPP17943.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -380,7 +380,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   // 4. other
   {
     id: "other-1",
-    src: "/gallery/other/HPP17804.jpg",
+    src: "/gallery/other/HPP17804.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -388,7 +388,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "other-2",
-    src: "/gallery/other/HPP17934.jpg",
+    src: "/gallery/other/HPP17934.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -396,7 +396,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "other-3",
-    src: "/gallery/other/HPP17810.jpg",
+    src: "/gallery/other/HPP17810.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -404,7 +404,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "other-4",
-    src: "/gallery/other/HPP17817.jpg",
+    src: "/gallery/other/HPP17817.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -412,7 +412,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "other-5",
-    src: "/gallery/other/HPP17831.jpg",
+    src: "/gallery/other/HPP17831.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -420,7 +420,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "other-6",
-    src: "/gallery/other/HPP17924.jpg",
+    src: "/gallery/other/HPP17924.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -428,7 +428,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "other-7",
-    src: "/gallery/other/HPP18019.jpg",
+    src: "/gallery/other/HPP18019.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
@@ -436,7 +436,7 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
   {
     id: "other-8",
-    src: "/gallery/other/HPP18016.jpg",
+    src: "/gallery/other/HPP18016.webp",
     alt: "Quiet coastal neighborhood setting 500 meters from Weligama Beach",
     title: "500m to Weligama Bay",
     caption: "Tucked in a peaceful residential pocket just a 6-minute walk from the surf.",
