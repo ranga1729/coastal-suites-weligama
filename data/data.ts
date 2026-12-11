@@ -77,10 +77,10 @@ export const AIRBNB_ROOM_LINKS: AirbnbRoomLink[] = [
 
 // Update these with real account/contact details.
 export const WHATSAPP_URL =
-  "https://wa.me/94770000000?text=Hi%20Coastal%20Suites%2C%20I%27d%20like%20to%20ask%20about%20availability.";
-export const EMAIL_URL = "mailto:stay@coastalsuitesweligama.com";
-export const FACEBOOK_URL = "https://www.facebook.com/coastalsuitesweligama";
-export const INSTAGRAM_URL = "https://www.instagram.com/coastalsuitesweligama";
+  "https://wa.me/94773311686?text=Hi%20Coastal%20Suites.";
+export const EMAIL_URL = "mailto:coastalsuitesw@gmail.com";
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597214193087";
+export const INSTAGRAM_URL = "https://www.instagram.com/coastal_suites_weligama/";
 
 export const SOCIAL_LINKS: ContactLink[] = [
   {

@@ -1,14 +1,14 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import {
-  BOOKING_COM_URL,
   DIRECT_CONTACT_LINKS,
   SOCIAL_LINKS,
 } from "@/data/data";
 import type { ContactLink } from "@/types/types";
-import AirbnbRoomSelector from "@/components/airbnb-room-selector";
+import AirbnbButton from "@/components/airbnb-button";
+import BookingComButton from "@/components/booking-com-button";
 
 const platformButtonClass =
-  "group inline-flex h-12 items-center gap-3 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-4 text-(--text-primary) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--accent-primary) hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-subtle)";
+  "border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) hover:border-(--accent-primary) hover:bg-white focus-visible:ring-offset-(--bg-subtle)";
 
 function ContactIconLink({ item }: { item: ContactLink }) {
   const external = item.href.startsWith("http");
@@ -58,44 +58,13 @@ export default function MainCtaSection() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={BOOKING_COM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={platformButtonClass}
-                aria-label="Reserve on Booking.com (opens in a new tab)"
-              >
-                <span className="flex size-7 items-center justify-center overflow-hidden rounded-md bg-white">
-                  <Image
-                    src="/rental-platforms/booking.png"
-                    alt=""
-                    width={28}
-                    height={28}
-                    className="size-7 object-contain"
-                  />
-                </span>
-                <span className="text-[13px] font-medium">Booking.com</span>
-              </a>
-
-              <AirbnbRoomSelector
-                buttonClassName={platformButtonClass}
-                icon={
-                  <span className="flex size-7 items-center justify-center overflow-hidden rounded-md">
-                    <Image
-                      src="/rental-platforms/airbnb.png"
-                      alt=""
-                      width={28}
-                      height={28}
-                      className="size-7 object-contain"
-                    />
-                  </span>
-                }
-              />
+              <BookingComButton className={platformButtonClass} />
+              <AirbnbButton className={platformButtonClass} />
             </div>
           </div>
 
           <div className="grid gap-8 border-t border-(--border-hairline) pt-8 sm:grid-cols-2 sm:gap-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-            <div>
+            <div className="flex flex-col items-center justify-start">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-(--text-muted)">
                 Prefer to ask first?
               </p>
@@ -109,14 +78,14 @@ export default function MainCtaSection() {
               </div>
             </div>
 
-            <div>
+            <div className="flex flex-col items-center justify-center">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-(--text-muted)">
                 See more of the coast
               </p>
               <h3 className="mt-2 font-serif text-2xl font-medium tracking-tight text-(--text-primary)">
                 Follow along
               </h3>
-              <div className="mt-4 flex flex-wrap gap-1">
+              <div className="mt-4 flex flex-row gap-1">
                 {SOCIAL_LINKS.map((item) => (
                   <ContactIconLink key={item.key} item={item} />
                 ))}
