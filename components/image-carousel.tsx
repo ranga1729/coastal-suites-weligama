@@ -2,7 +2,6 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import {
   Navigation,
@@ -14,6 +13,7 @@ import {
 } from "swiper/modules";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CarouselImage } from "@/types/types";
+import HeroBookingCta from "@/components/hero-booking-cta";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -199,17 +199,9 @@ function SlideOverlay({ image }: { image: CarouselImage }) {
             </p>
           )}
 
-          {image.ctaLabel && image.ctaHref && (
-            <div data-swiper-parallax="-380" className="mt-9">
-              <Link
-                href={image.ctaHref}
-                className="inline-flex items-center gap-2 rounded-full bg-(--accent-primary) px-7 py-3.5 text-[15px] font-medium text-(--text-primary) transition-colors duration-200 hover:bg-(--accent-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-              >
-                {image.ctaLabel}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
-          )}
+          <div data-swiper-parallax="-380" className="mt-9">
+            <HeroBookingCta />
+          </div>
         </div>
       </div>
     </div>

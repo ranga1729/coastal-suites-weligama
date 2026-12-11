@@ -1,5 +1,12 @@
-import { BedType, CarouselImage, GalleryCategory, GalleryPhoto, NavItem } from "@/types/types";
-import { VillaSuite } from "@/types/types";
+import {
+  AirbnbRoomLink,
+  BedType,
+  CarouselImage,
+  GalleryCategory,
+  GalleryPhoto,
+  NavItem,
+  VillaSuite,
+} from "@/types/types";
 
 export const NavItems: NavItem[] = [
     {
@@ -25,16 +32,12 @@ export const CarouselImages: CarouselImage[] = [
     alt: "Weligama Bay coastline at golden hour",
     title: "Where the southern swell meets quiet coastal living",
     subtitle: "Three private suites tucked 500 meters from Weligama Beach.",
-    ctaLabel: "Explore Suites",
-    ctaHref: "/suites",
   },
   {
     src: "/carousel-images/boat.jpg",
     alt: "Private suite veranda opening to tropical garden",
     title: "Sun-drenched rooms with private garden entrances",
     subtitle: "Designed as an unhurried surf and slow-travel base-camp.",
-    ctaLabel: "View Gallery",
-    ctaHref: "/gallery",
   },
   {
     src: "/carousel-images/outdoor-overview.jpg",
@@ -42,16 +45,32 @@ export const CarouselImages: CarouselImage[] = [
     title: "Warm lantern light and unhurried tropical evenings",
     subtitle:
       "Three independent glass-fronted suites with private garden access, set back from the bustle of town.",
-    ctaLabel: "Discover the Villa",
-    ctaHref: "/#about",
   },
   {
     src: "/carousel-images/girl-with-surf-board.jpg",
     alt: "Morning surf waves along Weligama shore",
     title: "Dawn sessions on the bay, quiet evenings in the garden",
     subtitle: "Steps from local cafes, reef breaks, and southern Sri Lanka.",
-    ctaLabel: "Check Availability",
-    ctaHref: "/contact",
+  },
+];
+
+export const BOOKING_COM_URL = "https://www.booking.com/Share-cDy8KM";
+
+export const AIRBNB_ROOM_LINKS: AirbnbRoomLink[] = [
+  {
+    key: "room-1",
+    label: "Suite 1 · West Garden Room",
+    href: "https://www.airbnb.com/rooms/1801578927283094920?adults=1&s=67&unique_share_id=6d8087aa-901d-4e92-a9dc-24e8d8869a15",
+  },
+  {
+    key: "room-2",
+    label: "Suite 2 · Center Sanctuary Room",
+    href: "https://www.airbnb.com/rooms/1801578927283094920?adults=1&s=67&unique_share_id=6d8087aa-901d-4e92-a9dc-24e8d8869a15",
+  },
+  {
+    key: "room-3",
+    label: "Suite 3 · East Garden Room",
+    href: "https://www.airbnb.com/rooms/1801578927283094920?adults=1&s=67&unique_share_id=6d8087aa-901d-4e92-a9dc-24e8d8869a15",
   },
 ];
 

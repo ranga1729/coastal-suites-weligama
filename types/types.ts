@@ -9,8 +9,12 @@ export type CarouselImage = {
   alt: string;
   title: string;
   subtitle?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
+};
+
+export type AirbnbRoomLink = {
+  key: VillaSuite["id"];
+  label: string;
+  href: string;
 };
 
 export enum BedType {
