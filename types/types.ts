@@ -7,7 +7,6 @@ export type NavItem = {
 export type CarouselImage = {
   src: string;
   alt: string;
-  eyebrow?: string;
   title: string;
   subtitle?: string;
   ctaLabel?: string;

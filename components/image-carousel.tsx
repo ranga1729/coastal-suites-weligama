@@ -183,15 +183,6 @@ function SlideOverlay({ image }: { image: CarouselImage }) {
     <div className="relative z-10 flex h-full min-h-svh w-full items-end">
       <div className="mx-auto w-full max-w-7xl px-5 pb-28 pt-28 md:px-8 md:pb-32 md:pt-32">
         <div className="max-w-3xl">
-          {image.eyebrow && (
-            <p
-              data-swiper-parallax="-120"
-              className="mb-5 font-mono text-[11px] uppercase tracking-[0.16em] text-(--accent-primary) md:text-xs"
-            >
-              {image.eyebrow}
-            </p>
-          )}
-
           <h1
             data-swiper-parallax="-240"
             className="font-serif text-[clamp(2.5rem,7vw,5.75rem)] font-medium leading-[0.96] tracking-tight text-[#FCFBF7] text-balance"

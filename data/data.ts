@@ -23,7 +23,6 @@ export const CarouselImages: CarouselImage[] = [
   {
     src: "/carousel-images/room-overview.jpg",
     alt: "Weligama Bay coastline at golden hour",
-    eyebrow: "5.9750° N, 80.4297° E · WELIGAMA BAY",
     title: "Where the southern swell meets quiet coastal living",
     subtitle: "Three private suites tucked 500 meters from Weligama Beach.",
     ctaLabel: "Explore Suites",
@@ -32,7 +31,6 @@ export const CarouselImages: CarouselImage[] = [
   {
     src: "/carousel-images/boat.jpg",
     alt: "Private suite veranda opening to tropical garden",
-    eyebrow: "02 · PRIVATE SANCTUARIES",
     title: "Sun-drenched rooms with private garden entrances",
     subtitle: "Designed as an unhurried surf and slow-travel base-camp.",
     ctaLabel: "View Gallery",
@@ -41,7 +39,6 @@ export const CarouselImages: CarouselImage[] = [
   {
     src: "/carousel-images/outdoor-overview.jpg",
     alt: "Illuminated glass-front suites opening onto a lush tropical garden walkway at twilight",
-    eyebrow: "03 · TWILIGHT SANCTUARY",
     title: "Warm lantern light and unhurried tropical evenings",
     subtitle:
       "Three independent glass-fronted suites with private garden access, set back from the bustle of town.",
@@ -51,7 +48,6 @@ export const CarouselImages: CarouselImage[] = [
   {
     src: "/carousel-images/girl-with-surf-board.jpg",
     alt: "Morning surf waves along Weligama shore",
-    eyebrow: "03 · SOUTHERN COAST",
     title: "Dawn sessions on the bay, quiet evenings in the garden",
     subtitle: "Steps from local cafes, reef breaks, and southern Sri Lanka.",
     ctaLabel: "Check Availability",
