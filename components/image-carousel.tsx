@@ -45,7 +45,6 @@ export default function ImageCarousel({
           src={first.src}
           alt={first.alt}
           fill
-          priority
           sizes="100vw"
           className="object-cover"
         />
@@ -56,6 +55,11 @@ export default function ImageCarousel({
         />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[rgba(24,23,21,0.35)] to-transparent" aria-hidden="true" />
         <SlideOverlay image={first} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-24 z-30 sm:bottom-28">
+          <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+            <HeroBookingCta className="pointer-events-auto" />
+          </div>
+        </div>
       </div>
     );
   }
@@ -121,7 +125,6 @@ export default function ImageCarousel({
                   alt={image.alt}
                   fill
                   sizes="100vw"
-                  priority={index === 0}
                   className="object-cover"
                 />
               </div>
@@ -142,6 +145,13 @@ export default function ImageCarousel({
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {/* Fixed booking CTA (does not swipe with slides) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-24 z-30 sm:bottom-28">
+        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+          <HeroBookingCta className="pointer-events-auto" />
+        </div>
+      </div>
 
       {/* Bottom editorial control bar */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-7 pt-16 sm:pb-8">
@@ -181,7 +191,7 @@ export default function ImageCarousel({
 function SlideOverlay({ image }: { image: CarouselImage }) {
   return (
     <div className="relative z-10 flex h-full min-h-svh w-full items-end">
-      <div className="mx-auto w-full max-w-7xl px-5 pb-28 pt-28 md:px-8 md:pb-32 md:pt-32">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-44 pt-28 md:px-8 md:pb-48 md:pt-32">
         <div className="max-w-3xl">
           <h1
             data-swiper-parallax="-240"
@@ -198,10 +208,6 @@ function SlideOverlay({ image }: { image: CarouselImage }) {
               {image.subtitle}
             </p>
           )}
-
-          <div data-swiper-parallax="-380" className="mt-9">
-            <HeroBookingCta />
-          </div>
         </div>
       </div>
     </div>
