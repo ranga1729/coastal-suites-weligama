@@ -1,6 +1,7 @@
 import AboutSection from "@/components/about/about-section";
 import Hero from "@/components/hero";
 import HostSection from "@/components/host/host-section";
+import MainCtaSection from "@/components/main-cta-section";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <HostSection />
+      <MainCtaSection />
     </main>
   );
 }

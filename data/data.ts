@@ -2,6 +2,7 @@ import {
   AirbnbRoomLink,
   BedType,
   CarouselImage,
+  ContactLink,
   GalleryCategory,
   GalleryPhoto,
   NavItem,
@@ -71,6 +72,47 @@ export const AIRBNB_ROOM_LINKS: AirbnbRoomLink[] = [
     key: "room-3",
     label: "Suite 3 · East Garden Room",
     href: "https://www.airbnb.com/rooms/1801578927283094920?adults=1&s=67&unique_share_id=6d8087aa-901d-4e92-a9dc-24e8d8869a15",
+  },
+];
+
+// Update these with real account/contact details.
+export const WHATSAPP_URL =
+  "https://wa.me/94770000000?text=Hi%20Coastal%20Suites%2C%20I%27d%20like%20to%20ask%20about%20availability.";
+export const EMAIL_URL = "mailto:stay@coastalsuitesweligama.com";
+export const FACEBOOK_URL = "https://www.facebook.com/coastalsuitesweligama";
+export const INSTAGRAM_URL = "https://www.instagram.com/coastalsuitesweligama";
+
+export const SOCIAL_LINKS: ContactLink[] = [
+  {
+    key: "facebook",
+    label: "Facebook",
+    href: FACEBOOK_URL,
+    iconSrc: "/social-media/facebook.png",
+    description: "Follow our updates",
+  },
+  {
+    key: "instagram",
+    label: "Instagram",
+    href: INSTAGRAM_URL,
+    iconSrc: "/social-media/instagram.png",
+    description: "See life in Weligama",
+  },
+];
+
+export const DIRECT_CONTACT_LINKS: ContactLink[] = [
+  {
+    key: "whatsapp",
+    label: "WhatsApp",
+    href: WHATSAPP_URL,
+    iconSrc: "/social-media/whatsapp.png",
+    description: "Quick message",
+  },
+  {
+    key: "email",
+    label: "Email",
+    href: EMAIL_URL,
+    iconSrc: "/social-media/email.png",
+    description: "Send an enquiry",
   },
 ];
 

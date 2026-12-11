@@ -17,6 +17,14 @@ export type AirbnbRoomLink = {
   href: string;
 };
 
+export type ContactLink = {
+  key: "whatsapp" | "email" | "facebook" | "instagram";
+  label: string;
+  href: string;
+  iconSrc: string;
+  description?: string;
+};
+
 export enum BedType {
   Single = "Single",
   Double = "Double",
