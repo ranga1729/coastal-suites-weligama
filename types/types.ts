@@ -83,3 +83,16 @@ export type PropertyLocation = {
   embedQuery: string;
   googleMapsUrl: string;
 };
+
+export type PropertyContact = {
+  phone: string;
+  phoneDisplay: string;
+  email: string;
+};
+
+export type DeveloperCredit = {
+  name: string;
+  role: string;
+  linkedinUrl: string;
+  websiteUrl: string;
+};

@@ -3,9 +3,11 @@ import {
   BedType,
   CarouselImage,
   ContactLink,
+  DeveloperCredit,
   GalleryCategory,
   GalleryPhoto,
   NavItem,
+  PropertyContact,
   PropertyLocation,
   VillaSuite,
 } from "@/types/types";
@@ -82,6 +84,19 @@ export const WHATSAPP_URL =
 export const EMAIL_URL = "mailto:coastalsuitesw@gmail.com";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597214193087";
 export const INSTAGRAM_URL = "https://www.instagram.com/coastal_suites_weligama/";
+
+export const PROPERTY_CONTACT: PropertyContact = {
+  phone: "+94773311686",
+  phoneDisplay: "+94 77 331 1686",
+  email: "coastalsuitesw@gmail.com",
+};
+
+export const DEVELOPER_CREDIT: DeveloperCredit = {
+  name: "Ranga Mudunkotuwa",
+  role: "Designed & developed by",
+  linkedinUrl: "https://www.linkedin.com/in/rangabandara1729/",
+  websiteUrl: "https://rangamudunkotuwa.vercel.app/",
+};
 
 export const SOCIAL_LINKS: ContactLink[] = [
   {
