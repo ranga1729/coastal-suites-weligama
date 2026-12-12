@@ -9,23 +9,25 @@
 - No test script or test framework is configured.
 
 ## Project shape (single Next.js app)
-- `app/` - App Router entrypoints: `layout.tsx` loads fonts + renders fixed `Header`/ `Footer`; `page.tsx` composes sections (currently `Hero`).
-- `components/` - feature components; `components/ui/` is for shadcn/ui primitives (`components.json`: style `radix-vega`, RSC, `lucide` icons).
-- `data/data.ts` + `types/types.ts` - static content/config (nav items, carousel slides) and shared types; update both when changing content shape.
-- `public/` holds static assets (`public/carousel-images/`, `public/logo/`). `@/*` maps to repo root (`tsconfig.json`).
+- `app/` - App Router: `layout.tsx` loads fonts/analytics and renders fixed `Header`/`Footer`; `page.tsx` composes `Hero`, `AboutSection`, `PropertyLocationMap`, `HostSection`, `MainCtaSection`. `app/gallery/page.tsx` is the gallery route; `app/calendar/` exists but has no `page.tsx`.
+- `components/` - feature components; `components/ui/` is for shadcn/ui primitives (`components.json`: style `radix-vega`, RSC, `lucide` icons). Reusable booking CTAs live in `components/booking-com-button.tsx` and `components/airbnb-button.tsx` (uses `components/airbnb-room-selector.tsx`).
+- `data/data.ts` + `types/types.ts` - single source of truth for nav/carousel/suites/gallery/location/contact/social/developer content and shared types; update both when changing content shape.
+- `public/` holds static assets (`carousel-images/`, `gallery/`, `logo/`, `owner/`, `rental-platforms/`, `social-media/`, etc.). `@/*` maps to repo root (`tsconfig.json`).
 
 ## Design / code conventions
 - `DESIGN.md` is the brand source of truth ("Sunlit Coastal Sanctuary"). Prefer it over ad-hoc colors.
-- Tokens are defined as CSS vars in `app/globals.css` (`--bg-canvas`, `--text-primary`, `--accent-primary`, etc.) and mapped to shadcn semantic vars. Use tokens (e.g. `bg-[var(--bg-canvas)]`) instead of hard-coded hex values.
-- Fonts: Inter (`--font-sans`) and Geist Mono (`--font-geist-mono`) load in `app/layout.tsx`; `--font-serif` is a system-serif stack in `app/globals.css` for display headings.
+- Tokens are CSS vars in `app/globals.css` (`--bg-canvas`, `--text-primary`, `--accent-primary`, etc.) mapped to shadcn semantic vars. Use tokens (e.g. `bg-(--bg-canvas)` / `text-(--text-primary)`) instead of hard-coded hex values.
+- Fonts: Inter (`--font-sans`) and Geist Mono (`--font-geist-mono`) load in `app/layout.tsx`; `--font-serif` is the display stack in `app/globals.css`.
 - `lib/utils.ts` re-exports `cn` from package `cn` (`export { cn } from "cn"`). Existing UI code imports `cn` from `"cn"` and `Slot` from `"radix-ui"`; follow the local pattern when editing/adding shadcn components.
 
 ## Gotchas
 - `next.config.ts`: `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, and a Turbopack rule mapping `*.css` to `@tailwindcss/turbopack` (Tailwind v4). Keep changes consistent.
+- No test framework/script is configured; `npm run build` is the type-check gate (this config has hit prerender issues with runtime-only values like `new Date()` in static pages).
 - `components/image-carousel.tsx` is a client component with an SSR/static first-slide fallback; preserve a no-runtime-error first render (Swiper mounts client-side only).
 - Hero is full-viewport (`min-h-svh`) under a fixed `Header`. Header is transparent at top over the hero, then becomes frosted on scroll/hover; mobile nav uses `components/ui/sheet.tsx`. Keep this behavior when editing header/hero.
-- Asset names in `data/data.ts` must match `public/` exactly (hero slides: `/carousel-images/slide_1.jpg`..`slide_3.jpg`).
-- `README.md` is the default create-next-app template (not product/spec). Repo-local skills live in `.opencode/skills/`.
+- `components/property-location-map.tsx.tsx` is the real filename (double extension) but is imported as `@/components/property-location-map.tsx` in `app/page.tsx`; confirm before renaming/moving.
+- Several CTAs link to `/contact` (`components/header.tsx`, `components/host/host-section.tsx`, `components/about/suite-selector-card-bottom.tsx`) but there is no `app/contact` route.
+- Asset paths in `data/data.ts` must match `public/` exactly. `README.md` is the default create-next-app template (not product/spec). Repo-local skills live in `.opencode/skills/`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
