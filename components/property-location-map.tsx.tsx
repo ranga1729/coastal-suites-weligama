@@ -14,7 +14,7 @@ const LeafletMapCanvas = dynamic(() => import("./leaflet-map-canvas"), {
         <MapPin className="size-5" aria-hidden="true" />
       </div>
       <p className="font-mono text-xs uppercase tracking-[0.08em] text-(--accent-botanical)">
-        Loading map…
+        Loading map.
       </p>
     </div>
   ),
@@ -47,12 +47,12 @@ export default function PropertyLocationMap() {
       aria-label="Location"
       className="w-full border-b border-(--border-hairline) bg-(--bg-canvas) py-16 md:py-24"
     >
-      <div className="mx-auto max-w-340 px-6 md:px-12">
+      <div className="mx-auto max-w-340 px-5 sm:px-6 md:px-12">
         <div className="max-w-2xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-(--accent-botanical)">
             Find us in Weligama
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-(--text-primary) text-balance sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-balance text-(--text-primary) sm:text-4xl">
             A quiet garden stay, close to the bay.
           </h2>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-(--text-secondary) sm:text-base">
@@ -62,14 +62,14 @@ export default function PropertyLocationMap() {
         </div>
 
         <div className="mt-8 overflow-hidden rounded-3xl border border-(--border-hairline) bg-(--bg-surface)">
-          {/* Map Viewport — Swap between <LeafletMapCanvas /> and <GoogleMapCanvas /> */}
-          <div className="relative h-72 w-full bg-(--bg-subtle) sm:h-88">
-            <LeafletMapCanvas />
-            {/* <GoogleMapCanvas /> */}
+          {/* Map Viewport - Swap to <GoogleMapCanvas /> if needed (see components/google-map-canvas.tsx). */}
+          <div className="relative h-72 w-full bg-(--bg-subtle) sm:h-88 md:h-104">
+            {/* <LeafletMapCanvas /> */}
+            <GoogleMapCanvas />
           </div>
 
           <div className="flex flex-col justify-between gap-5 border-t border-(--border-hairline) bg-(--bg-canvas) p-5 sm:px-6 md:flex-row md:items-center">
-            <div>
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded-full bg-(--accent-botanical-bg) px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-(--accent-botanical)">
                   {PROPERTY_LOCATION.badge}
@@ -79,16 +79,16 @@ export default function PropertyLocationMap() {
                 </span>
               </div>
 
-              <p className="mt-2 text-sm font-medium text-(--text-primary) sm:text-base">
+              <p className="mt-2 text-sm font-medium leading-relaxed text-(--text-primary) sm:text-base">
                 {PROPERTY_LOCATION.address}
               </p>
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+            <div className="grid w-full shrink-0 grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 md:flex md:w-auto md:flex-wrap md:items-center">
               <button
                 type="button"
                 onClick={handleCopyCoordinates}
-                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-4 font-mono text-xs font-medium text-(--text-primary) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--accent-primary) hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas)"
+                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-4 font-mono text-xs font-medium text-(--text-primary) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--accent-primary) hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) md:w-auto"
                 aria-label={copied ? "Coordinates copied" : "Copy coordinates"}
               >
                 {copied ? (
@@ -109,10 +109,10 @@ export default function PropertyLocationMap() {
                 href={PROPERTY_LOCATION.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-1.5 rounded-full bg-(--accent-primary) px-5 text-xs font-semibold text-(--text-primary) transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--accent-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas)"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-(--accent-primary) px-5 text-xs font-semibold text-(--text-primary) transition-all duration-200 hover:-translate-y-0.5 hover:bg-(--accent-hover) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) md:w-auto"
               >
                 <span>Open in Google Maps</span>
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>

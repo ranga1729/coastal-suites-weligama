@@ -214,7 +214,7 @@ function SlideOverlay({
 }) {
   return (
     <div className="relative z-10 flex h-full min-h-svh w-full items-end">
-      <div className="mx-auto w-full max-w-7xl px-5 pt-24 pb-[13.5rem] sm:px-8 sm:pt-28 sm:pb-48 md:pb-52 md:pt-32">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-24 pb-54 sm:px-8 sm:pt-28 sm:pb-48 md:pb-52 md:pt-32">
         <div className="max-w-3xl">
           <h1
             data-swiper-parallax="-240"

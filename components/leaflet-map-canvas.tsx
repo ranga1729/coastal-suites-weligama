@@ -2,6 +2,7 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import { useSyncExternalStore } from "react";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import { PROPERTY_LOCATION } from "@/data/data";
 
@@ -20,7 +21,19 @@ const propertyPinIcon = L.divIcon({
   `,
 });
 
+function subscribeCoarsePointer(onStoreChange: () => void) {
+  const media = window.matchMedia("(pointer: coarse)");
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
 export default function LeafletMapCanvas() {
+  const isCoarsePointer = useSyncExternalStore(
+    subscribeCoarsePointer,
+    () => window.matchMedia("(pointer: coarse)").matches,
+    () => false,
+  );
+
   const position: [number, number] = [
     PROPERTY_LOCATION.lat,
     PROPERTY_LOCATION.lng,
@@ -31,7 +44,9 @@ export default function LeafletMapCanvas() {
       center={position}
       zoom={16}
       scrollWheelZoom={false}
-      className="z-0 h-full w-full"
+      dragging={!isCoarsePointer}
+      className="z-0 h-full w-full touch-pan-y"
+      aria-label="Map showing Coastal Suites Weligama location"
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -40,10 +55,10 @@ export default function LeafletMapCanvas() {
       <Marker position={position} icon={propertyPinIcon}>
         <Popup>
           <div className="text-xs leading-snug">
-            <p className="font-semibold text-[#181715]">
+            <p className="font-semibold text-(--text-primary)">
               {PROPERTY_LOCATION.name}
             </p>
-            <p className="mt-0.5 text-[#57534A]">
+            <p className="mt-0.5 text-(--text-secondary)">
               {PROPERTY_LOCATION.address}
             </p>
           </div>
