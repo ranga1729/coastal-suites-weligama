@@ -1,4 +1,4 @@
-import { VillaSuite } from "@/types/types";
+﻿import { VillaSuite } from "@/types/types";
 
 interface Props {
   levelPosition: VillaSuite["levelPosition"];
@@ -17,17 +17,17 @@ export default function SuiteGeneralInfo({
 }: Props) {
   return (
     <div
-      className={`flex items-baseline justify-between gap-2 ${className}`}
+      className={`flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between ${className}`}
     >
-      <div>
-        <p className="font-mono text-xs uppercase tracking-wider text-[#3E6359]">
-          {levelPosition} · {level}
+      <div className="min-w-0">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-(--accent-botanical)">
+          {levelPosition} &middot; {level}
         </p>
-        <h4 className="mt-1 text-2xl font-medium text-[#181715]">
+        <h4 className="mt-1 font-serif text-2xl font-medium leading-tight text-(--text-primary)">
           {name}
         </h4>
       </div>
-      <span className="shrink-0 rounded-lg bg-[#FDF4DC] px-3 py-1 font-mono text-sm font-semibold text-[#181715]">
+      <span className="inline-flex w-fit shrink-0 rounded-lg bg-(--accent-tint) px-3 py-1 font-mono text-sm font-semibold text-(--text-primary)">
         {sizeSqm} sqm
       </span>
     </div>

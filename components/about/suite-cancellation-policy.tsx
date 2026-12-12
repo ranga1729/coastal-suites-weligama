@@ -1,4 +1,4 @@
-import { VILLA_SUITES } from "@/data/data";
+﻿import { VILLA_SUITES } from "@/data/data";
 
 type Suite = (typeof VILLA_SUITES)[number];
 
@@ -16,11 +16,9 @@ export default function CancellationPolicyNote({
   }
 
   return (
-    <p className={`text-xs leading-relaxed text-[#57534A] ${className}`}>
-      <span>
-        Cancellation Policy:{" "}
-        {policy.description || "No cancellation policy available."}
-      </span>
+    <p className={`text-xs leading-relaxed text-(--text-secondary) ${className}`}>
+      <span className="font-medium text-(--text-primary)">Cancellation policy:</span>{" "}
+      {policy.description || "No cancellation policy available."}
     </p>
   );
 }

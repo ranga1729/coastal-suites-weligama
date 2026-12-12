@@ -1,4 +1,4 @@
-import { VillaSuite } from "@/types/types";
+﻿import { VillaSuite } from "@/types/types";
 import CancellationPolicyNote from "./suite-cancellation-policy";
 import SuiteCoreSpecsRow from "./suite-core-specs-row";
 import SuiteGeneralInfo from "./suite-general-info";
@@ -12,32 +12,35 @@ interface Props {
   activeSuite: VillaSuite;
 }
 
-export default function PerSuiteInspectorCard({ activeSuite, handleSelectSuite }: Props) {
-    return (
-      <div>
-        {/* Suite Selector Pills for Quick Switching */}
-        <SuiteSelector 
-          activeSuiteId={activeSuite.id}
-          handleSelectSuite={handleSelectSuite} 
-        />
+export default function PerSuiteInspectorCard({
+  activeSuite,
+  handleSelectSuite,
+}: Props) {
+  return (
+    <div>
+      {/* Suite Selector Pills for Quick Switching */}
+      <SuiteSelector
+        activeSuiteId={activeSuite.id}
+        handleSelectSuite={handleSelectSuite}
+      />
 
-        <SuiteGeneralInfo
-          levelPosition={activeSuite.levelPosition}
-          level={activeSuite.level}
-          name={activeSuite.name}
-          sizeSqm={activeSuite.sizeSqm}
-        />
+      <SuiteGeneralInfo
+        levelPosition={activeSuite.levelPosition}
+        level={activeSuite.level}
+        name={activeSuite.name}
+        sizeSqm={activeSuite.sizeSqm}
+      />
 
-        {/* Core Specs Row */}
-        <SuiteCoreSpecsRow
-          beds={activeSuite.beds}
-          bathrooms={activeSuite.bathrooms}
-        />
+      {/* Core Specs Row */}
+      <SuiteCoreSpecsRow
+        beds={activeSuite.beds}
+        bathrooms={activeSuite.bathrooms}
+      />
 
-        {/* Amenity Chips */}
-        <SuiteHighlights highlights={activeSuite.highlights} />
+      {/* Amenity Chips */}
+      <SuiteHighlights highlights={activeSuite.highlights} />
 
-        <CancellationPolicyNote policy={activeSuite.cancellationPolicy} />
-      </div>
-    )
+      <CancellationPolicyNote policy={activeSuite.cancellationPolicy} />
+    </div>
+  );
 }

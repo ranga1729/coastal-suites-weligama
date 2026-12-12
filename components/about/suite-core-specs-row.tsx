@@ -1,4 +1,4 @@
-import { VillaSuite } from "@/types/types";
+﻿import { VillaSuite } from "@/types/types";
 
 interface Props {
   beds: VillaSuite["beds"];
@@ -15,7 +15,7 @@ function formatBeds(beds: VillaSuite["beds"]): string {
   return beds
     .map(
       (bed) =>
-        `${bed.quantity} ${bed.type} Size ${bed.quantity > 1 ? "Beds" : "Bed"}`
+        `${bed.quantity} ${bed.type} ${bed.quantity > 1 ? "beds" : "bed"}`
     )
     .join(", ");
 }
@@ -41,23 +41,23 @@ export default function SuiteCoreSpecsRow({
 }: Props) {
   return (
     <div
-      className={`grid grid-cols-3 gap-2 border-y border-[#E6DFD1] py-3.5 text-center ${className}`}
+      className={`grid grid-cols-1 gap-3 border-y border-(--border-hairline) py-3.5 text-left min-[390px]:grid-cols-3 min-[390px]:gap-2 min-[390px]:text-center ${className}`}
     >
       <div>
-        <p className="font-mono text-[11px] text-[#8A8377]">BED</p>
-        <p className="mt-0.5 text-xs font-semibold text-[#181715]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-(--text-muted)">Bed</p>
+        <p className="mt-0.5 text-xs font-semibold leading-relaxed text-(--text-primary)">
           {formatBeds(beds)}
         </p>
       </div>
-      <div className="border-x border-[#E6DFD1]">
-        <p className="font-mono text-[11px] text-[#8A8377]">CLIMATE</p>
-        <p className="mt-0.5 text-xs font-semibold text-[#181715]">
+      <div className="min-[390px]:border-x min-[390px]:border-(--border-hairline) min-[390px]:px-2">
+        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-(--text-muted)">Climate</p>
+        <p className="mt-0.5 text-xs font-semibold leading-relaxed text-(--text-primary)">
           {climate}
         </p>
       </div>
       <div>
-        <p className="font-mono text-[11px] text-[#8A8377]">BATH</p>
-        <p className="mt-0.5 text-xs font-semibold text-[#181715]">
+        <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-(--text-muted)">Bath</p>
+        <p className="mt-0.5 text-xs font-semibold leading-relaxed text-(--text-primary)">
           {formatBathrooms(bathrooms)}
         </p>
       </div>

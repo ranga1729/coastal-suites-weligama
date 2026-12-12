@@ -1,4 +1,4 @@
-import { VillaSuite } from "@/types/types";
+﻿import { VillaSuite } from "@/types/types";
 import PerSuiteInspectorCard from "./per-suite-inspector-card";
 import SuiteSelectorCardBottom from "./suite-selector-card-bottom";
 import FullVillaInspectorCard from "./full-villa-inspector-card";
@@ -11,20 +11,26 @@ interface Props {
   fullVillaMode: boolean;
 }
 
-export default function SuiteInspectorCard({ handleSelectSuite, activeSuite, fullVillaMode }: Props) {
-    return (
-      <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-[#E6DFD1] bg-[#FCFBF7] p-6">
+export default function SuiteInspectorCard({
+  handleSelectSuite,
+  activeSuite,
+  fullVillaMode,
+}: Props) {
+  return (
+    <div className="flex h-full flex-col justify-between rounded-xl border border-(--border-hairline) bg-(--bg-canvas) p-4 sm:p-6">
+      <div>
         {fullVillaMode ? (
           <FullVillaInspectorCard />
         ) : (
-          <PerSuiteInspectorCard 
-            handleSelectSuite={handleSelectSuite} 
-            activeSuite={activeSuite} 
+          <PerSuiteInspectorCard
+            handleSelectSuite={handleSelectSuite}
+            activeSuite={activeSuite}
           />
         )}
-
-        {/* Bottom CTA */}
-        <SuiteSelectorCardBottom />
       </div>
-    )
+
+      {/* Bottom CTA */}
+      <SuiteSelectorCardBottom />
+    </div>
+  );
 }
