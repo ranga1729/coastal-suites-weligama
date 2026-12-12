@@ -1,14 +1,28 @@
 ﻿"use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Check, Copy, MapPin } from "lucide-react";
-import { GoogleMapsEmbed } from "@next/third-parties/google";
 import { PROPERTY_LOCATION } from "@/data/data";
+import GoogleMapCanvas from "./google-map-canvas";
+
+const LeafletMapCanvas = dynamic(() => import("./leaflet-map-canvas"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center">
+      <div className="flex size-10 items-center justify-center rounded-full bg-(--accent-botanical-bg) text-(--accent-botanical)">
+        <MapPin className="size-5" aria-hidden="true" />
+      </div>
+      <p className="font-mono text-xs uppercase tracking-[0.08em] text-(--accent-botanical)">
+        Loading map…
+      </p>
+    </div>
+  ),
+});
 
 export default function PropertyLocationMap() {
   const [copied, setCopied] = useState(false);
 
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
   const rawCoordinates = `${PROPERTY_LOCATION.lat}, ${PROPERTY_LOCATION.lng}`;
 
   const handleCopyCoordinates = async () => {
@@ -48,30 +62,10 @@ export default function PropertyLocationMap() {
         </div>
 
         <div className="mt-8 overflow-hidden rounded-3xl border border-(--border-hairline) bg-(--bg-surface)">
+          {/* Map Viewport — Swap between <LeafletMapCanvas /> and <GoogleMapCanvas /> */}
           <div className="relative h-72 w-full bg-(--bg-subtle) sm:h-88">
-            {apiKey ? (
-              <GoogleMapsEmbed
-                apiKey={apiKey}
-                height={352}
-                width="100%"
-                mode="place"
-                q={PROPERTY_LOCATION.embedQuery}
-                zoom="16"
-                style="border:0; width:100%; height:100%; display:block;"
-              />
-            ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center">
-                <div className="flex size-10 items-center justify-center rounded-full bg-(--accent-botanical-bg) text-(--accent-botanical)">
-                  <MapPin className="size-5" aria-hidden="true" />
-                </div>
-                <p className="font-mono text-xs uppercase tracking-[0.08em] text-(--accent-botanical)">
-                  {PROPERTY_LOCATION.coordinatesLabel}
-                </p>
-                <p className="max-w-sm text-sm leading-relaxed text-(--text-secondary)">
-                  Add <span className="font-mono text-[12px]">NEXT_PUBLIC_GOOGLE_MAPS_API_KEY</span> to preview the live map.
-                </p>
-              </div>
-            )}
+            <LeafletMapCanvas />
+            {/* <GoogleMapCanvas /> */}
           </div>
 
           <div className="flex flex-col justify-between gap-5 border-t border-(--border-hairline) bg-(--bg-canvas) p-5 sm:px-6 md:flex-row md:items-center">
@@ -98,9 +92,15 @@ export default function PropertyLocationMap() {
                 aria-label={copied ? "Coordinates copied" : "Copy coordinates"}
               >
                 {copied ? (
-                  <Check className="size-3.5 text-(--accent-botanical)" aria-hidden="true" />
+                  <Check
+                    className="size-3.5 text-(--accent-botanical)"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <Copy className="size-3.5 text-(--text-muted)" aria-hidden="true" />
+                  <Copy
+                    className="size-3.5 text-(--text-muted)"
+                    aria-hidden="true"
+                  />
                 )}
                 <span>{copied ? "Copied" : "Copy coordinates"}</span>
               </button>
