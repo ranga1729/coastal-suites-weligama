@@ -12,12 +12,26 @@ interface Props {
   isHighlighted: (id: SuiteId) => boolean;
 }
 
+const COLORS = {
+  ink: "var(--text-primary)",
+  inkSoft: "var(--text-secondary)",
+  muted: "var(--text-muted)",
+  line: "var(--border-hairline)",
+  canvas: "var(--bg-canvas)",
+  surface: "var(--bg-surface)",
+  subtle: "var(--bg-subtle)",
+  botanical: "var(--accent-botanical)",
+  botanicalBg: "var(--accent-botanical-bg)",
+  gold: "var(--accent-primary)",
+  goldHover: "var(--accent-hover)",
+  goldTint: "var(--accent-tint)",
+} as const;
+
 export default function FloorPlanBlueprint({
   suite01Active,
   suite02Active,
   suite03Active,
   handleSelectSuite,
-  isHighlighted,
 }: Props) {
   return (
     <div className="flex flex-col justify-between rounded-xl border border-(--border-hairline) bg-(--bg-canvas) p-3 md:p-4">
@@ -43,7 +57,7 @@ export default function FloorPlanBlueprint({
                 <path
                   d="M 24 0 L 0 0 0 24"
                   fill="none"
-                  stroke="#E6DFD1"
+                  stroke={COLORS.line}
                   strokeWidth="0.6"
                   strokeOpacity="0.65"
                 />
@@ -61,7 +75,7 @@ export default function FloorPlanBlueprint({
                   dx="0"
                   dy="8"
                   stdDeviation="6"
-                  floodColor="#181715"
+                  floodColor={COLORS.ink}
                   floodOpacity="0.10"
                 />
               </filter>
@@ -74,8 +88,8 @@ export default function FloorPlanBlueprint({
               width="800"
               height="462"
               rx="16"
-              fill="#F4EFE4"
-              stroke="#E6DFD1"
+              fill={COLORS.subtle}
+              stroke={COLORS.line}
               strokeWidth="1.5"
             />
             <rect
@@ -95,8 +109,8 @@ export default function FloorPlanBlueprint({
                 width="748"
                 height="94"
                 rx="14"
-                fill="#EBF1EE"
-                stroke="#3E6359"
+                fill={COLORS.botanicalBg}
+                stroke={COLORS.botanical}
                 strokeWidth="1.1"
                 strokeDasharray="4 4"
               />
@@ -112,68 +126,66 @@ export default function FloorPlanBlueprint({
                   width="74"
                   height="76"
                   rx="8"
-                  fill={suite01Active ? "#FDF4DC" : "#FFFFFF"}
-                  stroke={suite01Active ? "#D99B26" : "#3E6359"}
+                  fill={suite01Active ? COLORS.goldTint : COLORS.surface}
+                  stroke={suite01Active ? COLORS.goldHover : COLORS.botanical}
                   strokeWidth={suite01Active ? 1.8 : 1}
                 />
                 {/* Two Burner Rings + Prep Sink Line Art */}
                 <circle
                   cx="67"
-                  cy="51"
-                  r="5.5"
+                  cy="64"
+                  r="9"
                   fill="none"
-                  stroke="#3E6359"
-                  strokeWidth="1"
+                  stroke={COLORS.botanical}
+                  strokeWidth="0.9"
                 />
                 <circle
-                  cx="84"
-                  cy="51"
-                  r="5.5"
+                  cx="67"
+                  cy="64"
+                  r="6.5"
                   fill="none"
-                  stroke="#3E6359"
-                  strokeWidth="1"
+                  stroke={COLORS.botanical}
+                  strokeWidth="0.6"
                 />
-                <rect
-                  x="95"
-                  y="45"
-                  width="14"
-                  height="12"
-                  rx="2"
+                <circle
+                  cx="67"
+                  cy="88"
+                  r="7.5"
                   fill="none"
-                  stroke="#3E6359"
+                  stroke={COLORS.botanical}
                   strokeWidth="0.9"
                 />
                 <text
-                  x="83"
-                  y="75"
+                  x="95"
+                  y="62"
                   textAnchor="middle"
-                  fill="#181715"
-                  fontSize="7.2"
-                  fontFamily="monospace"
+                  fill={COLORS.ink}
+                  fontSize="8.5"
                   fontWeight="700"
-                >
-                  OUTDOOR
-                </text>
-                <text
-                  x="83"
-                  y="85"
-                  textAnchor="middle"
-                  fill="#3E6359"
-                  fontSize="6.8"
                   fontFamily="monospace"
-                  fontWeight="600"
                 >
-                  MINI-KITCHEN
+                  MINI
                 </text>
                 <text
-                  x="83"
-                  y="98"
+                  x="95"
+                  y="73"
                   textAnchor="middle"
-                  fill="#8A8377"
+                  fill={COLORS.botanical}
+                  fontSize="8.5"
+                  fontWeight="700"
+                  fontFamily="monospace"
+                >
+                  KITCHEN
+                </text>
+                <text
+                  x="95"
+                  y="91"
+                  textAnchor="middle"
+                  fill={COLORS.muted}
                   fontSize="6.5"
                   fontFamily="monospace"
                 >
-                  SUITE 01
+                  (PAIRED)
                 </text>
               </g>
 
@@ -188,258 +200,296 @@ export default function FloorPlanBlueprint({
                   width="74"
                   height="76"
                   rx="8"
-                  fill={suite03Active ? "#FDF4DC" : "#FFFFFF"}
-                  stroke={suite03Active ? "#D99B26" : "#3E6359"}
+                  fill={suite03Active ? COLORS.goldTint : COLORS.surface}
+                  stroke={suite03Active ? COLORS.goldHover : COLORS.botanical}
                   strokeWidth={suite03Active ? 1.8 : 1}
                 />
-                {/* Prep Sink + Two Burner Rings Line Art */}
-                <rect
-                  x="711"
-                  y="45"
-                  width="14"
-                  height="12"
-                  rx="2"
+                {/* Two Burner Rings + Prep Sink Line Art */}
+                <circle
+                  cx="753"
+                  cy="64"
+                  r="9"
                   fill="none"
-                  stroke="#3E6359"
+                  stroke={COLORS.botanical}
                   strokeWidth="0.9"
                 />
                 <circle
-                  cx="736"
-                  cy="51"
-                  r="5.5"
+                  cx="753"
+                  cy="64"
+                  r="6.5"
                   fill="none"
-                  stroke="#3E6359"
-                  strokeWidth="1"
+                  stroke={COLORS.botanical}
+                  strokeWidth="0.6"
                 />
                 <circle
                   cx="753"
-                  cy="51"
-                  r="5.5"
+                  cy="88"
+                  r="7.5"
                   fill="none"
-                  stroke="#3E6359"
-                  strokeWidth="1"
+                  stroke={COLORS.botanical}
+                  strokeWidth="0.9"
                 />
                 <text
-                  x="737"
-                  y="75"
+                  x="725"
+                  y="62"
                   textAnchor="middle"
-                  fill="#181715"
-                  fontSize="7.2"
-                  fontFamily="monospace"
+                  fill={COLORS.ink}
+                  fontSize="8.5"
                   fontWeight="700"
-                >
-                  OUTDOOR
-                </text>
-                <text
-                  x="737"
-                  y="85"
-                  textAnchor="middle"
-                  fill="#3E6359"
-                  fontSize="6.8"
                   fontFamily="monospace"
-                  fontWeight="600"
                 >
-                  MINI-KITCHEN
+                  MINI
                 </text>
                 <text
-                  x="737"
-                  y="98"
+                  x="725"
+                  y="73"
                   textAnchor="middle"
-                  fill="#8A8377"
+                  fill={COLORS.botanical}
+                  fontSize="8.5"
+                  fontWeight="700"
+                  fontFamily="monospace"
+                >
+                  KITCHEN
+                </text>
+                <text
+                  x="725"
+                  y="91"
+                  textAnchor="middle"
+                  fill={COLORS.muted}
                   fontSize="6.5"
                   fontFamily="monospace"
                 >
-                  SUITE 03
+                  (PAIRED)
                 </text>
               </g>
 
-              {/* Tropical Foliage Clusters */}
-              <circle cx="154" cy="54" r="14" fill="#3E6359" fillOpacity="0.14" />
-              <circle cx="168" cy="62" r="9" fill="#3E6359" fillOpacity="0.22" />
-              <circle cx="666" cy="54" r="14" fill="#3E6359" fillOpacity="0.14" />
-              <circle cx="652" cy="62" r="9" fill="#3E6359" fillOpacity="0.22" />
-
-              {/* Center Garden Title */}
+              {/* Garden Label & Decorative Plant Markers */}
+              <circle cx="154" cy="54" r="14" fill={COLORS.botanical} fillOpacity="0.14" />
+              <circle cx="168" cy="62" r="9" fill={COLORS.botanical} fillOpacity="0.22" />
+              <circle cx="666" cy="54" r="14" fill={COLORS.botanical} fillOpacity="0.14" />
+              <circle cx="652" cy="62" r="9" fill={COLORS.botanical} fillOpacity="0.22" />
               <text
                 x="410"
-                y="65"
+                y="66"
                 textAnchor="middle"
-                fill="#3E6359"
-                fontSize="11.5"
+                fill={COLORS.botanical}
+                fontSize="13"
                 fontFamily="monospace"
                 fontWeight="700"
-                letterSpacing="1.8"
+                letterSpacing="2.5"
               >
-                SHARED GARDEN SPACE
+                SHARED TROPICAL GARDEN
               </text>
               <text
                 x="410"
-                y="82"
+                y="86"
                 textAnchor="middle"
-                fill="#57534A"
-                fontSize="9.5"
+                fill={COLORS.inkSoft}
+                fontSize="8"
+                fontFamily="monospace"
               >
-                Direct rear access via each suite&apos;s door window &middot;
-                Outdoor dining &amp; greenery
+                REAR DOOR WINDOWS OPEN HERE
               </text>
             </g>
 
-            {/* Stationary 2.5D Foundation Slabs (Creates depth when rooms lift) */}
-            <rect x="36" y="145" width="238" height="226" rx="10" fill="#E6DFD1" />
-            <rect x="284" y="145" width="252" height="226" rx="10" fill="#E6DFD1" />
-            <rect x="546" y="145" width="238" height="226" rx="10" fill="#E6DFD1" />
+            {/* ================= 2.5D VILLA BUILDING BASE (GROUND SHADOW) ================= */}
+            <rect x="36" y="145" width="238" height="226" rx="10" fill={COLORS.line} />
+            <rect x="284" y="145" width="252" height="226" rx="10" fill={COLORS.line} />
+            <rect x="546" y="145" width="238" height="226" rx="10" fill={COLORS.line} />
 
-            {/* ================= SUITE 01 (WEST WING - RIGHT EN-SUITE) ================= */}
+            {/* ================= INTERACTIVE 2.5D SUITE GROUPS ================= */}
+
+            {/* Suite 01 - West Garden Room */}
             <SuiteRoomGroup
-              id="suite-01"
+              id="room-1"
               variant="standard"
               active={suite01Active}
               onSelect={() => handleSelectSuite("room-1")}
               x={36}
-              y={138}
-              width={238}
+              y={136}
+              width={236}
               height={226}
               code="SUITE 01"
-              subtitle="25 SQM"
+              subtitle="17 SQM / 183 SQFT"
             />
 
-            {/* ================= SUITE 02 (CENTER 22 SQM - MIRRORED LEFT EN-SUITE) ================= */}
+            {/* Suite 02 - Center Sanctuary Room (Mirrored Layout) */}
             <SuiteRoomGroup
-              id="suite-02"
+              id="room-2"
               variant="mirrored"
               active={suite02Active}
               onSelect={() => handleSelectSuite("room-2")}
               x={284}
-              y={138}
+              y={136}
               width={252}
               height={226}
               code="SUITE 02"
-              subtitle="22 SQM"
+              subtitle="22 SQM / 237 SQFT"
             />
 
-            {/* ================= SUITE 03 (EAST WING - RIGHT EN-SUITE) ================= */}
+            {/* Suite 03 - East Garden Room */}
             <SuiteRoomGroup
-              id="suite-03"
+              id="room-3"
               variant="standard"
               active={suite03Active}
               onSelect={() => handleSelectSuite("room-3")}
-              x={546}
-              y={138}
-              width={238}
+              x={548}
+              y={136}
+              width={236}
               height={226}
               code="SUITE 03"
-              subtitle="20 SQM"
+              subtitle="17 SQM / 183 SQFT"
             />
 
-            {/* Solid Acoustic Dividing Walls (Zero Interconnecting Doors) */}
-            <g>
-              <rect x="275" y="136" width="6" height="230" rx="2" fill="#181715" />
-              <rect x="539" y="136" width="6" height="230" rx="2" fill="#181715" />
-            </g>
-
-            {/* ================= FRONT PRIVATE ENTRANCE DOORS (BOTTOM) ================= */}
-            <g>
-              {[
-                { centerX: 70, label: "ENTRANCE 01", suiteId: "room-1" as SuiteId },
-                { centerX: 376, label: "ENTRANCE 02", suiteId: "room-2" as SuiteId },
-                { centerX: 580, label: "ENTRANCE 03", suiteId: "room-3" as SuiteId },
-              ].map((entry) => {
-                const active = isHighlighted(entry.suiteId);
-                return (
-                  <g
-                    key={entry.label}
-                    onClick={() => handleSelectSuite(entry.suiteId)}
-                    className="cursor-pointer"
-                  >
-                    <line
-                      x1={entry.centerX}
-                      y1="395"
-                      x2={entry.centerX}
-                      y2="373"
-                      stroke={active ? "#D99B26" : "#3E6359"}
-                      strokeWidth="1.8"
-                    />
-                    <polygon
-                      points={`${entry.centerX},367 ${entry.centerX - 4.5},375 ${entry.centerX + 4.5},375`}
-                      fill={active ? "#D99B26" : "#3E6359"}
-                    />
-                    <rect
-                      x={entry.centerX - 42}
-                      y="395"
-                      width="84"
-                      height="18"
-                      rx="9"
-                      fill={active ? "#FDF4DC" : "#FFFFFF"}
-                      stroke={active ? "#D99B26" : "#3E6359"}
-                      strokeWidth="0.9"
-                    />
-                    <text
-                      x={entry.centerX}
-                      y="407"
-                      textAnchor="middle"
-                      fill="#181715"
-                      fontSize="7.8"
-                      fontFamily="monospace"
-                      fontWeight="600"
-                    >
-                      {entry.label}
-                    </text>
-                  </g>
-                );
-              })}
-            </g>
-
-            {/* ================= BEACH PROXIMITY COMPASS BAR ================= */}
-            <g transform="translate(36, 424)">
+            {/* ================= OUTER VILLA WALLS (DRAWN ON TOP FOR DEPTH) ================= */}
+            <g pointerEvents="none">
               <rect
-                x="0"
-                y="0"
-                width="748"
-                height="36"
-                rx="18"
-                fill="#FFFFFF"
-                stroke="#E6DFD1"
-                strokeWidth="1.2"
+                x="36"
+                y="136"
+                width="236"
+                height="226"
+                rx="10"
+                fill="none"
+                stroke={COLORS.ink}
+                strokeWidth="2.2"
               />
-              <circle cx="22" cy="18" r="10.5" fill="#FDF4DC" />
+              <rect
+                x="284"
+                y="136"
+                width="252"
+                height="226"
+                rx="10"
+                fill="none"
+                stroke={COLORS.ink}
+                strokeWidth="2.2"
+              />
+              <rect
+                x="548"
+                y="136"
+                width="236"
+                height="226"
+                rx="10"
+                fill="none"
+                stroke={COLORS.ink}
+                strokeWidth="2.2"
+              />
+              {/* Thick Structural Partition Walls Between Suites */}
+              <rect x="275" y="136" width="6" height="230" rx="2" fill={COLORS.ink} />
+              <rect x="539" y="136" width="6" height="230" rx="2" fill={COLORS.ink} />
+            </g>
+
+            {/* ================= EXTERIOR: FRONT ACCESS CORRIDOR & ENTRANCE ================= */}
+            <g pointerEvents="none">
+              {/* Corridor Zone Background */}
+              <rect
+                x="36"
+                y="370"
+                width="748"
+                height="74"
+                rx="10"
+                fill="rgba(244,239,228,0.4)"
+                stroke="none"
+              />
               <text
-                x="22"
-                y="22"
+                x="410"
+                y="408"
                 textAnchor="middle"
-                fill="#181715"
-                fontSize="11.5"
-                fontWeight="700"
-              >
-                &rarr;
-              </text>
-              <text
-                x="42"
-                y="22"
-                fill="#181715"
-                fontSize="10.5"
+                fill={COLORS.inkSoft}
+                fontSize="10"
                 fontFamily="monospace"
                 fontWeight="600"
+                letterSpacing="2"
               >
-                500M FLAT WALK (~6 MIN) TO WELIGAMA BEACH &amp; SURF BREAK
+                FRONT ACCESS CORRIDOR
+              </text>
+
+              {/* 3 Entrance Marker Badges mapped exactly to the front doors */}
+              {[
+                { cx: 70, label: "01", active: suite01Active },
+                { cx: 376, label: "02", active: suite02Active },
+                { cx: 582, label: "03", active: suite03Active },
+              ].map((marker) => (
+                <g key={marker.label}>
+                  <line
+                    x1={marker.cx}
+                    y1="382"
+                    x2={marker.cx}
+                    y2="416"
+                    stroke={marker.active ? COLORS.goldHover : COLORS.botanical}
+                    strokeWidth="1"
+                    strokeDasharray="3 3"
+                  />
+                  <polygon
+                    points={`${marker.cx},382 ${marker.cx - 4},389 ${marker.cx + 4},389`}
+                    fill={marker.active ? COLORS.goldHover : COLORS.botanical}
+                  />
+                  <circle
+                    cx={marker.cx}
+                    cy="434"
+                    r="16"
+                    fill={marker.active ? COLORS.goldTint : COLORS.surface}
+                    stroke={marker.active ? COLORS.goldHover : COLORS.botanical}
+                    strokeWidth={marker.active ? 1.8 : 1.2}
+                  />
+                  <text
+                    x={marker.cx}
+                    y="438"
+                    textAnchor="middle"
+                    fill={COLORS.ink}
+                    fontSize="9"
+                    fontFamily="monospace"
+                    fontWeight="700"
+                  >
+                    {marker.label}
+                  </text>
+                </g>
+              ))}
+
+              {/* Main Entrance Badge */}
+              <path
+                d="M 36 454 L 410 454 L 410 466 L 36 466 Z"
+                fill="none"
+              />
+              <rect
+                x="340"
+                y="448"
+                width="140"
+                height="24"
+                rx="12"
+                fill={COLORS.surface}
+                stroke={COLORS.line}
+              />
+              <circle cx="362" cy="460" r="10.5" fill={COLORS.goldTint} />
+              <text
+                x="362"
+                y="463"
+                textAnchor="middle"
+                fill={COLORS.ink}
+                fontSize="10"
+                fontWeight="700"
+              >
+                &darr;
               </text>
               <text
-                x="730"
-                y="22"
-                textAnchor="end"
-                fill="#8A8377"
-                fontSize="9.5"
+                x="420"
+                y="463.5"
+                textAnchor="middle"
+                fill={COLORS.ink}
+                fontSize="8.5"
                 fontFamily="monospace"
+                fontWeight="700"
+                letterSpacing="0.8"
               >
-                TOWN &amp; CAFES &rarr;
+                MAIN ENTRANCE
               </text>
             </g>
           </svg>
         </div>
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-(--bg-canvas) to-transparent sm:hidden" />
-      </div>
 
-      {/* Compact Legend Bar under SVG */}
-      <Legend />
+        <Legend />
+      </div>
     </div>
   );
 }
+
+

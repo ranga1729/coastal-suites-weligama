@@ -1,4 +1,18 @@
-﻿import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+
+const COLORS = {
+  ink: "var(--text-primary)",
+  inkSoft: "var(--text-secondary)",
+  muted: "var(--text-muted)",
+  line: "var(--border-hairline)",
+  canvas: "var(--bg-canvas)",
+  surface: "var(--bg-surface)",
+  subtle: "var(--bg-subtle)",
+  botanical: "var(--accent-botanical)",
+  gold: "var(--accent-primary)",
+  goldHover: "var(--accent-hover)",
+  goldTint: "var(--accent-tint)",
+} as const;
 
 /* Individual Interactive 2.5D Suite Group matching the exact architectural plan */
 export default function SuiteRoomGroup({
@@ -87,8 +101,8 @@ export default function SuiteRoomGroup({
         width={width}
         height={height}
         rx="10"
-        fill={active ? "#FDF4DC" : "#FFFFFF"}
-        stroke={active ? "#F2B84B" : "#8A8377"}
+        fill={active ? COLORS.goldTint : COLORS.surface}
+        stroke={active ? COLORS.gold : COLORS.muted}
         strokeWidth={active ? 2.4 : 1.4}
       />
 
@@ -99,7 +113,7 @@ export default function SuiteRoomGroup({
         width={bathWidth - 2}
         height={height - 4}
         rx="6"
-        fill="#FCFBF7"
+        fill={COLORS.canvas}
       />
 
       {/* Bathroom Partition Wall with Top Bathroom Door Opening (y+12 to y+46) */}
@@ -108,7 +122,7 @@ export default function SuiteRoomGroup({
         y1={y}
         x2={partitionX}
         y2={y + 12}
-        stroke="#181715"
+        stroke={COLORS.ink}
         strokeWidth="1.6"
       />
       <line
@@ -116,7 +130,7 @@ export default function SuiteRoomGroup({
         y1={y + 46}
         x2={partitionX}
         y2={y + height}
-        stroke="#181715"
+        stroke={COLORS.ink}
         strokeWidth="1.6"
       />
 
@@ -126,7 +140,7 @@ export default function SuiteRoomGroup({
         y1={y + 12}
         x2={partitionX + 4}
         y2={y + 12}
-        stroke="#181715"
+        stroke={COLORS.ink}
         strokeWidth="1.4"
       />
       <line
@@ -134,7 +148,7 @@ export default function SuiteRoomGroup({
         y1={y + 46}
         x2={partitionX + 4}
         y2={y + 46}
-        stroke="#181715"
+        stroke={COLORS.ink}
         strokeWidth="1.4"
       />
       {/* Subtle Door Leaf Line */}
@@ -143,7 +157,7 @@ export default function SuiteRoomGroup({
         y1={y + 12}
         x2={isMirrored ? partitionX - 18 : partitionX + 18}
         y2={y + 38}
-        stroke="#8A8377"
+        stroke={COLORS.muted}
         strokeWidth="1.1"
         strokeDasharray="2 2"
       />
@@ -151,7 +165,7 @@ export default function SuiteRoomGroup({
         x={isMirrored ? partitionX + 6 : partitionX - 6}
         y={y + 28}
         textAnchor={isMirrored ? "start" : "end"}
-        fill="#57534A"
+        fill={COLORS.inkSoft}
         fontSize="6.5"
         fontFamily="monospace"
         fontWeight="600"
@@ -162,7 +176,7 @@ export default function SuiteRoomGroup({
         x={isMirrored ? partitionX + 6 : partitionX - 6}
         y={y + 36}
         textAnchor={isMirrored ? "start" : "end"}
-        fill="#57534A"
+        fill={COLORS.inkSoft}
         fontSize="6.5"
         fontFamily="monospace"
         fontWeight="600"
@@ -178,7 +192,7 @@ export default function SuiteRoomGroup({
         height={34}
         rx="2"
         fill="none"
-        stroke="#8A8377"
+        stroke={COLORS.muted}
         strokeWidth="0.9"
       />
       <line
@@ -186,7 +200,7 @@ export default function SuiteRoomGroup({
         y1={y + 62}
         x2={bathX + bathWidth - 9}
         y2={y + 96}
-        stroke="#8A8377"
+        stroke={COLORS.muted}
         strokeWidth="0.7"
       />
       <circle
@@ -194,14 +208,14 @@ export default function SuiteRoomGroup({
         cy={y + 114}
         r="7"
         fill="none"
-        stroke="#8A8377"
+        stroke={COLORS.muted}
         strokeWidth="0.9"
       />
       <text
         x={bathX + bathWidth / 2}
         y={y + 168}
         textAnchor="middle"
-        fill="#8A8377"
+        fill={COLORS.muted}
         fontSize="7.5"
         fontFamily="monospace"
         fontWeight="600"
@@ -219,7 +233,7 @@ export default function SuiteRoomGroup({
           y1={y}
           x2={doorWindowX + doorWindowW}
           y2={y}
-          stroke={active ? "#FDF4DC" : "#FFFFFF"}
+          stroke={active ? COLORS.goldTint : COLORS.surface}
           strokeWidth="3.5"
         />
         {/* Double-glazed sliding door window rails */}
@@ -228,7 +242,7 @@ export default function SuiteRoomGroup({
           y1={y - 1.5}
           x2={doorWindowX + doorWindowW}
           y2={y - 1.5}
-          stroke="#3E6359"
+          stroke={COLORS.botanical}
           strokeWidth="1.6"
         />
         <line
@@ -236,7 +250,7 @@ export default function SuiteRoomGroup({
           y1={y + 1.5}
           x2={doorWindowX + doorWindowW}
           y2={y + 1.5}
-          stroke="#3E6359"
+          stroke={COLORS.botanical}
           strokeWidth="1.6"
         />
         {/* Jamb Tick Marks */}
@@ -245,7 +259,7 @@ export default function SuiteRoomGroup({
           y1={y - 5}
           x2={doorWindowX}
           y2={y + 5}
-          stroke="#181715"
+          stroke={COLORS.ink}
           strokeWidth="1.5"
         />
         <line
@@ -253,168 +267,40 @@ export default function SuiteRoomGroup({
           y1={y - 5}
           x2={doorWindowX + doorWindowW}
           y2={y + 5}
-          stroke="#181715"
+          stroke={COLORS.ink}
           strokeWidth="1.5"
         />
         <text
           x={doorWindowX + doorWindowW / 2}
-          y={y + 14}
+          y={y - 10}
           textAnchor="middle"
-          fill="#3E6359"
-          fontSize="6.8"
+          fill={COLORS.botanical}
+          fontSize="6.5"
           fontFamily="monospace"
-          fontWeight="700"
+          fontWeight="600"
         >
           DOOR WINDOW
         </text>
       </g>
 
-      {/* ================= TABLE ================= */}
+      {/* ================= FRONT ENTRANCE DOOR (BOTTOM WALL) ================= */}
       <g>
-        <rect
-          x={tableX}
-          y={tableY}
-          width={tableW}
-          height={tableH}
-          rx="3"
-          fill="#FCFBF7"
-          stroke="#8A8377"
-          strokeWidth="1"
-        />
-        <text
-          x={tableX + tableW / 2}
-          y={tableY + tableH / 2 + 2}
-          textAnchor="middle"
-          fill="#57534A"
-          fontSize="6.8"
-          fontFamily="monospace"
-          fontWeight="600"
-          transform={`rotate(90 ${tableX + tableW / 2} ${tableY + tableH / 2})`}
-        >
-          TABLE
-        </text>
-      </g>
-
-      {/* ================= CUPBOARD ================= */}
-      <g>
-        <rect
-          x={cupboardX}
-          y={cupboardY}
-          width={cupboardW}
-          height={cupboardH}
-          rx="5"
-          fill="#FCFBF7"
-          stroke="#8A8377"
-          strokeWidth="1"
-        />
-        <text
-          x={cupboardX + cupboardW / 2}
-          y={cupboardY + cupboardH / 2 + 2.5}
-          textAnchor="middle"
-          fill="#57534A"
-          fontSize="6.3"
-          fontFamily="monospace"
-          fontWeight="600"
-        >
-          CUPBOARD
-        </text>
-      </g>
-
-      {/* ================= KING BED (HORIZONTAL ORIENTATION) ================= */}
-      <g>
-        <rect
-          x={bedX}
-          y={bedY}
-          width={bedW}
-          height={bedH}
-          rx="5"
-          fill="#FFFFFF"
-          stroke={active ? "#D99B26" : "#8A8377"}
-          strokeWidth="1.2"
-        />
-        {/* Headboard on Right Side (against Bathroom wall or outer wall) */}
-        <rect
-          x={bedX + bedW - 8}
-          y={bedY}
-          width="8"
-          height={bedH}
-          rx="2"
-          fill={active ? "#F2B84B" : "#E6DFD1"}
-        />
-        {/* Two King Pillows */}
-        <rect
-          x={bedX + bedW - 24}
-          y={bedY + 7}
-          width="13"
-          height="20"
-          rx="3"
-          fill="#FCFBF7"
-          stroke="#8A8377"
-          strokeWidth="0.9"
-        />
-        <rect
-          x={bedX + bedW - 24}
-          y={bedY + bedH - 27}
-          width="13"
-          height="20"
-          rx="3"
-          fill="#FCFBF7"
-          stroke="#8A8377"
-          strokeWidth="0.9"
-        />
-        <text
-          x={bedX + (bedW - 24) / 2}
-          y={bedY + bedH / 2 + 3}
-          textAnchor="middle"
-          fill="#57534A"
-          fontSize="8"
-          fontFamily="monospace"
-          fontWeight="600"
-        >
-          KING BED
-        </text>
-      </g>
-
-      {/* ================= SUITE CODE & SPEC FOOTER ================= */}
-      <text
-        x={labelCenterX}
-        y={y + height - 22}
-        textAnchor="middle"
-        fill="#181715"
-        fontSize="11.5"
-        fontWeight="700"
-        letterSpacing="0.5"
-      >
-        {code}
-      </text>
-      <text
-        x={labelCenterX}
-        y={y + height - 10}
-        textAnchor="middle"
-        fill="#57534A"
-        fontSize="7.2"
-        fontFamily="monospace"
-      >
-        {subtitle}
-      </text>
-
-      {/* ================= FRONT ROOM ENTRANCE DOOR (BOTTOM WALL) ================= */}
-      <g>
+        {/* Clear background break on bottom wall */}
         <line
           x1={entranceDoorX}
           y1={y + height}
           x2={entranceDoorX + entranceDoorW}
           y2={y + height}
-          stroke={active ? "#D99B26" : "#3E6359"}
+          stroke={active ? COLORS.canvas : COLORS.subtle}
           strokeWidth="3.5"
         />
-        {/* Door Jamb Ticks */}
+        {/* Door Threshold Jambs */}
         <line
           x1={entranceDoorX}
           y1={y + height - 5}
           x2={entranceDoorX}
           y2={y + height + 5}
-          stroke="#181715"
+          stroke={COLORS.muted}
           strokeWidth="1.5"
         />
         <line
@@ -422,19 +308,206 @@ export default function SuiteRoomGroup({
           y1={y + height - 5}
           x2={entranceDoorX + entranceDoorW}
           y2={y + height + 5}
-          stroke="#181715"
+          stroke={COLORS.muted}
           strokeWidth="1.5"
         />
-        {/* Inward Door Swing Leaf */}
-        <line
-          x1={entranceDoorX}
-          y1={y + height}
-          x2={entranceDoorX + 24}
-          y2={y + height - 20}
-          stroke="#3E6359"
-          strokeWidth="1.2"
-        />
+        <text
+          x={entranceDoorX + entranceDoorW / 2}
+          y={y + height + 14}
+          textAnchor="middle"
+          fill={COLORS.inkSoft}
+          fontSize="6.5"
+          fontFamily="monospace"
+          fontWeight="600"
+        >
+          ENTRANCE
+        </text>
       </g>
+
+      {/* ================= BEDROOM FURNITURE (DYNAMIC LAYOUT) ================= */}
+
+      {/* Work Table (Left side standard, Middle mirrored) */}
+      <rect
+        x={tableX}
+        y={tableY}
+        width={tableW}
+        height={tableH}
+        rx="4"
+        fill={COLORS.surface}
+        stroke={active ? COLORS.goldHover : COLORS.muted}
+        strokeWidth="0.9"
+      />
+      {/* Chair tucked under the table */}
+      <rect
+        x={tableX + 6}
+        y={tableY + 24}
+        width={12}
+        height={24}
+        rx="3"
+        fill={active ? COLORS.gold : COLORS.line}
+        stroke="none"
+      />
+      {/* Rug Mat under table (Standard layout only) */}
+      {!isMirrored && (
+        <rect
+          x={tableX - 2}
+          y={tableY + 6}
+          width={tableW + 4}
+          height={40}
+          rx="2"
+          fill={COLORS.canvas}
+          stroke={COLORS.muted}
+          strokeWidth="0.5"
+          strokeDasharray="2 2"
+        />
+      )}
+      <text
+        x={tableX + tableW / 2}
+        y={tableY + 62}
+        textAnchor="middle"
+        fill={COLORS.inkSoft}
+        fontSize="6.5"
+        fontFamily="monospace"
+        transform={`rotate(-90 ${tableX + tableW / 2} ${tableY + 62})`}
+      >
+        TABLE
+      </text>
+
+      {/* Cupboard (Bottom-left standard, Top-right mirrored) */}
+      <g>
+        <rect
+          x={cupboardX}
+          y={cupboardY}
+          width={cupboardW}
+          height={cupboardH}
+          rx="3"
+          fill={COLORS.canvas}
+          stroke={COLORS.muted}
+          strokeWidth="0.9"
+        />
+        <line
+          x1={cupboardX + cupboardW / 2}
+          y1={cupboardY}
+          x2={cupboardX + cupboardW / 2}
+          y2={cupboardY + cupboardH}
+          stroke={COLORS.muted}
+          strokeWidth="0.6"
+        />
+        <text
+          x={cupboardX + cupboardW / 2}
+          y={cupboardY + 26}
+          textAnchor="middle"
+          fill={COLORS.inkSoft}
+          fontSize="7"
+          fontFamily="monospace"
+        >
+          CUPBOARD
+        </text>
+      </g>
+
+      {/* King Bed (Horizontal orientation) */}
+      <rect
+        x={bedX}
+        y={bedY}
+        width={bedW}
+        height={bedH}
+        rx="6"
+        fill={active ? COLORS.goldTint : COLORS.surface}
+        stroke={active ? COLORS.goldHover : COLORS.muted}
+        strokeWidth="1.2"
+      />
+      {/* Pillows */}
+      <rect
+        x={bedX + 6}
+        y={bedY + 8}
+        width={20}
+        height={44}
+        rx="4"
+        fill={active ? COLORS.gold : COLORS.line}
+      />
+      <rect
+        x={bedX + bedW - 26}
+        y={bedY + 8}
+        width={20}
+        height={44}
+        rx="4"
+        fill={active ? COLORS.gold : COLORS.line}
+      />
+      <text
+        x={bedX + bedW / 2}
+        y={bedY + 36}
+        textAnchor="middle"
+        fill={COLORS.ink}
+        fontSize="8.5"
+        fontWeight="700"
+        fontFamily="monospace"
+        letterSpacing="1.5"
+      >
+        KING BED
+      </text>
+
+      {/* ================= SUITE TEXT LABELS (CENTERED) ================= */}
+      <text
+        x={labelCenterX}
+        y={y + 42}
+        textAnchor="middle"
+        fill={COLORS.inkSoft}
+        fontSize="11"
+        fontFamily="monospace"
+        fontWeight="700"
+        letterSpacing="1.5"
+      >
+        {code}
+      </text>
+      <text
+        x={labelCenterX}
+        y={y + 60}
+        textAnchor="middle"
+        fill={active ? COLORS.goldHover : COLORS.botanical}
+        fontSize="8.5"
+        fontFamily="monospace"
+        fontWeight="600"
+      >
+        {subtitle}
+      </text>
+
+      {/* EN-SUITE Label Pill */}
+      <g transform={`translate(${labelCenterX - 30}, ${y + 70})`}>
+        <rect
+          width="60"
+          height="18"
+          rx="9"
+          fill="none"
+          stroke={COLORS.ink}
+          strokeWidth="0.8"
+        />
+        <text
+          x="30"
+          y="11.5"
+          textAnchor="middle"
+          fill={COLORS.ink}
+          fontSize="7.5"
+          fontFamily="monospace"
+          fontWeight="700"
+          letterSpacing="0.8"
+        >
+          EN-SUITE
+        </text>
+      </g>
+
+      {/* MAX 2 GUESTS */}
+      <text
+        x={labelCenterX}
+        y={y + 196}
+        textAnchor="middle"
+        fill={COLORS.botanical}
+        fontSize="7"
+        fontFamily="monospace"
+        fontWeight="600"
+        letterSpacing="0.5"
+      >
+        MAX 2 GUESTS
+      </text>
     </motion.g>
   );
 }
