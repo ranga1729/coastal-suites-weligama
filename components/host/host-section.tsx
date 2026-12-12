@@ -6,7 +6,7 @@ export default function HostSection() {
   return (
     <section
       id="host"
-      className="w-full bg-[#F4EFE4] text-[#181715] py-16 md:py-24 border-b border-[#E6DFD1]"
+      className="w-full scroll-mt-24 border-b border-[#E6DFD1] bg-[#F4EFE4] py-16 text-[#181715] md:py-24"
     >
       <div className="max-w-340 mx-auto px-6 md:px-12">
         <div className="rounded-3xl border border-[#E6DFD1] bg-[#FCFBF7] p-6 sm:p-10 lg:p-12">
@@ -75,7 +75,7 @@ export default function HostSection() {
 
               <div className="mt-7">
                 <Link
-                  href="/contact"
+                  href="/#plan-your-stay"
                   className="inline-flex items-center justify-center rounded-full bg-[#F2B84B] hover:bg-[#D99B26] px-6 py-3 text-sm font-medium text-[#181715] transition-colors"
                 >
                   Message the Host

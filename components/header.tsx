@@ -103,7 +103,7 @@ export default function Header() {
               "focus-visible:ring-(--accent-primary)/40",
             )}
           >
-            <Link href="/contact">Check Availability</Link>
+            <Link href="/#plan-your-stay">Check Availability</Link>
           </Button>
 
           <Sheet>
@@ -153,7 +153,7 @@ export default function Header() {
                     asChild
                     className="w-full rounded-full bg-(--accent-primary) px-6 py-3 text-(--text-primary) hover:bg-(--accent-hover)"
                   >
-                    <Link href="/contact">Check Availability</Link>
+                    <Link href="/#plan-your-stay">Check Availability</Link>
                   </Button>
                 </SheetClose>
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-(--text-muted)">

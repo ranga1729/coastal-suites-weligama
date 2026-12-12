@@ -44,8 +44,9 @@ function ContactIconLink({ item }: { item: ContactLink }) {
 export default function MainCtaSection() {
   return (
     <section
+      id="plan-your-stay"
       aria-label="Plan your stay"
-      className="mx-auto max-w-360 px-4 py-10 sm:px-8 md:py-16 lg:px-12"
+      className="mx-auto max-w-360 scroll-mt-24 px-4 py-10 sm:px-8 md:py-16 lg:px-12"
     >
       <div className="rounded-3xl border border-(--border-hairline) bg-(--bg-subtle) px-6 py-10 sm:px-10 sm:py-12">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
