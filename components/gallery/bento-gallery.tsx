@@ -36,7 +36,9 @@ function getBentoSpanClass(index: number): string {
 }
 
 export default function BentoGallery() {
-  const [activeCategory, setActiveCategory] = useState<"all" | GalleryCategory>("all");
+  const [activeCategory, setActiveCategory] = useState<"all" | GalleryCategory>(
+    "all",
+  );
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredPhotos = useMemo(() => {
@@ -50,7 +52,7 @@ export default function BentoGallery() {
       bedroom: GalleryPhotos.filter((p) => p.category === "bedroom").length,
       bathroom: GalleryPhotos.filter((p) => p.category === "bathroom").length,
       exterior: GalleryPhotos.filter((p) => p.category === "exterior").length,
-      other: GalleryPhotos.filter((p) => p.category == "other").length
+      other: GalleryPhotos.filter((p) => p.category === "other").length,
     };
   }, []);
 
@@ -58,38 +60,44 @@ export default function BentoGallery() {
   useEffect(() => {
     if (lightboxIndex === null) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxIndex(null);
       if (e.key === "ArrowRight") {
         setLightboxIndex((prev) =>
-          prev === null ? null : (prev + 1) % filteredPhotos.length
+          prev === null ? null : (prev + 1) % filteredPhotos.length,
         );
       }
       if (e.key === "ArrowLeft") {
         setLightboxIndex((prev) =>
           prev === null
             ? null
-            : (prev - 1 + filteredPhotos.length) % filteredPhotos.length
+            : (prev - 1 + filteredPhotos.length) % filteredPhotos.length,
         );
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [lightboxIndex, filteredPhotos.length]);
 
   const activePhoto: GalleryPhoto | null =
-    lightboxIndex !== null ? filteredPhotos[lightboxIndex] ?? null : null;
+    lightboxIndex !== null ? (filteredPhotos[lightboxIndex] ?? null) : null;
 
   return (
     <>
       {/* Sticky Filter Bar */}
-      <div className="sticky top-(--header-h) z-30 border-y border-[#E6DFD1] bg-[#FCFBF7]/90 backdrop-blur-md">
-        <div className="max-w-360 mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div className="sticky top-(--header-h) z-30 border-y border-(--border-hairline) bg-[rgba(252,251,247,0.94)] backdrop-blur-md">
+        <div className="mx-auto flex max-w-360 flex-col gap-3 px-4 py-3 sm:px-8 sm:py-3.5 lg:flex-row lg:items-center lg:justify-between lg:px-12">
           <div
             role="tablist"
             aria-label="Filter property gallery by space"
-            className="flex flex-wrap items-center gap-2"
+            className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0 lg:pb-0"
           >
             {GalleryCategories.map((cat) => {
               const isActive = activeCategory === cat.key;
@@ -103,18 +111,18 @@ export default function BentoGallery() {
                     setActiveCategory(cat.key);
                     setLightboxIndex(null);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) ${
                     isActive
-                      ? "bg-[#F2B84B] text-[#181715]"
-                      : "bg-white border border-[#E6DFD1] text-[#57534A] hover:border-[#181715]/40 hover:text-[#181715]"
+                      ? "bg-(--accent-primary) text-(--text-primary)"
+                      : "border border-(--border-hairline) bg-(--bg-surface) text-(--text-secondary) hover:border-(--accent-primary) hover:text-(--text-primary)"
                   }`}
                 >
                   <span>{cat.label}</span>
                   <span
-                    className={`font-mono text-[11px] px-1.5 py-0.5 rounded-full ${
+                    className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] ${
                       isActive
-                        ? "bg-[#181715]/10 text-[#181715]"
-                        : "bg-[#F4EFE4] text-[#8A8377]"
+                        ? "bg-(--text-primary)/10 text-(--text-primary)"
+                        : "bg-(--bg-subtle) text-(--text-muted)"
                     }`}
                   >
                     {counts[cat.key]}
@@ -124,15 +132,15 @@ export default function BentoGallery() {
             })}
           </div>
 
-          <p className="hidden md:block font-mono text-xs tracking-[0.08em] uppercase text-[#8A8377]">
-            Click any frame to expand
+          <p className="hidden font-mono text-xs uppercase tracking-[0.08em] text-(--text-muted) md:block">
+            Tap any photo to expand
           </p>
         </div>
       </div>
 
       {/* Full-Width Bento Mosaic Grid */}
-      <div className="max-w-360 mx-auto px-4 sm:px-8 lg:px-12 py-8 md:py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 grid-flow-dense auto-rows-62.5 sm:auto-rows-65 lg:auto-rows-68.75 gap-4">
+      <div className="mx-auto max-w-360 px-4 py-8 sm:px-8 md:py-12 lg:px-12">
+        <div className="grid grid-flow-dense auto-rows-[minmax(14.5rem,auto)] grid-cols-1 gap-4 sm:auto-rows-[minmax(16rem,auto)] sm:grid-cols-2 lg:auto-rows-68.75 lg:grid-cols-12">
           {filteredPhotos.map((photo, index) => {
             const isHeroTile = index % 8 === 0 || index % 8 === 5;
 
@@ -141,8 +149,9 @@ export default function BentoGallery() {
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIndex(index)}
-                className={`group relative overflow-hidden rounded-2xl border border-[#E6DFD1] bg-[#F4EFE4] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B84B] cursor-zoom-in ${getBentoSpanClass(
-                  index
+                aria-label={`Open photo: ${photo.title}`}
+                className={`group relative min-h-58 overflow-hidden rounded-2xl border border-(--border-hairline) bg-(--bg-subtle) text-left cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-canvas) ${getBentoSpanClass(
+                  index,
                 )}`}
               >
                 <Image
@@ -158,29 +167,34 @@ export default function BentoGallery() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
 
-                {/* Subtle Bottom Scrim on Hover */}
-                <div className="absolute inset-0 bg-linear-to-t from-[#181715]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                {/* Bottom Scrim */}
+                <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent opacity-85 transition-opacity duration-300 [@media(hover:hover)]:opacity-55 [@media(hover:hover)]:group-hover:opacity-100" />
 
                 {/* Top-Left Category Pill */}
-                <span className="absolute top-3.5 left-3.5 rounded-full bg-[#FCFBF7]/90 backdrop-blur-md border border-[#E6DFD1] px-3 py-1 font-mono text-[10px] font-medium tracking-[0.08em] uppercase text-[#3E6359]">
+                <span className="absolute left-3.5 top-3.5 rounded-full border border-(--border-hairline) bg-[rgba(252,251,247,0.92)] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-(--accent-botanical) backdrop-blur-md">
                   {photo.category}
                 </span>
 
-                {/* Bottom Frosted Caption Pill on Hover */}
-                <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                  <div className="rounded-xl bg-[#FCFBF7]/92 backdrop-blur-md border border-[#E6DFD1] px-3.5 py-2.5">
-                    <p className="text-sm font-medium text-[#181715]">
+                {/* Caption (always visible on touch/mobile, richer on hover devices) */}
+                <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-3 transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-90 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+                  <div className="min-w-0 rounded-xl border border-(--border-hairline) bg-[rgba(252,251,247,0.94)] px-3.5 py-2.5 backdrop-blur-md">
+                    <p className="text-sm font-medium text-(--text-primary)">
                       {photo.title}
                     </p>
-                    {isHeroTile && (
-                      <p className="mt-0.5 text-xs text-[#57534A] line-clamp-1">
-                        {photo.caption}
-                      </p>
-                    )}
+                    <p
+                      className={`mt-0.5 text-xs leading-relaxed text-(--text-secondary) ${
+                        isHeroTile ? "line-clamp-2 sm:line-clamp-1" : "line-clamp-1"
+                      } [@media(hover:hover)]:line-clamp-2`}
+                    >
+                      {photo.caption}
+                    </p>
                   </div>
 
-                  <span className="shrink-0 h-9 w-9 rounded-full bg-[#F2B84B] text-[#181715] flex items-center justify-center text-sm font-medium shadow-sm">
-                    ↗
+                  <span
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-(--accent-primary) text-sm font-medium text-(--text-primary) shadow-sm"
+                    aria-hidden="true"
+                  >
+                    +
                   </span>
                 </div>
               </button>
@@ -196,18 +210,24 @@ export default function BentoGallery() {
           aria-modal="true"
           aria-label={activePhoto.title}
           onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-50 bg-[#181715]/92 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8"
+          className="fixed inset-0 z-50 flex flex-col bg-[rgba(24,23,21,0.94)] p-3 backdrop-blur-md sm:p-6"
+          style={{
+            paddingTop: "max(0.75rem, env(safe-area-inset-top))",
+            paddingRight: "max(0.75rem, env(safe-area-inset-right))",
+            paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+            paddingLeft: "max(0.75rem, env(safe-area-inset-left))",
+          }}
         >
           {/* Top Bar */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-6xl w-full mx-auto flex items-center justify-between text-[#FCFBF7]"
+            className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 text-(--bg-canvas)"
           >
-            <div className="flex items-center gap-3">
-              <span className="rounded-full bg-[#EBF1EE] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[#3E6359]">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="shrink-0 rounded-full bg-(--accent-botanical-bg) px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-(--accent-botanical)">
                 {activePhoto.category}
               </span>
-              <span className="font-mono text-xs text-[#FCFBF7]/75">
+              <span className="font-mono text-xs text-[rgba(252,251,247,0.75)]">
                 {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
                 {String(filteredPhotos.length).padStart(2, "0")}
               </span>
@@ -217,18 +237,18 @@ export default function BentoGallery() {
               type="button"
               onClick={() => setLightboxIndex(null)}
               aria-label="Close lightbox"
-              className="rounded-full border border-[#FCFBF7]/25 hover:border-[#F2B84B] hover:text-[#F2B84B] px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-[#FCFBF7] transition-colors cursor-pointer"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-[rgba(252,251,247,0.28)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-(--bg-canvas) transition-colors hover:border-(--accent-primary) hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-black/30 cursor-pointer"
             >
-              Close ✕
+              Close
             </button>
           </div>
 
           {/* Center Image Stage */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-6xl w-full flex-1 my-4 mx-auto flex items-center justify-center"
+            className="relative mx-auto my-3 flex min-h-0 w-full max-w-6xl flex-1 items-center justify-center sm:my-4"
           >
-            <div className="relative w-full h-full max-h-[72vh] rounded-2xl overflow-hidden">
+            <div className="relative h-full max-h-[72svh] min-h-56 w-full overflow-hidden rounded-2xl bg-black/15 sm:min-h-72">
               <Image
                 src={activePhoto.src}
                 alt={activePhoto.alt}
@@ -247,12 +267,12 @@ export default function BentoGallery() {
                   onClick={() =>
                     setLightboxIndex(
                       (lightboxIndex - 1 + filteredPhotos.length) %
-                        filteredPhotos.length
+                        filteredPhotos.length,
                     )
                   }
-                  className="absolute left-2 sm:left-4 h-11 w-11 rounded-full bg-[#FCFBF7]/90 hover:bg-[#F2B84B] text-[#181715] flex items-center justify-center transition-colors cursor-pointer"
+                  className="absolute left-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[rgba(252,251,247,0.92)] text-(--text-primary) transition-colors hover:bg-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-black/30 cursor-pointer sm:left-4"
                 >
-                  ←
+                  <span aria-hidden="true">&larr;</span>
                 </button>
                 <button
                   type="button"
@@ -260,9 +280,9 @@ export default function BentoGallery() {
                   onClick={() =>
                     setLightboxIndex((lightboxIndex + 1) % filteredPhotos.length)
                   }
-                  className="absolute right-2 sm:right-4 h-11 w-11 rounded-full bg-[#FCFBF7]/90 hover:bg-[#F2B84B] text-[#181715] flex items-center justify-center transition-colors cursor-pointer"
+                  className="absolute right-2 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[rgba(252,251,247,0.92)] text-(--text-primary) transition-colors hover:bg-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-black/30 cursor-pointer sm:right-4"
                 >
-                  →
+                  <span aria-hidden="true">&rarr;</span>
                 </button>
               </>
             )}
@@ -271,12 +291,12 @@ export default function BentoGallery() {
           {/* Bottom Caption Bar */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-3xl w-full mx-auto text-center text-[#FCFBF7]"
+            className="mx-auto w-full max-w-3xl px-1 text-center text-(--bg-canvas)"
           >
-            <h3 className="font-serif text-xl sm:text-2xl font-medium">
+            <h3 className="font-serif text-xl font-medium sm:text-2xl">
               {activePhoto.title}
             </h3>
-            <p className="mt-1 text-sm text-[#FCFBF7]/75">
+            <p className="mt-1 text-sm leading-relaxed text-[rgba(252,251,247,0.78)]">
               {activePhoto.caption}
             </p>
           </div>

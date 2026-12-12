@@ -1,4 +1,4 @@
-﻿import BentoGallery from "@/components/gallery/bento-gallery";
+import BentoGallery from "@/components/gallery/bento-gallery";
 import MainCtaSection from "@/components/main-cta-section";
 
 export const metadata = {
@@ -9,20 +9,22 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <main className="w-full min-h-screen bg-(--bg-canvas) text-(--text-primary)">
+    <main className="min-h-screen w-full bg-(--bg-canvas) text-(--text-primary)">
       {/* Compact Editorial Page Header */}
-      <section className="mx-auto max-w-360 px-4 pt-24 pb-8 sm:px-8 md:px-12 md:pt-32 md:pb-10">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <section className="mx-auto max-w-360 px-4 pb-8 pt-[calc(var(--header-h)+1.25rem)] sm:px-8 md:px-12 md:pb-10 md:pt-[calc(var(--header-h)+2rem)]">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="mt-4 font-serif text-3xl sm:text-5xl font-medium tracking-tight text-(--text-primary)">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-(--accent-botanical)">
+              Gallery
+            </p>
+            <h1 className="mt-4 font-serif text-3xl font-medium tracking-tight text-balance text-(--text-primary) sm:text-5xl">
               Inside our coastal sanctuary.
             </h1>
           </div>
 
-          <p className="max-w-md text-sm sm:text-base leading-relaxed text-(--text-secondary)">
-            Take a closer look at our suites, private en-suite
-            bathrooms, and quiet tropical garden grounds just 500 meters from
-            Weligama Bay.
+          <p className="max-w-md text-sm leading-relaxed text-(--text-secondary) sm:text-base">
+            Take a closer look at our suites, private en-suite bathrooms, and
+            quiet tropical garden grounds just 500 meters from Weligama Bay.
           </p>
         </div>
       </section>
