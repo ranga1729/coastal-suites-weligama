@@ -7,7 +7,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="w-full bg-[#FCFBF7] text-[#181715] py-20 md:py-28 border-b border-[#E6DFD1]"
+      className="w-full scroll-mt-24 border-b border-[#E6DFD1] bg-[#FCFBF7] py-20 text-[#181715] md:py-28"
     >
       <div className="max-w-340 mx-auto px-6 md:px-12">
         {/* Top Half: Editorial Story (Left) + Staggered Photo Collage (Right) */}

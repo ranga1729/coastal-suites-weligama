@@ -84,7 +84,7 @@ export default function BentoGallery() {
   return (
     <>
       {/* Sticky Filter Bar */}
-      <div className="sticky top-14 z-30 bg-[#FCFBF7]/90 backdrop-blur-md border-y border-[#E6DFD1]">
+      <div className="sticky top-(--header-h) z-30 border-y border-[#E6DFD1] bg-[#FCFBF7]/90 backdrop-blur-md">
         <div className="max-w-360 mx-auto px-4 sm:px-8 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div
             role="tablist"

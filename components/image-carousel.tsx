@@ -27,11 +27,22 @@ type ImageCarouselProps = {
 
 const emptySubscribe = () => () => {};
 
+function subscribeReducedMotion(onStoreChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
 export default function ImageCarousel({
   images,
   autoplay = true,
 }: ImageCarouselProps) {
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (!images || images.length === 0) return null;
@@ -75,11 +86,11 @@ export default function ImageCarousel({
           Parallax,
           EffectCreative,
         ]}
-        speed={1100}
-        parallax
-        grabCursor
+        speed={prefersReducedMotion ? 0 : 1100}
+        parallax={!prefersReducedMotion}
+        grabCursor={!prefersReducedMotion}
         watchSlidesProgress
-        effect="creative"
+        effect={prefersReducedMotion ? "slide" : "creative"}
         creativeEffect={{
           limitProgress: 2,
           prev: {
@@ -96,7 +107,7 @@ export default function ImageCarousel({
         keyboard={{ enabled: true }}
         loop={images.length > 1}
         autoplay={
-          autoplay
+          autoplay && !prefersReducedMotion
             ? { delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true }
             : false
         }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   title: "Coastal Suites | Weligama",
   description:
     "Three private suites tucked 500 meters from Weligama Beach. A sunlit coastal sanctuary for surf, slow travel, and quiet mornings.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FCFBF7",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

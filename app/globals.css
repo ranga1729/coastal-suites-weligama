@@ -64,6 +64,8 @@
   --accent-botanical: #3E6359;
   --accent-botanical-bg: #EBF1EE;
   --font-serif: "Iowan Old Style", "Palatino Nova", "Book Antiqua", Georgia, "Times New Roman", serif;
+  /* Fixed header height (components/header.tsx uses h-18). */
+  --header-h: 4.5rem;
 
   /* shadcn/ui semantic mapping */
   --background: var(--bg-canvas);
@@ -138,14 +140,45 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply font-sans;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   body {
     @apply bg-background text-foreground;
+  }
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
   }
-  html {
-    @apply font-sans;
+}
+
+@layer components {
+  /* Reusable offset for pages/anchors under the fixed header (h-18). */
+  .page-top-offset {
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  }
+
+  /* Ensure in-page anchors are not hidden behind the fixed header. */
+  .anchor-offset {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  /* Shared minimum touch target for compact icon/text controls. */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
   }
 }
 
@@ -176,7 +209,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .hero-pagination .swiper-pagination-bullet {
     transition: none;
+  }
+
+  .super-flow-swiper .swiper-wrapper,
+  .super-flow-swiper .swiper-slide,
+  .super-flow-swiper [data-swiper-parallax] {
+    transition-duration: 0ms !important;
   }
 }

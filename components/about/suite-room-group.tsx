@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+﻿import { motion, useReducedMotion } from "motion/react";
 
 /* Individual Interactive 2.5D Suite Group matching the exact architectural plan */
 export default function SuiteRoomGroup({
@@ -27,6 +27,7 @@ export default function SuiteRoomGroup({
   subtitle: string;
 }) {
   const isMirrored = variant === "mirrored";
+  const prefersReducedMotion = useReducedMotion();
   const bathWidth = isMirrored ? 56 : 54;
 
   // Bathroom X origin (Left for Suite 02, Right for Suites 01 & 03)
@@ -70,8 +71,12 @@ export default function SuiteRoomGroup({
       id={id}
       onMouseEnter={onSelect}
       onClick={onSelect}
-      animate={{ y: active ? -6 : 0 }}
-      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+      animate={{ y: active && !prefersReducedMotion ? -6 : 0 }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 320, damping: 26 }
+      }
       filter={active ? "url(#room-lift-shadow)" : undefined}
       className="cursor-pointer"
     >

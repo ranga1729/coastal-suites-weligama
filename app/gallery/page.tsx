@@ -11,7 +11,7 @@ export default function GalleryPage() {
   return (
     <main className="w-full min-h-screen bg-(--bg-canvas) text-(--text-primary)">
       {/* Compact Editorial Page Header */}
-      <section className="max-w-360 mx-auto px-4 sm:px-8 lg:px-12 pt-12 pb-8 md:pt-16 md:pb-10">
+      <section className="mx-auto max-w-360 px-4 pt-24 pb-8 sm:px-8 md:px-12 md:pt-32 md:pb-10">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div>
             <h1 className="mt-4 font-serif text-3xl sm:text-5xl font-medium tracking-tight text-(--text-primary)">
