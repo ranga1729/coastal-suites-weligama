@@ -33,10 +33,10 @@ export default function AirbnbRoomSelector({
           aria-label="Reserve on Airbnb - choose a suite"
         >
           {icon}
-          <span className="flex items-center gap-1.5 text-[13px] font-medium text-(--text-primary)">
-            Airbnb
+          <span className="flex min-w-0 items-center gap-1.5 text-[13px] font-medium text-(--text-primary)">
+            <span className="truncate">Airbnb</span>
             <ChevronDown
-              className="size-3.5 text-(--text-muted) transition-transform duration-200 group-data-[state=open]:rotate-180"
+              className="size-3.5 shrink-0 text-(--text-muted) transition-transform duration-200 group-data-[state=open]:rotate-180"
               aria-hidden="true"
             />
           </span>
@@ -45,9 +45,11 @@ export default function AirbnbRoomSelector({
 
       <PopoverContent
         align="start"
-        side="top"
+        side="bottom"
+        avoidCollisions
+        collisionPadding={16}
         sideOffset={10}
-        className="w-[min(19rem,calc(100vw-2.5rem))] rounded-2xl border border-(--border-hairline) bg-[rgba(252,251,247,0.98)] p-3 text-(--text-primary) shadow-[0_10px_30px_rgba(24,23,21,0.10)] ring-0 backdrop-blur-md"
+        className="z-[60] w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-(--border-hairline) bg-[rgba(252,251,247,0.98)] p-3 text-(--text-primary) shadow-[0_10px_30px_rgba(24,23,21,0.10)] ring-0 backdrop-blur-md"
       >
         <PopoverHeader className="gap-1 px-1 pb-1">
           <PopoverTitle className="text-[13px] font-medium tracking-wide text-(--text-primary)">

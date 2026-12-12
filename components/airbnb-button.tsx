@@ -10,11 +10,11 @@ export default function AirbnbButton({ className }: AirbnbButtonProps) {
   return (
     <AirbnbRoomSelector
       buttonClassName={cn(
-        "group inline-flex h-12 items-center gap-3 rounded-full px-4 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2",
+        "group inline-flex h-12 min-w-0 max-w-full items-center gap-3 rounded-full px-4 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2",
         className
       )}
       icon={
-        <span className="flex size-7 items-center justify-center overflow-hidden rounded-md">
+        <span className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md">
           <Image
             src="/rental-platforms/airbnb.png"
             alt=""

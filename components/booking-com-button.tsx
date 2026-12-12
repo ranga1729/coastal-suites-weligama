@@ -13,12 +13,12 @@ export default function BookingComButton({ className }: BookingComButtonProps) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group inline-flex h-12 items-center gap-3 rounded-full px-4 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2",
+        "group inline-flex h-12 min-w-0 max-w-full items-center gap-3 rounded-full px-4 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2",
         className
       )}
       aria-label="Reserve on Booking.com (opens in a new tab)"
     >
-      <span className="flex size-7 items-center justify-center overflow-hidden rounded-md bg-white">
+      <span className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white">
         <Image
           src="/rental-platforms/booking.png"
           alt=""
@@ -27,7 +27,7 @@ export default function BookingComButton({ className }: BookingComButtonProps) {
           className="size-7 object-contain"
         />
       </span>
-      <span className="text-[13px] font-medium">Booking.com</span>
+      <span className="truncate text-[13px] font-medium">Booking.com</span>
     </a>
   );
 }

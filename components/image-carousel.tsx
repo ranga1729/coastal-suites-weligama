@@ -64,10 +64,13 @@ export default function ImageCarousel({
           style={{ backgroundColor: "rgba(24, 23, 21, 0.28)" }}
           aria-hidden="true"
         />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-[rgba(24,23,21,0.35)] to-transparent" aria-hidden="true" />
+        <div
+          className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-t from-[rgba(24,23,21,0.48)] via-[rgba(24,23,21,0.18)] to-transparent"
+          aria-hidden="true"
+        />
         <SlideOverlay image={first} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-24 z-30 sm:bottom-28">
-          <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 sm:pb-7">
             <HeroBookingCta className="pointer-events-auto" />
           </div>
         </div>
@@ -147,51 +150,52 @@ export default function ImageCarousel({
                 aria-hidden="true"
               />
               <div
-                className="absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-[rgba(24,23,21,0.40)] to-transparent"
+                className="absolute inset-x-0 bottom-0 h-80 bg-linear-to-t from-[rgba(24,23,21,0.52)] via-[rgba(24,23,21,0.18)] to-transparent sm:h-72"
                 aria-hidden="true"
               />
 
-              <SlideOverlay image={image} />
+              <SlideOverlay
+                image={image}
+                isActive={activeIndex === index}
+                priority={index === 0}
+              />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
 
-      {/* Fixed booking CTA (does not swipe with slides) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-24 z-30 sm:bottom-28">
-        <div className="mx-auto w-full max-w-7xl px-5 md:px-8">
+      {/* Fixed booking CTA + controls (single bottom stack; no overlap on short screens) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 sm:pb-7">
           <HeroBookingCta className="pointer-events-auto" />
-        </div>
-      </div>
 
-      {/* Bottom editorial control bar */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 pb-7 pt-16 sm:pb-8">
-        <div className="mx-auto flex w-full max-w-7xl items-end justify-between gap-4 px-5 md:px-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCFBF7]/80">
-            <span className="text-(--accent-primary)">
-              {String(activeIndex + 1).padStart(2, "0")}
-            </span>{" "}
-            <span className="text-[#FCFBF7]/45">/</span>{" "}
-            {String(images.length).padStart(2, "0")}
-          </div>
+          <div className="pointer-events-none flex items-end justify-between gap-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCFBF7]/80">
+              <span className="text-(--accent-primary)">
+                {String(activeIndex + 1).padStart(2, "0")}
+              </span>{" "}
+              <span className="text-[#FCFBF7]/45">/</span>{" "}
+              {String(images.length).padStart(2, "0")}
+            </div>
 
-          <div className="hero-pagination pointer-events-auto flex items-center gap-2.5" />
+            <div className="hero-pagination pointer-events-auto flex min-h-11 items-center gap-2.5" />
 
-          <div className="pointer-events-auto hidden items-center gap-3 sm:flex">
-            <button
-              type="button"
-              aria-label="Previous slide"
-              className="hero-prev inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 text-[#FCFBF7] transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.08)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
-            >
-              <ArrowLeft className="size-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next slide"
-              className="hero-next inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 text-[#FCFBF7] transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.08)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
-            >
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
+            <div className="pointer-events-auto hidden items-center gap-3 sm:flex">
+              <button
+                type="button"
+                aria-label="Previous slide"
+                className="hero-prev inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 bg-[rgba(24,23,21,0.10)] text-[#FCFBF7] backdrop-blur-sm transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.10)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next slide"
+                className="hero-next inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 bg-[rgba(24,23,21,0.10)] text-[#FCFBF7] backdrop-blur-sm transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.10)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+              >
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -199,14 +203,22 @@ export default function ImageCarousel({
   );
 }
 
-function SlideOverlay({ image }: { image: CarouselImage }) {
+function SlideOverlay({
+  image,
+  isActive = true,
+  priority = false,
+}: {
+  image: CarouselImage;
+  isActive?: boolean;
+  priority?: boolean;
+}) {
   return (
     <div className="relative z-10 flex h-full min-h-svh w-full items-end">
-      <div className="mx-auto w-full max-w-7xl px-5 pb-44 pt-28 md:px-8 md:pb-48 md:pt-32">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-24 pb-[13.5rem] sm:px-8 sm:pt-28 sm:pb-48 md:pb-52 md:pt-32">
         <div className="max-w-3xl">
           <h1
             data-swiper-parallax="-240"
-            className="font-serif text-[clamp(2.5rem,7vw,5.75rem)] font-medium leading-[0.96] tracking-tight text-[#FCFBF7] text-balance"
+            className="font-serif text-[clamp(2.1rem,9.2vw,5.75rem)] font-medium leading-[0.96] tracking-tight text-[#FCFBF7] text-balance sm:text-[clamp(2.75rem,7vw,5.75rem)]"
           >
             {image.title}
           </h1>
@@ -214,13 +226,14 @@ function SlideOverlay({ image }: { image: CarouselImage }) {
           {image.subtitle && (
             <p
               data-swiper-parallax="-320"
-              className="mt-6 max-w-xl text-base leading-relaxed text-[#FCFBF7]/82 md:text-lg"
+              className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-[#FCFBF7]/84 sm:mt-6 sm:text-base md:text-lg"
             >
               {image.subtitle}
             </p>
           )}
         </div>
       </div>
+      {priority ? <span className="sr-only">{isActive ? "Active slide" : ""}</span> : null}
     </div>
   );
 }
