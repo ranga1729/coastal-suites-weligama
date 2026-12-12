@@ -72,3 +72,14 @@ export type GalleryPhoto = {
   caption: string;
   category: GalleryCategory;
 };
+
+export type PropertyLocation = {
+  name: string;
+  badge: string;
+  address: string;
+  coordinatesLabel: string;
+  lat: number;
+  lng: number;
+  embedQuery: string;
+  googleMapsUrl: string;
+};

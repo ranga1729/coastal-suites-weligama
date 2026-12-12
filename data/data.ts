@@ -6,6 +6,7 @@ import {
   GalleryCategory,
   GalleryPhoto,
   NavItem,
+  PropertyLocation,
   VillaSuite,
 } from "@/types/types";
 
@@ -500,3 +501,16 @@ export const GalleryPhotos: GalleryPhoto[] = [
     category: "other",
   },
 ];
+
+export const PROPERTY_LOCATION: PropertyLocation = {
+  name: "Coastal Suites Weligama",
+  badge: "500M TO WELIGAMA BAY",
+  address: "57/1, Sangananda Mawatha, Walliwala, Weligama",
+  coordinatesLabel: "5.9663709° N, 80.4188433° E",
+  lat: 5.9663709,
+  lng: 80.4188433,
+  // Use "Coastal Suites Weligama, Sri Lanka" once your Google Business Profile is live,
+  // or exact decimal coordinates "5.9663709,80.4188433" so the pin lands on your exact gate.
+  embedQuery: "5.9663709, 80.4188433",
+  googleMapsUrl: "https://maps.app.goo.gl/bVVrKpAQu8zzd5wx8",
+};
