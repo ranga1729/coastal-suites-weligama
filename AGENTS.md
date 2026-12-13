@@ -9,7 +9,7 @@
 - No test script or test framework is configured.
 
 ## Project shape (single Next.js app)
-- `app/` - App Router: `layout.tsx` loads fonts/analytics and renders fixed `Header`/`Footer`; `page.tsx` composes `Hero`, `AboutSection`, `PropertyLocationMap`, `HostSection`, `MainCtaSection`. `app/gallery/page.tsx` is the gallery route; `app/calendar/` exists but has no `page.tsx`.
+- `app/` - App Router: `layout.tsx` loads fonts/analytics and renders fixed `Header`/`Footer`; `page.tsx` composes `Hero`, `AboutSection`, `PropertyLocationMap`, `HostSection`, `MainCtaSection`. `app/gallery/page.tsx` is the gallery route. `app/calendar/page.tsx` is the live-availability route (partial prerender: static shell + request-time OTA sync); its UI lives in `components/availability/`, server iCal sync in `lib/ical-service.ts`, pure matching in `lib/availability-engine.ts`, and shared types/schemas in `types/availability.ts`.
 - `components/` - feature components; `components/ui/` is for shadcn/ui primitives (`components.json`: style `radix-vega`, RSC, `lucide` icons). Reusable booking CTAs live in `components/booking-com-button.tsx` and `components/airbnb-button.tsx` (uses `components/airbnb-room-selector.tsx`).
 - `data/data.ts` + `types/types.ts` - single source of truth for nav/carousel/suites/gallery/location/contact/social/developer content and shared types; update both when changing content shape.
 - `public/` holds static assets (`carousel-images/`, `gallery/`, `logo/`, `owner/`, `rental-platforms/`, `social-media/`, etc.). `@/*` maps to repo root (`tsconfig.json`).
@@ -26,7 +26,7 @@
 - `components/image-carousel.tsx` is a client component with an SSR/static first-slide fallback; preserve a no-runtime-error first render (Swiper mounts client-side only).
 - Hero is full-viewport (`min-h-svh`) under a fixed `Header`. Header is transparent at top over the hero, then becomes frosted on scroll/hover; mobile nav uses `components/ui/sheet.tsx`. Keep this behavior when editing header/hero.
 - `components/property-location-map.tsx.tsx` is the real filename (double extension) but is imported as `@/components/property-location-map.tsx` in `app/page.tsx`; confirm before renaming/moving.
-- Several CTAs link to `/contact` (`components/header.tsx`, `components/host/host-section.tsx`, `components/about/suite-selector-card-bottom.tsx`) but there is no `app/contact` route.
+- There is no `app/contact` route; booking/contact CTAs point to the home `/#plan-your-stay` section (Booking.com, Airbnb, WhatsApp, email, social links). Use that target for new inquiry CTAs.
 - Asset paths in `data/data.ts` must match `public/` exactly. `README.md` is the default create-next-app template (not product/spec). Repo-local skills live in `.opencode/skills/`.
 
 <!-- BEGIN:nextjs-agent-rules -->

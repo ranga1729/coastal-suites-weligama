@@ -1,0 +1,64 @@
+"use client";
+
+import { Minus, Plus, Users } from "lucide-react";
+import type { AvailabilityGuestCounterProps } from "@/types/availability";
+
+export default function AvailabilityGuestCounter({
+  guests,
+  suitesNeeded,
+  onDecrease,
+  onIncrease,
+}: AvailabilityGuestCounterProps) {
+  return (
+    <div className="xl:col-span-3">
+      <div className="flex items-center justify-between">
+        <span
+          id="guests-label"
+          className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-(--text-secondary)"
+        >
+          Guests
+        </span>
+        <span className="rounded-full bg-(--accent-botanical-bg) px-2 py-0.5 font-mono text-[10px] font-medium text-(--accent-botanical)">
+          {suitesNeeded} {suitesNeeded === 1 ? "suite" : "suites"}
+        </span>
+      </div>
+      <div
+        role="group"
+        aria-labelledby="guests-label"
+        className="mt-1.5 flex items-center justify-between rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-3 py-1.5"
+      >
+        <div className="flex items-center gap-2">
+          <Users className="size-4 text-(--accent-botanical)" />
+          <div aria-live="polite">
+            <p className="text-sm font-medium text-(--text-primary)">
+              {guests} {guests === 1 ? "Guest" : "Guests"}
+            </p>
+            <p className="text-[10px] leading-tight text-(--text-muted)">
+              Max 2 per suite
+            </p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label="Decrease guests"
+            disabled={guests <= 1}
+            onClick={onDecrease}
+            className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Minus className="size-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Increase guests"
+            disabled={guests >= 6}
+            onClick={onIncrease}
+            className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Plus className="size-3.5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Repo-local agent skills (CommonJS helper scripts, git-ignored).
+    ".opencode/**",
   ]),
 ]);
 

@@ -63,6 +63,18 @@
   --accent-tint: #FDF4DC;
   --accent-botanical: #3E6359;
   --accent-botanical-bg: #EBF1EE;
+  /* Status + calendar state colors (availability UI) */
+  --status-success-border: #C7DBD3;
+  --status-success-text: #1F3730;
+  --status-success-text-strong: #28443C;
+  --status-warning-border: #E6C570;
+  --status-warning-text: #B87D14;
+  --status-danger-bg: #FDECE8;
+  --status-danger-border: #E8B4A8;
+  --status-danger-text: #9E3B2B;
+  --status-danger-text-strong: #8A3224;
+  --border-strong: #C9C1B2;
+  --calendar-booked-bg: #EFEAE0;
   --font-serif: "Iowan Old Style", "Palatino Nova", "Book Antiqua", Georgia, "Times New Roman", serif;
   /* Fixed header height (components/header.tsx uses h-18). */
   --header-h: 4.5rem;
