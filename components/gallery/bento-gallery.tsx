@@ -52,7 +52,7 @@ export default function BentoGallery() {
       bedroom: GalleryPhotos.filter((p) => p.category === "bedroom").length,
       bathroom: GalleryPhotos.filter((p) => p.category === "bathroom").length,
       exterior: GalleryPhotos.filter((p) => p.category === "exterior").length,
-      other: GalleryPhotos.filter((p) => p.category === "other").length,
+      //other: GalleryPhotos.filter((p) => p.category === "other").length,
     };
   }, []);
 
@@ -171,23 +171,17 @@ export default function BentoGallery() {
                 <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent opacity-85 transition-opacity duration-300 [@media(hover:hover)]:opacity-55 [@media(hover:hover)]:group-hover:opacity-100" />
 
                 {/* Top-Left Category Pill */}
-                <span className="absolute left-3.5 top-3.5 rounded-full border border-(--border-hairline) bg-[rgba(252,251,247,0.92)] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-(--accent-botanical) backdrop-blur-md">
+                {/* <span className="absolute left-3.5 top-3.5 rounded-full border border-(--border-hairline) bg-[rgba(252,251,247,0.92)] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-(--accent-botanical) backdrop-blur-md">
                   {photo.category}
-                </span>
+                </span> */}
 
                 {/* Caption (always visible on touch/mobile, richer on hover devices) */}
-                <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-3 transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-90 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+                {/* <div className="absolute inset-x-3.5 bottom-3.5 flex items-end justify-between gap-3 transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-90 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
                   <div className="min-w-0 rounded-xl border border-(--border-hairline) bg-[rgba(252,251,247,0.94)] px-3.5 py-2.5 backdrop-blur-md">
                     <p className="text-sm font-medium text-(--text-primary)">
                       {photo.title}
                     </p>
-                    <p
-                      className={`mt-0.5 text-xs leading-relaxed text-(--text-secondary) ${
-                        isHeroTile ? "line-clamp-2 sm:line-clamp-1" : "line-clamp-1"
-                      } [@media(hover:hover)]:line-clamp-2`}
-                    >
-                      {photo.caption}
-                    </p>
+                    
                   </div>
 
                   <span
@@ -196,7 +190,7 @@ export default function BentoGallery() {
                   >
                     +
                   </span>
-                </div>
+                </div> */}
               </button>
             );
           })}
@@ -296,9 +290,6 @@ export default function BentoGallery() {
             <h3 className="font-serif text-xl font-medium sm:text-2xl">
               {activePhoto.title}
             </h3>
-            <p className="mt-1 text-sm leading-relaxed text-[rgba(252,251,247,0.78)]">
-              {activePhoto.caption}
-            </p>
           </div>
         </div>
       )}

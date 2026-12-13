@@ -42,7 +42,7 @@ export default function FloorPlanBlueprint({
         <div className="-mx-1 overflow-x-auto overscroll-x-contain px-1 pb-1 [webkit-overflow-scrolling:touch] sm:mx-0 sm:overflow-visible sm:px-0">
           <svg
             viewBox="0 0 820 482"
-            className="h-auto w-full min-w-[680px] select-none overflow-visible sm:min-w-0"
+            className="h-auto w-full min-w-170 select-none overflow-visible sm:min-w-0"
             role="img"
             aria-label="Interactive architectural floor plan of Coastal Suites Weligama showing three private suites with front entrance doors, rear door windows opening to a shared tropical garden, and two outdoor mini-kitchens"
           >
