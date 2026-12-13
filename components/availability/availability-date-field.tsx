@@ -58,11 +58,12 @@ export default function AvailabilityDateField({
         <PopoverContent
           align="start"
           aria-label={`${label} calendar`}
-          className="w-auto rounded-2xl border-(--border-hairline) bg-(--bg-surface) p-3"
+          className="w-auto rounded-2xl border-(--border-hairline) bg-(--bg-surface)"
         >
           <Calendar
             mode="single"
             today={today}
+            className="[--cell-size:--spacing(9)] sm:[--cell-size:--spacing(10)]"
             selected={selectedDate}
             defaultMonth={defaultMonth}
             disabled={{ before: minDate }}

@@ -1,6 +1,7 @@
 "use client";
 
 import { Minus, Plus, Users } from "lucide-react";
+import { GUESTS_PER_SUITE, TOTAL_GUEST_CAPACITY } from "@/data/data";
 import type { AvailabilityGuestCounterProps } from "@/types/availability";
 
 export default function AvailabilityGuestCounter({
@@ -34,7 +35,7 @@ export default function AvailabilityGuestCounter({
               {guests} {guests === 1 ? "Guest" : "Guests"}
             </p>
             <p className="text-[10px] leading-tight text-(--text-muted)">
-              Max 2 per suite
+              Max {GUESTS_PER_SUITE} per suite
             </p>
           </div>
         </div>
@@ -51,7 +52,7 @@ export default function AvailabilityGuestCounter({
           <button
             type="button"
             aria-label="Increase guests"
-            disabled={guests >= 6}
+            disabled={guests >= TOTAL_GUEST_CAPACITY}
             onClick={onIncrease}
             className="flex size-7 cursor-pointer items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-40"
           >

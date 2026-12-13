@@ -1,6 +1,7 @@
 "use client";
 
 import { RefreshCw } from "lucide-react";
+import { OTA_PLATFORM_LABELS } from "@/data/data";
 import { PROPERTY_TIMEZONE } from "@/lib/availability-date";
 import type { SuiteSyncBadgeProps } from "@/types/availability";
 
@@ -13,7 +14,9 @@ const syncedAtFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 function getSyncLabel(syncStatus: SuiteSyncBadgeProps["syncStatus"]): string {
-  if (syncStatus === "ok") return "Airbnb + Booking.com Live";
+  if (syncStatus === "ok") {
+    return `${OTA_PLATFORM_LABELS.airbnb} + ${OTA_PLATFORM_LABELS.booking} Live`;
+  }
   if (syncStatus === "partial") return "1 of 2 feeds live";
   return "Feed reconnecting";
 }
@@ -31,7 +34,11 @@ export default function SuiteSyncBadge({
 }: SuiteSyncBadgeProps) {
   const label =
     syncStatus === "partial"
-      ? `${sources.airbnb ? "Airbnb" : "Booking.com"} Live`
+      ? `${
+          sources.airbnb
+            ? OTA_PLATFORM_LABELS.airbnb
+            : OTA_PLATFORM_LABELS.booking
+        } Live`
       : getSyncLabel(syncStatus);
 
   return (

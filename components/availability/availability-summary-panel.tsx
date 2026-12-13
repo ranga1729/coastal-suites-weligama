@@ -4,7 +4,6 @@ import { useState } from "react";
 import AvailabilityCombinationList from "./availability-combination-list";
 import AvailabilityStatusBanner from "./availability-status-banner";
 import AvailabilitySummaryEmpty from "./availability-summary-empty";
-import AvailabilitySummaryFooter from "./availability-summary-footer";
 import AvailabilitySummaryHeader from "./availability-summary-header";
 import AvailabilityUnavailableJumps from "./availability-unavailable-jumps";
 import type { AvailabilitySummaryPanelProps } from "@/types/availability";
@@ -21,13 +20,6 @@ export default function AvailabilitySummaryPanel({
     return <AvailabilitySummaryEmpty />;
   }
 
-  const selectedCombination =
-    searchResult.combinations.find(
-      (combination) => combination.id === selectedCombinationId
-    ) ??
-    searchResult.combinations[0] ??
-    null;
-
   return (
     <section
       id="availability-summary"
@@ -40,7 +32,7 @@ export default function AvailabilitySummaryPanel({
 
       <AvailabilityCombinationList
         searchResult={searchResult}
-        selectedCombinationId={selectedCombination?.id ?? null}
+        selectedCombinationId={selectedCombinationId}
         onSelectCombination={setSelectedCombinationId}
         onInspectSuite={onInspectSuite}
       />
@@ -51,11 +43,6 @@ export default function AvailabilitySummaryPanel({
           onInspectSuite={onInspectSuite}
         />
       )}
-
-      <AvailabilitySummaryFooter
-        searchResult={searchResult}
-        selectedCombination={selectedCombination}
-      />
     </section>
   );
 }

@@ -1,10 +1,19 @@
 import { z } from "zod";
-import type { VillaSuite } from "@/types/types";
+import {
+  GUESTS_PER_SUITE,
+  SUITE_COUNT,
+  TOTAL_GUEST_CAPACITY,
+  VILLA_SUITES,
+} from "@/data/data";
 
 /**
- * Matches the existing suite IDs in data/data.ts ("room-1" | "room-2" | "room-3")
+ * Suite IDs derive from VILLA_SUITES so the schema always matches data/data.ts.
+ * The tuple cast keeps z.enum's non-empty-tuple contract without duplicating IDs.
  */
-export const SUITE_IDS = ["room-1", "room-2", "room-3"] as const;
+export const SUITE_IDS = VILLA_SUITES.map((suite) => suite.id) as [
+  (typeof VILLA_SUITES)[number]["id"],
+  ...(typeof VILLA_SUITES)[number]["id"][],
+];
 export const SuiteIdSchema = z.enum(SUITE_IDS);
 export type SuiteId = z.infer<typeof SuiteIdSchema>;
 
@@ -96,7 +105,9 @@ export const AvailabilitySearchSchema = z
       .number()
       .int()
       .min(1, { error: "Select at least 1 guest" })
-      .max(6, { error: "Maximum 6 guests across all 3 suites" }),
+      .max(TOTAL_GUEST_CAPACITY, {
+        error: `Maximum ${TOTAL_GUEST_CAPACITY} guests across all ${SUITE_COUNT} suites`,
+      }),
   })
   .refine((data) => data.checkOut > data.checkIn, {
     error: "Check-out must be at least 1 night after check-in",
@@ -112,7 +123,12 @@ export const AvailabilityUrlParamsSchema = z
   .object({
     checkIn: IsoDateStringSchema,
     checkOut: IsoDateStringSchema,
-    guests: z.coerce.number().int().min(1).max(6).default(2),
+    guests: z.coerce
+      .number()
+      .int()
+      .min(1)
+      .max(TOTAL_GUEST_CAPACITY)
+      .default(GUESTS_PER_SUITE),
   })
   .refine((data) => data.checkOut > data.checkIn, {
     error: "Check-out must be after check-in",
@@ -210,7 +226,7 @@ export type SuiteAvailabilityTabsProps = {
 };
 
 export type SuiteCalendarPanelProps = {
-  suiteInfo: VillaSuite;
+  suiteName: string;
   bookedDates: IsoDateString[];
   syncStatus: SuiteSyncStatus;
   sources: SuiteFeedSources;
@@ -220,24 +236,10 @@ export type SuiteCalendarPanelProps = {
   searchResult: AvailabilitySearchResult | null;
 };
 
-export type SuiteDetailsPanelProps = {
-  suiteInfo: VillaSuite;
-  evaluation: SuiteSearchEvaluation | null;
-};
-
 export type SuiteSyncBadgeProps = {
   syncStatus: SuiteSyncStatus;
   sources: SuiteFeedSources;
   lastSyncedAt: string;
-};
-
-export type SuiteSpecsGridProps = {
-  suiteInfo: VillaSuite;
-};
-
-export type SuiteMatchBannerProps = {
-  suiteInfo: VillaSuite;
-  evaluation: SuiteSearchEvaluation;
 };
 
 export type CalendarLegendProps = {
@@ -276,7 +278,3 @@ export type AvailabilityUnavailableJumpsProps = {
   onInspectSuite: (suiteId: SuiteId) => void;
 };
 
-export type AvailabilitySummaryFooterProps = {
-  searchResult: AvailabilitySearchResult;
-  selectedCombination: RoomCombination | null;
-};

@@ -1,4 +1,5 @@
 import { eachDayOfInterval, format, parseISO, subDays } from "date-fns";
+import { GUESTS_PER_SUITE, SUITE_COUNT } from "@/data/data";
 import {
   SUITE_IDS,
   type AvailabilitySearchInput,
@@ -10,8 +11,6 @@ import {
   type SuiteSearchEvaluation,
 } from "@/types/availability";
 import { SUITE_SHORT_LABELS, hasOutdoorKitchen } from "@/lib/availability-meta";
-
-const GUESTS_PER_SUITE = 2;
 
 /**
  * Generates every occupied night string ("YYYY-MM-DD") in [checkIn, checkOut).
@@ -97,7 +96,7 @@ function buildRoomCombination(
   }
 
   const label = isFullVillaBuyout
-    ? "All 3 Suites (Full Villa Buyout)"
+    ? `All ${SUITE_COUNT} Suites (Full Villa Buyout)`
     : suiteIds.map((id) => SUITE_SHORT_LABELS[id]).join(" + ");
 
   return {
@@ -154,8 +153,7 @@ export function evaluatePropertyAvailability(
       roomsRequired,
       status: "unavailable",
       headline: "No suites available for these exact dates",
-      message:
-        "All three suites have overlapping bookings during your selected dates. Browse the suite calendars above to view nearby open nights.",
+      message: `All ${SUITE_COUNT} suites have overlapping bookings during your selected dates. Browse the suite calendars above to view nearby open nights.`,
       suiteEvaluations,
       availableSuiteIds,
       combinations: [],
@@ -169,12 +167,12 @@ export function evaluatePropertyAvailability(
 
     const headline =
       availableSuiteIds.length === 1
-        ? "Available for 2 guests only"
+        ? `Available for ${GUESTS_PER_SUITE} guests only`
         : `Available for up to ${maxAccommodatedGuests} guests only`;
 
     const message =
       availableSuiteIds.length === 1
-        ? `Only ${availableNames} is available for your selected dates. Since each suite accommodates up to 2 guests, this date range is available for 2 guests only.`
+        ? `Only ${availableNames} is available for your selected dates. Since each suite accommodates up to ${GUESTS_PER_SUITE} guests, this date range is available for ${GUESTS_PER_SUITE} guests only.`
         : `Only ${availableNames} are available for your selected dates, accommodating up to ${maxAccommodatedGuests} guests instead of ${query.guests} guests.`;
 
     return {
@@ -213,7 +211,7 @@ export function evaluatePropertyAvailability(
     roomsRequired === 1
       ? `Select any available suite below to continue with your ${nightsCount}-night stay inquiry.`
       : availableSuiteIds.length === SUITE_IDS.length && roomsRequired === 2
-      ? `All three suites are open for your ${nightsCount}-night dates—choose which pair of suites suits your group best, or reserve the entire villa.`
+      ? `All ${SUITE_COUNT} suites are open for your ${nightsCount}-night dates—choose which pair of suites suits your group best, or reserve the entire villa.`
       : `Choose your preferred ${roomsRequired}-suite combination below for your ${nightsCount}-night stay.`;
 
   return {

@@ -3,10 +3,19 @@ import type { SuiteId } from "@/types/availability";
 import type { VillaSuite } from "@/types/types";
 
 /**
+ * Converts a suite code ("SUITE 1") into its display label ("Suite 1").
+ */
+function formatSuiteCode(code: string): string {
+  return code
+    .toLowerCase()
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
+
+/**
  * Stable short labels shared by the engine, tabs, and summary cards.
  */
 export const SUITE_SHORT_LABELS = Object.fromEntries(
-  VILLA_SUITES.map((suite) => [suite.id, suite.id.replace("room-", "Suite ")])
+  VILLA_SUITES.map((suite) => [suite.id, formatSuiteCode(suite.code)])
 ) as Record<SuiteId, string>;
 
 export function getVillaSuite(suiteId: SuiteId): VillaSuite {
@@ -15,19 +24,4 @@ export function getVillaSuite(suiteId: SuiteId): VillaSuite {
 
 export function hasOutdoorKitchen(suiteId: SuiteId): boolean {
   return getVillaSuite(suiteId).hasKitchen;
-}
-
-export function getKitchenNote(suite: VillaSuite): string {
-  return suite.hasKitchen
-    ? "Private outdoor mini-kitchen for light meals and coffee."
-    : "No outdoor mini-kitchen in this suite (sleep sanctuary).";
-}
-
-export function getEntranceNote(suite: VillaSuite): string {
-  const location =
-    suite.levelPosition === "Center"
-      ? "at the villa center"
-      : `on the ${suite.levelPosition.toLowerCase()}`;
-
-  return `Private garden entrance ${location}.`;
 }

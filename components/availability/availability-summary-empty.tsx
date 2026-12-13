@@ -1,3 +1,9 @@
+import {
+  GUESTS_PER_SUITE,
+  SUITE_COUNT,
+  TOTAL_GUEST_CAPACITY,
+} from "@/data/data";
+
 export default function AvailabilitySummaryEmpty() {
   return (
     <section
@@ -11,13 +17,15 @@ export default function AvailabilitySummaryEmpty() {
             MULTI-SUITE MATCHER
           </span>
           <h2 className="mt-3 font-serif text-2xl font-medium text-(--text-primary) sm:text-3xl">
-            Planning a stay for 1 to 6 guests?
+            Planning a stay for 1 to {TOTAL_GUEST_CAPACITY} guests?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-(--text-secondary)">
             Select your check-in date, check-out date, and guest count in the
             search bar above. Each suite accommodates up to{" "}
-            <strong className="font-medium text-(--text-primary)">2 guests</strong>, and
-            our matcher will automatically find all available suites or
+            <strong className="font-medium text-(--text-primary)">
+              {GUESTS_PER_SUITE} guests
+            </strong>
+            , and our matcher will automatically find all available suites or
             multi-room combinations for your dates.
           </p>
         </div>
@@ -28,7 +36,7 @@ export default function AvailabilitySummaryEmpty() {
               PER SUITE
             </p>
             <p className="mt-1 text-base font-semibold text-(--text-primary)">
-              2 Guests
+              {GUESTS_PER_SUITE} Guests
             </p>
             <p className="text-[11px] text-(--text-secondary)">Private suite</p>
           </div>
@@ -37,7 +45,7 @@ export default function AvailabilitySummaryEmpty() {
               TOTAL SUITES
             </p>
             <p className="mt-1 text-base font-semibold text-(--text-primary)">
-              3 Suites
+              {SUITE_COUNT} Suites
             </p>
             <p className="text-[11px] text-(--text-secondary)">Private entries</p>
           </div>
@@ -46,9 +54,9 @@ export default function AvailabilitySummaryEmpty() {
               FULL VILLA
             </p>
             <p className="mt-1 text-base font-semibold text-(--text-primary)">
-              6 Guests
+              {TOTAL_GUEST_CAPACITY} Guests
             </p>
-            <p className="text-[11px] text-(--text-secondary)">All three suites</p>
+            <p className="text-[11px] text-(--text-secondary)">All suites</p>
           </div>
         </div>
       </div>

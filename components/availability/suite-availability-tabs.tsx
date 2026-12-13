@@ -3,7 +3,7 @@
 import { parseISO } from "date-fns";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SuiteCalendarPanel from "./suite-calendar-panel";
-import SuiteDetailsPanel from "./suite-details-panel";
+import { OTA_PLATFORM_LABELS } from "@/data/data";
 import { getVillaSuite, SUITE_SHORT_LABELS } from "@/lib/availability-meta";
 import {
   SUITE_IDS,
@@ -63,14 +63,14 @@ export default function SuiteAvailabilityTabs({
         </TabsList>
 
         <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-(--text-muted)">
-          Synced with Airbnb &amp; Booking.com
+          Synced with {OTA_PLATFORM_LABELS.airbnb} &amp;{" "}
+          {OTA_PLATFORM_LABELS.booking}
         </p>
       </div>
 
       {SUITE_IDS.map((suiteId) => {
         const suiteAvailability = availabilityMap[suiteId];
         const suiteInfo = getVillaSuite(suiteId);
-        const evaluation = searchResult?.suiteEvaluations[suiteId] ?? null;
 
         return (
           <TabsContent
@@ -78,19 +78,16 @@ export default function SuiteAvailabilityTabs({
             value={suiteId}
             className="mt-4 focus-visible:outline-none"
           >
-            <div className="grid grid-cols-1 gap-8 rounded-2xl border border-(--border-hairline) bg-(--bg-surface) p-5 sm:p-7 lg:grid-cols-12 lg:items-start">
-              <SuiteCalendarPanel
-                suiteInfo={suiteInfo}
-                bookedDates={suiteAvailability.bookedDates}
-                syncStatus={suiteAvailability.syncStatus}
-                sources={suiteAvailability.sources}
-                lastSyncedAt={suiteAvailability.lastSyncedAt}
-                today={today}
-                defaultMonth={defaultMonth}
-                searchResult={searchResult}
-              />
-              <SuiteDetailsPanel suiteInfo={suiteInfo} evaluation={evaluation} />
-            </div>
+            <SuiteCalendarPanel
+              suiteName={suiteInfo.name}
+              bookedDates={suiteAvailability.bookedDates}
+              syncStatus={suiteAvailability.syncStatus}
+              sources={suiteAvailability.sources}
+              lastSyncedAt={suiteAvailability.lastSyncedAt}
+              today={today}
+              defaultMonth={defaultMonth}
+              searchResult={searchResult}
+            />
           </TabsContent>
         );
       })}

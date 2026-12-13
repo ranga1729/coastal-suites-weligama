@@ -3,12 +3,14 @@
 import { useCallback, useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { parseISO, startOfDay } from "date-fns";
+import { GUESTS_PER_SUITE } from "@/data/data";
 import AvailabilitySearchBar from "./availability-search-bar";
 import AvailabilitySummaryPanel from "./availability-summary-panel";
 import SuiteAvailabilityTabs from "./suite-availability-tabs";
 import { evaluatePropertyAvailability } from "@/lib/availability-engine";
 import {
   AvailabilityUrlParamsSchema,
+  SUITE_IDS,
   SuiteIdSchema,
   type AvailabilitySearchInput,
   type AvailabilityWorkspaceProps,
@@ -34,7 +36,7 @@ export default function AvailabilityWorkspace({
     const parsed = AvailabilityUrlParamsSchema.safeParse({
       checkIn,
       checkOut,
-      guests: searchParams.get("guests") ?? 2,
+      guests: searchParams.get("guests") ?? GUESTS_PER_SUITE,
     });
 
     return parsed.success ? parsed.data : null;
@@ -42,7 +44,7 @@ export default function AvailabilityWorkspace({
 
   const activeSuiteId = useMemo<SuiteId>(() => {
     const parsed = SuiteIdSchema.safeParse(searchParams.get("suite"));
-    return parsed.success ? parsed.data : "room-1";
+    return parsed.success ? parsed.data : SUITE_IDS[0];
   }, [searchParams]);
 
   const searchResult = useMemo(() => {

@@ -181,6 +181,19 @@ export const VILLA_SUITES: VillaSuite[] = [
   },
 ];
 
+/**
+ * Capacity figures derived from VILLA_SUITES so availability copy and
+ * guest limits stay in sync with the suite data.
+ */
+export const SUITE_COUNT = VILLA_SUITES.length;
+export const GUESTS_PER_SUITE = Math.min(
+  ...VILLA_SUITES.map((suite) => suite.guests)
+);
+export const TOTAL_GUEST_CAPACITY = VILLA_SUITES.reduce(
+  (total, suite) => total + suite.guests,
+  0
+);
+
 export const GalleryCategories: { key: "all" | GalleryCategory; label: string }[] = [
   { key: "all", label: "All Spaces" },
   { key: "bedroom", label: "Bedrooms" },
@@ -345,8 +358,18 @@ export const GalleryPhotos: GalleryPhoto[] = [
   },
 ];
 
+export const PROPERTY_NAME = "Coastal Suites Weligama";
+
+/**
+ * Display names for the OTA platforms that power live availability sync.
+ */
+export const OTA_PLATFORM_LABELS = {
+  airbnb: "Airbnb",
+  booking: "Booking.com",
+} as const;
+
 export const PROPERTY_LOCATION: PropertyLocation = {
-  name: "Coastal Suites Weligama",
+  name: PROPERTY_NAME,
   address: "No 549/2, Pelena, Weligama, Sri Lanka",
   lat: 5.9617659,
   lng: 80.4322604,

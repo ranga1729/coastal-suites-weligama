@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { addDays, format, parseISO } from "date-fns";
 import { RotateCcw, Search } from "lucide-react";
+import { GUESTS_PER_SUITE, TOTAL_GUEST_CAPACITY } from "@/data/data";
 import AvailabilityDateField from "./availability-date-field";
 import AvailabilityGuestCounter from "./availability-guest-counter";
 import {
@@ -23,7 +24,9 @@ export default function AvailabilitySearchBar({
   const [checkOut, setCheckOut] = useState<IsoDateString | "">(
     initialQuery?.checkOut ?? ""
   );
-  const [guests, setGuests] = useState<number>(initialQuery?.guests ?? 2);
+  const [guests, setGuests] = useState<number>(
+    initialQuery?.guests ?? GUESTS_PER_SUITE
+  );
 
   const [checkInOpen, setCheckInOpen] = useState(false);
   const [checkOutOpen, setCheckOutOpen] = useState(false);
@@ -32,7 +35,7 @@ export default function AvailabilitySearchBar({
   const checkInValue = checkIn ? parseISO(checkIn) : undefined;
   const checkOutValue = checkOut ? parseISO(checkOut) : undefined;
 
-  const suitesNeeded = Math.max(1, Math.ceil(guests / 2));
+  const suitesNeeded = Math.max(1, Math.ceil(guests / GUESTS_PER_SUITE));
   const minCheckOutDate = addDays(checkInValue ?? today, 1);
 
   const handleSelectCheckIn = (date: Date) => {
@@ -76,7 +79,7 @@ export default function AvailabilitySearchBar({
   const handleReset = () => {
     setCheckIn("");
     setCheckOut("");
-    setGuests(2);
+    setGuests(GUESTS_PER_SUITE);
     setFormError(null);
     onClear();
   };
@@ -118,7 +121,9 @@ export default function AvailabilitySearchBar({
           guests={guests}
           suitesNeeded={suitesNeeded}
           onDecrease={() => setGuests((value) => Math.max(1, value - 1))}
-          onIncrease={() => setGuests((value) => Math.min(6, value + 1))}
+          onIncrease={() =>
+            setGuests((value) => Math.min(TOTAL_GUEST_CAPACITY, value + 1))
+          }
         />
 
         {/* Primary Search CTA */}
