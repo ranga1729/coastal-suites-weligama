@@ -1,3 +1,4 @@
+import type { DateRange } from "react-day-picker";
 import { z } from "zod";
 import {
   GUESTS_PER_SUITE,
@@ -193,17 +194,16 @@ export type AvailabilitySearchBarProps = {
   onClear: () => void;
 };
 
-export type AvailabilityDateFieldProps = {
+export type AvailabilityDateRangeFieldProps = {
   id: string;
   label: string;
-  placeholder: string;
-  value: IsoDateString | "";
+  checkIn: IsoDateString | "";
+  checkOut: IsoDateString | "";
   open: boolean;
   today: Date;
-  minDate: Date;
   defaultMonth: Date;
   onOpenChange: (open: boolean) => void;
-  onSelect: (date: Date) => void;
+  onSelectRange: (range: DateRange | undefined) => void;
 };
 
 export type AvailabilityGuestCounterProps = {

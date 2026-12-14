@@ -2,31 +2,41 @@
 
 import { format, parseISO } from "date-fns";
 import { CalendarIcon } from "lucide-react";
+import type { DateRange } from "react-day-picker";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import type { AvailabilityDateFieldProps } from "@/types/availability";
+import type { AvailabilityDateRangeFieldProps } from "@/types/availability";
 
-export default function AvailabilityDateField({
+function formatDateValue(value: string): string {
+  return format(parseISO(value), "EEE, MMM d, yyyy");
+}
+
+export default function AvailabilityDateRangeField({
   id,
   label,
-  placeholder,
-  value,
+  checkIn,
+  checkOut,
   open,
   today,
-  minDate,
   defaultMonth,
   onOpenChange,
-  onSelect,
-}: AvailabilityDateFieldProps) {
-  const selectedDate = value ? parseISO(value) : undefined;
+  onSelectRange,
+}: AvailabilityDateRangeFieldProps) {
+  const selectedRange: DateRange | undefined = checkIn
+    ? {
+        from: parseISO(checkIn),
+        to: checkOut ? parseISO(checkOut) : undefined,
+      }
+    : undefined;
+
   const labelId = `${id}-label`;
 
   return (
-    <div className="xl:col-span-3">
+    <div className="md:col-span-2 xl:col-span-6">
       <span
         id={labelId}
         className="block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-(--text-secondary)"
@@ -37,41 +47,59 @@ export default function AvailabilityDateField({
         <PopoverTrigger asChild>
           <button
             type="button"
+            id={id}
             aria-labelledby={labelId}
             aria-haspopup="dialog"
-            className="mt-1.5 flex w-full cursor-pointer items-center justify-between rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-3.5 py-2.5 text-left text-sm transition-colors hover:border-(--text-primary)/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+            className="mt-1.5 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-3.5 py-2.5 text-left text-sm transition-colors hover:border-(--text-primary)/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
           >
-            <span
-              className={
-                selectedDate
-                  ? "font-medium text-(--text-primary)"
-                  : "text-(--text-muted)"
-              }
-            >
-              {selectedDate
-                ? format(selectedDate, "EEE, MMM d, yyyy")
-                : placeholder}
+            <span className="grid min-w-0 flex-1 grid-cols-2 gap-3">
+              <span className="min-w-0">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-(--text-muted)">
+                  Check-in
+                </span>
+                <span
+                  className={
+                    checkIn
+                      ? "block truncate font-medium text-(--text-primary)"
+                      : "block truncate text-(--text-muted)"
+                  }
+                >
+                  {checkIn ? formatDateValue(checkIn) : "Add date"}
+                </span>
+              </span>
+
+              <span className="min-w-0 border-l border-(--border-hairline) pl-3">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-(--text-muted)">
+                  Check-out
+                </span>
+                <span
+                  className={
+                    checkOut
+                      ? "block truncate font-medium text-(--text-primary)"
+                      : "block truncate text-(--text-muted)"
+                  }
+                >
+                  {checkOut ? formatDateValue(checkOut) : "Add date"}
+                </span>
+              </span>
             </span>
+
             <CalendarIcon className="size-4 shrink-0 text-(--accent-botanical)" />
           </button>
         </PopoverTrigger>
         <PopoverContent
           align="start"
-          aria-label={`${label} calendar`}
+          aria-label="Select check-in and check-out dates"
           className="w-auto rounded-2xl border-(--border-hairline) bg-(--bg-surface)"
         >
           <Calendar
-            mode="single"
-            today={today}
-            className="[--cell-size:--spacing(9)] sm:[--cell-size:--spacing(10)]"
-            selected={selectedDate}
+            mode="range"
             defaultMonth={defaultMonth}
-            disabled={{ before: minDate }}
-            onSelect={(date) => {
-              if (!date) return;
-              onSelect(date);
-              onOpenChange(false);
-            }}
+            selected={selectedRange}
+            onSelect={onSelectRange}
+            numberOfMonths={1}
+            disabled={{ before: today }}
+            className="[--cell-size:--spacing(9)] sm:[--cell-size:--spacing(10)]"
           />
         </PopoverContent>
       </Popover>

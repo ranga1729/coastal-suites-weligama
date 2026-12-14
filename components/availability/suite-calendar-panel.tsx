@@ -64,14 +64,14 @@ export default function SuiteCalendarPanel({
   return (
     <div className="flex flex-col rounded-2xl border border-(--border-hairline) bg-(--bg-surface) p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-hairline) pb-3.5">
-        <div>
+        {/* <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-(--accent-botanical)">
             Live Availability Calendar
           </p>
           <h3 className="mt-0.5 text-lg font-medium text-(--text-primary)">
             {suiteName}
           </h3>
-        </div>
+        </div> */}
 
         <SuiteSyncBadge
           syncStatus={syncStatus}

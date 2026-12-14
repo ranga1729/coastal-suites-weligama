@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { addDays, format, parseISO } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { RotateCcw, Search } from "lucide-react";
+import type { DateRange } from "react-day-picker";
 import { GUESTS_PER_SUITE, TOTAL_GUEST_CAPACITY } from "@/data/data";
-import AvailabilityDateField from "./availability-date-field";
+import AvailabilityDateRangeField from "./availability-date-field";
 import AvailabilityGuestCounter from "./availability-guest-counter";
 import {
   AvailabilitySearchSchema,
@@ -28,31 +29,39 @@ export default function AvailabilitySearchBar({
     initialQuery?.guests ?? GUESTS_PER_SUITE
   );
 
-  const [checkInOpen, setCheckInOpen] = useState(false);
-  const [checkOutOpen, setCheckOutOpen] = useState(false);
+  const [dateOpen, setDateOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
   const checkInValue = checkIn ? parseISO(checkIn) : undefined;
-  const checkOutValue = checkOut ? parseISO(checkOut) : undefined;
-
   const suitesNeeded = Math.max(1, Math.ceil(guests / GUESTS_PER_SUITE));
-  const minCheckOutDate = addDays(checkInValue ?? today, 1);
 
-  const handleSelectCheckIn = (date: Date) => {
-    const nextCheckIn = format(date, "yyyy-MM-dd");
-    setCheckIn(nextCheckIn);
+  const handleRangeSelect = (range: DateRange | undefined) => {
     setFormError(null);
 
-    if (!checkOut || checkOut <= nextCheckIn) {
-      setCheckOut(format(addDays(date, 1), "yyyy-MM-dd"));
+    if (!range?.from) {
+      setCheckIn("");
+      setCheckOut("");
+      return;
     }
 
-    setCheckOutOpen(true);
-  };
+    const nextCheckIn = format(range.from, "yyyy-MM-dd") as IsoDateString;
+    const nextCheckOut = range.to
+      ? (format(range.to, "yyyy-MM-dd") as IsoDateString)
+      : "";
 
-  const handleSelectCheckOut = (date: Date) => {
-    setCheckOut(format(date, "yyyy-MM-dd"));
-    setFormError(null);
+    // Ignore a same-day (0-night) selection; schema requires checkout after check-in.
+    if (nextCheckOut && nextCheckOut === nextCheckIn) {
+      setCheckIn(nextCheckIn);
+      setCheckOut("");
+      return;
+    }
+
+    setCheckIn(nextCheckIn);
+    setCheckOut(nextCheckOut);
+
+    if (nextCheckIn && nextCheckOut) {
+      setDateOpen(false);
+    }
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -80,6 +89,7 @@ export default function AvailabilitySearchBar({
     setCheckIn("");
     setCheckOut("");
     setGuests(GUESTS_PER_SUITE);
+    setDateOpen(false);
     setFormError(null);
     onClear();
   };
@@ -91,30 +101,16 @@ export default function AvailabilitySearchBar({
       className="rounded-2xl border border-(--border-hairline) bg-(--bg-surface) p-4 shadow-xs sm:p-6"
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12 xl:items-end">
-        <AvailabilityDateField
-          id="check-in"
-          label="Check-In Date"
-          placeholder="Select arrival date"
-          value={checkIn}
-          open={checkInOpen}
+        <AvailabilityDateRangeField
+          id="stay-dates"
+          label="Check-in / Check-out"
+          checkIn={checkIn}
+          checkOut={checkOut}
+          open={dateOpen}
           today={today}
-          minDate={today}
           defaultMonth={checkInValue ?? today}
-          onOpenChange={setCheckInOpen}
-          onSelect={handleSelectCheckIn}
-        />
-
-        <AvailabilityDateField
-          id="check-out"
-          label="Check-Out Date"
-          placeholder="Select departure date"
-          value={checkOut}
-          open={checkOutOpen}
-          today={today}
-          minDate={minCheckOutDate}
-          defaultMonth={checkOutValue ?? checkInValue ?? today}
-          onOpenChange={setCheckOutOpen}
-          onSelect={handleSelectCheckOut}
+          onOpenChange={setDateOpen}
+          onSelectRange={handleRangeSelect}
         />
 
         <AvailabilityGuestCounter
