@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { GalleryCategories, GalleryPhotos } from "@/data/data";
 import { GalleryCategory, GalleryPhoto } from "@/types/types";
+import { GalleryCategories, GalleryPhotos } from "@/data/images";
 
 function getBentoSpanClass(index: number): string {
   // Repeating 8-tile balanced Bento cadence (two mirrored 12x2 blocks)

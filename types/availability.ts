@@ -181,10 +181,6 @@ export type AvailabilitySearchResult = {
   combinations: RoomCombination[];
 };
 
-/* ------------------------------------------------------------------ */
-/* Component props                                                     */
-/* ------------------------------------------------------------------ */
-
 export type AvailabilityWorkspaceProps = {
   availabilityMap: PropertyAvailabilityMap;
   todayIso: IsoDateString;
