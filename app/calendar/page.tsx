@@ -54,7 +54,6 @@ export default function AvailabilityPage() {
 }
 
 async function AvailabilityWorkspaceLoader() {
-  // Keep this subtree request-time so `new Date()` is allowed while prerendering.
   await io();
 
   const now = new Date();

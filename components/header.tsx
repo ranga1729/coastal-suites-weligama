@@ -103,7 +103,7 @@ export default function Header() {
               "focus-visible:ring-(--accent-primary)/40",
             )}
           >
-            <Link href="/#plan-your-stay">Check Availability</Link>
+            <Link href="/calendar">Check Availability</Link>
           </Button>
 
           <Sheet>

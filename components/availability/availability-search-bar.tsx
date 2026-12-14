@@ -133,7 +133,7 @@ export default function AvailabilitySearchBar({
             className="flex h-11.5 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-(--accent-primary) px-5 text-sm font-semibold text-(--text-primary) transition-colors hover:bg-(--accent-hover)"
           >
             <Search className="size-4" />
-            <span>Check Availability</span>
+            <span>Check Dates</span>
           </button>
 
           {(checkIn || checkOut || initialQuery) && (
