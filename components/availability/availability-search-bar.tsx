@@ -58,10 +58,6 @@ export default function AvailabilitySearchBar({
 
     setCheckIn(nextCheckIn);
     setCheckOut(nextCheckOut);
-
-    if (nextCheckIn && nextCheckOut) {
-      setDateOpen(false);
-    }
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -89,7 +85,6 @@ export default function AvailabilitySearchBar({
     setCheckIn("");
     setCheckOut("");
     setGuests(GUESTS_PER_SUITE);
-    setDateOpen(false);
     setFormError(null);
     onClear();
   };
@@ -123,7 +118,7 @@ export default function AvailabilitySearchBar({
         />
 
         {/* Primary Search CTA */}
-        <div className="flex items-center gap-2 md:col-span-2 xl:col-span-3">
+        <div className="flex items-center gap-2 md:col-span-2 xl:col-span-3 h-16">
           <button
             type="submit"
             className="flex h-11.5 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-(--accent-primary) px-5 text-sm font-semibold text-(--text-primary) transition-colors hover:bg-(--accent-hover)"

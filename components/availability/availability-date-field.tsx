@@ -9,6 +9,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useMediaQuery } from "@/lib/use-media-query";
 import type { AvailabilityDateRangeFieldProps } from "@/types/availability";
 
 function formatDateValue(value: string): string {
@@ -32,6 +33,7 @@ export default function AvailabilityDateRangeField({
         to: checkOut ? parseISO(checkOut) : undefined,
       }
     : undefined;
+  const showTwoMonths = useMediaQuery("(min-width: 640px)");
 
   const labelId = `${id}-label`;
 
@@ -50,7 +52,7 @@ export default function AvailabilityDateRangeField({
             id={id}
             aria-labelledby={labelId}
             aria-haspopup="dialog"
-            className="mt-1.5 flex w-full cursor-pointer items-center gap-3 rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-3.5 py-2.5 text-left text-sm transition-colors hover:border-(--text-primary)/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+            className="mt-1.5 flex min-h-15.5 w-full cursor-pointer items-center gap-3 rounded-xl border border-(--border-hairline) bg-(--bg-canvas) px-3.5 py-2.5 text-left text-sm transition-colors hover:border-(--text-primary)/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
           >
             <span className="grid min-w-0 flex-1 grid-cols-2 gap-3">
               <span className="min-w-0">
@@ -97,7 +99,7 @@ export default function AvailabilityDateRangeField({
             defaultMonth={defaultMonth}
             selected={selectedRange}
             onSelect={onSelectRange}
-            numberOfMonths={1}
+            numberOfMonths={showTwoMonths ? 2 : 1}
             disabled={{ before: today }}
             className="[--cell-size:--spacing(9)] sm:[--cell-size:--spacing(10)]"
           />

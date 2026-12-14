@@ -3,8 +3,8 @@
 import { parseISO } from "date-fns";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SuiteCalendarPanel from "./suite-calendar-panel";
-import { OTA_PLATFORM_LABELS } from "@/data/data";
-import { getVillaSuite, SUITE_SHORT_LABELS } from "@/lib/availability-meta";
+import SuiteSyncBadge from "./suite-sync-badge";
+import { SUITE_SHORT_LABELS } from "@/lib/availability-meta";
 import {
   SUITE_IDS,
   type SuiteAvailabilityTabsProps,
@@ -21,6 +21,7 @@ export default function SuiteAvailabilityTabs({
   const defaultMonth = searchResult
     ? parseISO(searchResult.query.checkIn)
     : today;
+  const activeAvailability = availabilityMap[activeSuiteId];
 
   return (
     <Tabs
@@ -62,15 +63,15 @@ export default function SuiteAvailabilityTabs({
           })}
         </TabsList>
 
-        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-(--text-muted)">
-          Synced with {OTA_PLATFORM_LABELS.airbnb} &amp;{" "}
-          {OTA_PLATFORM_LABELS.booking}
-        </p>
+        <SuiteSyncBadge
+          syncStatus={activeAvailability.syncStatus}
+          sources={activeAvailability.sources}
+          lastSyncedAt={activeAvailability.lastSyncedAt}
+        />
       </div>
 
       {SUITE_IDS.map((suiteId) => {
         const suiteAvailability = availabilityMap[suiteId];
-        const suiteInfo = getVillaSuite(suiteId);
 
         return (
           <TabsContent
@@ -79,11 +80,7 @@ export default function SuiteAvailabilityTabs({
             className="mt-4 focus-visible:outline-none"
           >
             <SuiteCalendarPanel
-              suiteName={suiteInfo.name}
               bookedDates={suiteAvailability.bookedDates}
-              syncStatus={suiteAvailability.syncStatus}
-              sources={suiteAvailability.sources}
-              lastSyncedAt={suiteAvailability.lastSyncedAt}
               today={today}
               defaultMonth={defaultMonth}
               searchResult={searchResult}

@@ -4,17 +4,12 @@ import { useMemo } from "react";
 import { parseISO } from "date-fns";
 import { Calendar } from "@/components/ui/calendar";
 import CalendarLegend from "./suite-calendar-legend";
-import SuiteSyncBadge from "./suite-sync-badge";
 import { getRequestedNights } from "@/lib/availability-engine";
 import { useMediaQuery } from "@/lib/use-media-query";
 import type { SuiteCalendarPanelProps } from "@/types/availability";
 
 export default function SuiteCalendarPanel({
-  suiteName,
   bookedDates,
-  syncStatus,
-  sources,
-  lastSyncedAt,
   today,
   defaultMonth,
   searchResult,
@@ -62,25 +57,8 @@ export default function SuiteCalendarPanel({
   }, [bookedDates, searchResult]);
 
   return (
-    <div className="flex flex-col rounded-2xl border border-(--border-hairline) bg-(--bg-surface) p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-hairline) pb-3.5">
-        {/* <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-(--accent-botanical)">
-            Live Availability Calendar
-          </p>
-          <h3 className="mt-0.5 text-lg font-medium text-(--text-primary)">
-            {suiteName}
-          </h3>
-        </div> */}
-
-        <SuiteSyncBadge
-          syncStatus={syncStatus}
-          sources={sources}
-          lastSyncedAt={lastSyncedAt}
-        />
-      </div>
-
-      <div className="my-4 flex justify-center overflow-x-auto">
+    <div className="rounded-2xl border border-(--border-hairline) bg-(--bg-surface) p-4 sm:p-6">
+      <div className="flex justify-center overflow-x-auto">
         <Calendar
           today={today}
           defaultMonth={defaultMonth}
@@ -110,7 +88,9 @@ export default function SuiteCalendarPanel({
         />
       </div>
 
-      <CalendarLegend showSearchLegend={searchResult !== null} />
+      <div className="mt-4 border-t border-(--border-hairline) pt-4">
+        <CalendarLegend showSearchLegend={searchResult !== null} />
+      </div>
     </div>
   );
 }

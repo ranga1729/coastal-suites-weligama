@@ -222,11 +222,7 @@ export type SuiteAvailabilityTabsProps = {
 };
 
 export type SuiteCalendarPanelProps = {
-  suiteName: string;
   bookedDates: IsoDateString[];
-  syncStatus: SuiteSyncStatus;
-  sources: SuiteFeedSources;
-  lastSyncedAt: string;
   today: Date;
   defaultMonth: Date;
   searchResult: AvailabilitySearchResult | null;
