@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { NavItems } from "@/data/data";
 import logo from "@/public/logo/logo.jpeg";
@@ -19,7 +20,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
+const HERO_HEADER_ROUTES = new Set(["/"]);
+
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -30,7 +34,8 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = scrolled || hovered;
+  const hasHeroBehindHeader = HERO_HEADER_ROUTES.has(pathname);
+  const solid = !hasHeroBehindHeader || scrolled || hovered;
 
   return (
     <header
@@ -156,9 +161,9 @@ export default function Header() {
                     <Link href="/calendar">Check Availability</Link>
                   </Button>
                 </SheetClose>
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-(--text-muted)">
+                {/* <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-(--text-muted)">
                   500m from Weligama Beach
-                </p>
+                </p> */}
               </div>
             </SheetContent>
           </Sheet>
