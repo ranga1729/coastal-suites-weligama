@@ -103,3 +103,15 @@ export type Feature = {
   title: string;
   description: string;
 };
+
+export type ReviewPlatform = "airbnb" | "booking" | "google";
+
+export type GuestReview = {
+  id: string;
+  name: string;
+  country?: string;
+  platform: ReviewPlatform;
+  rating: number;
+  review: string;
+  avatarSrc?: string;
+};
