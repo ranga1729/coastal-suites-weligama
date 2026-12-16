@@ -72,14 +72,14 @@ export default function ReviewSection() {
         <div
           ref={carouselRef}
           onScroll={updateScrollState}
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5"
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scrollbar-none [&::-webkit-scrollbar]:hidden sm:gap-5"
           aria-label="Guest review carousel"
         >
           {GUEST_REVIEWS.map((review) => (
             <div
               key={review.id}
               data-review-card
-              className="w-[18rem] shrink-0 snap-start sm:w-[21rem] lg:w-[22rem]"
+              className="w-[18rem] shrink-0 snap-start sm:w-84 lg:w-88"
             >
               <ReviewCard {...review} />
             </div>
