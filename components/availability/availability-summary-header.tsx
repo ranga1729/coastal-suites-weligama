@@ -21,7 +21,7 @@ export default function AvailabilitySummaryHeader({
           Availability Summary
         </p>
         <h2 className="mt-1 font-serif text-2xl font-medium text-(--text-primary)">
-          {formattedCheckIn} — {formattedCheckOut}
+          {formattedCheckIn} - {formattedCheckOut}
         </h2>
       </div>
 

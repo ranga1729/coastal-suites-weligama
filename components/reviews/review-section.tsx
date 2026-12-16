@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -79,7 +79,7 @@ export default function ReviewSection() {
             <div
               key={review.id}
               data-review-card
-              className="w-[18rem] shrink-0 snap-start sm:w-84 lg:w-88"
+              className="w-[calc(100vw-2.5rem)] max-w-[20rem] shrink-0 snap-start sm:w-84 sm:max-w-none lg:w-88"
             >
               <ReviewCard {...review} />
             </div>
@@ -96,7 +96,7 @@ export default function ReviewSection() {
               onClick={() => scrollReviews("left")}
               disabled={!canScrollLeft}
               aria-label="Previous reviews"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--accent-primary) hover:bg-(--accent-tint) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--accent-primary) hover:bg-(--accent-tint) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="size-4" aria-hidden="true" />
             </button>
@@ -105,7 +105,7 @@ export default function ReviewSection() {
               onClick={() => scrollReviews("right")}
               disabled={!canScrollRight}
               aria-label="Next reviews"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--accent-primary) hover:bg-(--accent-tint) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--accent-primary) hover:bg-(--accent-tint) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronRight className="size-4" aria-hidden="true" />
             </button>

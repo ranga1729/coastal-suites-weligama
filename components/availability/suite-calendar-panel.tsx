@@ -66,7 +66,7 @@ export default function SuiteCalendarPanel({
           disabled={{ before: today }}
           classNames={{
             month_grid: "rdp-month_grid w-[calc(var(--cell-size)*7)] border-collapse",
-            week: "mt-1.5 sm:mt-2 flex w-full gap-1.5 sm:gap-0.5",
+            week: "mt-1.5 flex w-full gap-0 sm:mt-2 sm:gap-0",
             root: "rounded-xl",
           }}
           modifiers={{
@@ -87,7 +87,7 @@ export default function SuiteCalendarPanel({
               "!bg-(--accent-tint) !text-(--text-primary) font-semibold ring-1 ring-inset ring-(--accent-hover) rounded-md",
 
           }}
-          className="[--cell-size:--spacing(9)] sm:[--cell-size:--spacing(11)] lg:[--cell-size:--spacing(12)] border p-3 "
+          className="border p-1 [--cell-size:--spacing(11)] sm:p-3 sm:[--cell-size:--spacing(11)] lg:[--cell-size:--spacing(12)]"
         />
       </div>
 

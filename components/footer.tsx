@@ -62,7 +62,7 @@ export default function Footer() {
                 <Link
                   key={item.key}
                   href={item.href}
-                  className="inline-flex min-h-11 w-fit items-center text-sm text-(--text-secondary) transition-colors duration-200 hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-subtle)"
+                  className="inline-flex min-h-11 min-w-11 w-fit items-center text-sm text-(--text-secondary) transition-colors duration-200 hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-subtle)"
                 >
                   {item.label}
                 </Link>
@@ -147,7 +147,7 @@ export default function Footer() {
               href={DEVELOPER_CREDIT.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-(--text-secondary) underline decoration-(--border-hairline) underline-offset-4 transition-colors hover:text-(--text-primary) hover:decoration-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-subtle)"
+              className="inline-flex min-h-11 items-center text-(--text-secondary) underline decoration-(--border-hairline) underline-offset-4 transition-colors hover:text-(--text-primary) hover:decoration-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-subtle)"
             >
               {DEVELOPER_CREDIT.name}
             </a>
@@ -156,7 +156,7 @@ export default function Footer() {
               href={DEVELOPER_CREDIT.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-(--text-secondary) underline decoration-(--border-hairline) underline-offset-4 transition-colors hover:text-(--text-primary) hover:decoration-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-subtle)"
+              className="inline-flex min-h-11 items-center text-(--text-secondary) underline decoration-(--border-hairline) underline-offset-4 transition-colors hover:text-(--text-primary) hover:decoration-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-subtle)"
             >
               LinkedIn
             </a>

@@ -47,7 +47,7 @@ export default function Header() {
         <Link href="/" className="flex items-center gap-3" aria-label="Coastal Suites home">
           <span
             className={cn(
-              "relative block size-10 overflow-hidden rounded-full border transition-colors duration-300",
+              "relative block size-11 overflow-hidden rounded-full border transition-colors duration-300",
               solid ? "border-(--border-hairline)" : "border-white/30",
             )}
           >
@@ -98,7 +98,7 @@ export default function Header() {
           <Button
             asChild
             className={cn(
-              "hidden rounded-full px-5 font-medium transition-colors duration-300 md:inline-flex",
+              "hidden min-h-11 rounded-full px-5 font-medium transition-colors duration-300 md:inline-flex",
               "bg-(--accent-primary) text-(--text-primary) hover:bg-(--accent-hover)",
               "focus-visible:ring-(--accent-primary)/40",
             )}
@@ -112,7 +112,7 @@ export default function Header() {
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  "md:hidden rounded-full transition-colors duration-300",
+                  "md:hidden size-11 rounded-full transition-colors duration-300",
                   solid
                     ? "text-(--text-primary) hover:bg-(--bg-subtle)"
                     : "text-[#FCFBF7] hover:bg-white/10 hover:text-[#FCFBF7]",
@@ -124,9 +124,9 @@ export default function Header() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="border-l border-(--border-hairline) bg-(--bg-canvas) px-0 text-(--text-primary)"
+              className="w-[min(20rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] border-l border-(--border-hairline) bg-(--bg-canvas) px-0 text-(--text-primary) data-[side=right]:w-[min(20rem,calc(100vw-2rem))]"
             >
-              <SheetHeader className="border-b border-(--border-hairline) px-6 pb-5 pt-5 pr-14">
+              <SheetHeader className="border-b border-(--border-hairline) px-6 pb-5 pt-5 pr-16">
                 <SheetTitle className="font-serif text-2xl font-medium tracking-tight text-(--text-primary)">
                   Coastal Suites
                 </SheetTitle>
@@ -151,9 +151,9 @@ export default function Header() {
                 <SheetClose asChild>
                   <Button
                     asChild
-                    className="w-full rounded-full bg-(--accent-primary) px-6 py-3 text-(--text-primary) hover:bg-(--accent-hover)"
+                    className="min-h-11 w-full rounded-full bg-(--accent-primary) px-6 py-3 text-(--text-primary) hover:bg-(--accent-hover)"
                   >
-                    <Link href="/#plan-your-stay">Check Availability</Link>
+                    <Link href="/calendar">Check Availability</Link>
                   </Button>
                 </SheetClose>
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-(--text-muted)">

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -73,6 +73,12 @@ export default function ReviewModal({ review, open, onClose }: ReviewModalProps)
       role="dialog"
       aria-modal="true"
       aria-label={`Review from ${review.name}`}
+      style={{
+        paddingTop: "max(1rem, env(safe-area-inset-top))",
+        paddingRight: "max(1rem, env(safe-area-inset-right))",
+        paddingBottom: "max(1rem, env(safe-area-inset-bottom))",
+        paddingLeft: "max(1rem, env(safe-area-inset-left))",
+      }}
     >
       <button
         type="button"
@@ -80,7 +86,7 @@ export default function ReviewModal({ review, open, onClose }: ReviewModalProps)
         aria-label="Close review"
         onClick={onClose}
       />
-      <Card className="relative z-10 w-full max-w-lg border-(--border-hairline) bg-(--bg-surface) py-0 shadow-[0_20px_60px_rgba(24,23,21,0.18)] ring-0">
+      <Card className="relative z-10 max-h-full w-full max-w-lg overflow-y-auto border-(--border-hairline) bg-(--bg-surface) py-0 shadow-[0_20px_60px_rgba(24,23,21,0.18)] ring-0">
         <CardHeader className="flex flex-row items-start gap-4 border-b border-(--border-hairline) px-5 py-5 sm:px-6">
           <Avatar size="lg" className="mt-0.5 ring-1 ring-(--border-hairline)">
             {review.avatarSrc ? <AvatarImage src={review.avatarSrc} alt={review.name} /> : null}
@@ -95,7 +101,7 @@ export default function ReviewModal({ review, open, onClose }: ReviewModalProps)
             {review.country ? (
               <p className="mt-1 text-sm text-(--text-muted)">{review.country}</p>
             ) : null}
-            <div className="mt-3 flex items-center gap-3">
+            <div className="mt-3 flex flex-wrap items-center gap-3">
               <StarRating rating={review.rating} />
               <span className="inline-flex items-center gap-2 text-xs text-(--text-muted)">
                 <Image
@@ -112,7 +118,7 @@ export default function ReviewModal({ review, open, onClose }: ReviewModalProps)
           <button
             type="button"
             onClick={onClose}
-            className="-mr-1 -mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-(--text-muted) transition-colors hover:bg-(--bg-subtle) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+            className="-mr-1 -mt-1 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-(--text-muted) transition-colors hover:bg-(--bg-subtle) hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
             aria-label="Close"
           >
             <X className="size-4" aria-hidden="true" />

@@ -44,7 +44,7 @@ function ContactIconLink({ item }: { item: ContactLink }) {
 export default function MainCtaSection() {
   return (
     <section
-      id="contact-us"
+      id="plan-your-stay"
       aria-label="Plan your stay"
       className="mx-auto max-w-360 scroll-mt-24 px-4 py-10 sm:px-8 md:py-16 lg:px-12"
     >

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -71,7 +71,7 @@ export default function ReviewCard(props: GuestReview) {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="mt-2 inline-flex rounded-sm text-xs font-medium text-(--accent-botanical) underline decoration-(--accent-botanical)/35 underline-offset-4 transition-colors hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-surface)"
+              className="mt-2 inline-flex min-h-11 items-center rounded-sm text-xs font-medium text-(--accent-botanical) underline decoration-(--accent-botanical)/35 underline-offset-4 transition-colors hover:text-(--text-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) focus-visible:ring-offset-2 focus-visible:ring-offset-(--bg-surface)"
             >
               Read more
             </button>

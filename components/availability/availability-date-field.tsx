@@ -92,7 +92,7 @@ export default function AvailabilityDateRangeField({
         <PopoverContent
           align="start"
           aria-label="Select check-in and check-out dates"
-          className="w-auto rounded-2xl border-(--border-hairline) bg-(--bg-surface)"
+          className="w-auto rounded-2xl border-(--border-hairline) bg-(--bg-surface) p-1 sm:p-4"
         >
           <Calendar
             mode="range"
@@ -101,7 +101,7 @@ export default function AvailabilityDateRangeField({
             onSelect={onSelectRange}
             numberOfMonths={showTwoMonths ? 2 : 1}
             disabled={{ before: today }}
-            className="[--cell-size:--spacing(9)] sm:[--cell-size:--spacing(10)]"
+            className="p-0 [--cell-size:--spacing(11)] sm:p-3 sm:[--cell-size:--spacing(10)]"
           />
         </PopoverContent>
       </Popover>

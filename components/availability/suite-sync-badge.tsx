@@ -42,10 +42,10 @@ export default function SuiteSyncBadge({
       : getSyncLabel(syncStatus);
 
   return (
-    <div className="inline-flex items-center gap-1.5 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3 py-1 font-mono text-[10px] text-(--text-secondary)">
-      <RefreshCw className="size-3 text-(--accent-botanical)" />
-      <span>{label}</span>
-      <span className="text-(--text-muted)">· {formatSyncedAt(lastSyncedAt)}</span>
+    <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-(--border-hairline) bg-(--bg-surface) px-3 py-1 font-mono text-[10px] text-(--text-secondary)">
+      <RefreshCw className="size-3 shrink-0 text-(--accent-botanical)" />
+      <span className="min-w-0 truncate">{label}</span>
+      <span className="shrink-0 text-(--text-muted)">· {formatSyncedAt(lastSyncedAt)}</span>
     </div>
   );
 }

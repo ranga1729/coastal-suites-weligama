@@ -19,7 +19,7 @@ export default function AvailabilityCombinationList({
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-(--text-secondary)">
           {searchResult.status === "partial_capacity"
             ? "Available suite option"
-            : "Available room combinations — select an option"}
+            : "Available room combinations - select an option"}
         </p>
         <span className="text-xs text-(--text-muted)">
           Select an option to see inquiry actions

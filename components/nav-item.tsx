@@ -16,7 +16,7 @@ const NavItem = React.forwardRef<
       ref={ref}
       href={href}
       className={cn(
-        "text-[15px] font-medium tracking-wide text-(--text-secondary) transition-colors duration-200 hover:text-(--text-primary)",
+        "inline-flex min-h-11 items-center text-[15px] font-medium tracking-wide text-(--text-secondary) transition-colors duration-200 hover:text-(--text-primary)",
         className,
       )}
       {...props}

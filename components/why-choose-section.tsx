@@ -13,16 +13,17 @@ export default function WhyChooseSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5">
             <h2 className="mt-3 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-balance text-(--text-primary) sm:text-4xl">
-              Why Choose Us ?
+              Why choose us?
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-(--text-secondary) sm:text-base">
-              The essentials that matter most to in a vacation stay in weligama is at one place. 
+              The essentials that matter most for a relaxed stay in Weligama,
+              all in one place.
             </p>
 
             <div className="relative mt-8 aspect-4/3 w-full max-w-md overflow-hidden rounded-2xl border border-(--border-hairline) bg-(--bg-subtle)">
               <Image
                 src={turtles}
-                alt="Bright suite interior at Coastal Suites Weligama"
+                alt="Sea turtles near Weligama on Sri Lanka's south coast"
                 fill
                 sizes="(max-width: 1024px) 100vw, 28rem"
                 className="object-cover"

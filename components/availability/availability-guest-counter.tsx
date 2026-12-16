@@ -45,7 +45,7 @@ export default function AvailabilityGuestCounter({
             aria-label="Decrease guests"
             disabled={guests <= 1}
             onClick={onDecrease}
-            className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Minus className="size-3.5" />
           </button>
@@ -54,7 +54,7 @@ export default function AvailabilityGuestCounter({
             aria-label="Increase guests"
             disabled={guests >= TOTAL_GUEST_CAPACITY}
             onClick={onIncrease}
-            className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--text-primary) disabled:cursor-not-allowed disabled:opacity-40"
           >
             <Plus className="size-3.5" />
           </button>

@@ -30,7 +30,7 @@ export default function AvailabilitySummaryEmpty() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 rounded-2xl border border-(--border-hairline) bg-(--bg-surface) p-4 text-center sm:min-w-[320px]">
+        <div className="grid w-full grid-cols-1 gap-3 rounded-2xl border border-(--border-hairline) bg-(--bg-surface) p-4 text-center min-[420px]:grid-cols-3 sm:w-auto sm:min-w-[320px]">
           <div>
             <p className="font-mono text-[10px] uppercase text-(--text-muted)">
               PER SUITE
@@ -40,7 +40,7 @@ export default function AvailabilitySummaryEmpty() {
             </p>
             <p className="text-[11px] text-(--text-secondary)">Private suite</p>
           </div>
-          <div className="border-x border-(--border-hairline) px-2">
+          <div className="border-t border-(--border-hairline) pt-3 min-[420px]:border-t-0 min-[420px]:border-x min-[420px]:px-2 min-[420px]:pt-0">
             <p className="font-mono text-[10px] uppercase text-(--text-muted)">
               TOTAL SUITES
             </p>
@@ -49,7 +49,7 @@ export default function AvailabilitySummaryEmpty() {
             </p>
             <p className="text-[11px] text-(--text-secondary)">Private entries</p>
           </div>
-          <div>
+          <div className="border-t border-(--border-hairline) pt-3 min-[420px]:border-t-0 min-[420px]:pt-0">
             <p className="font-mono text-[10px] uppercase text-(--text-muted)">
               FULL VILLA
             </p>

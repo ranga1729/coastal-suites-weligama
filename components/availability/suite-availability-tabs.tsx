@@ -32,7 +32,7 @@ export default function SuiteAvailabilityTabs({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <TabsList
           aria-label="Suite availability calendars"
-          className="h-auto w-full justify-start gap-1.5 rounded-2xl border border-(--border-hairline) bg-(--bg-subtle) p-1.5 sm:w-auto"
+          className="h-auto w-full justify-start gap-1.5 overflow-x-auto rounded-2xl border border-(--border-hairline) bg-(--bg-subtle) p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:w-auto sm:overflow-visible"
         >
           {SUITE_IDS.map((suiteId) => {
             const evaluation = searchResult?.suiteEvaluations[suiteId];
@@ -41,7 +41,7 @@ export default function SuiteAvailabilityTabs({
               <TabsTrigger
                 key={suiteId}
                 value={suiteId}
-                className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-(--text-secondary) transition-all data-active:bg-(--bg-surface) data-active:text-(--text-primary) data-active:shadow-xs sm:flex-initial"
+                className="flex min-h-11 min-w-0 flex-1 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-(--text-secondary) transition-all data-active:bg-(--bg-surface) data-active:text-(--text-primary) data-active:shadow-xs sm:flex-initial"
               >
                 <span>{SUITE_SHORT_LABELS[suiteId]}</span>
 

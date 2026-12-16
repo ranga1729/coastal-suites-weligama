@@ -67,9 +67,9 @@ export const NavItems: NavItem[] = [
     href: "/gallery",
   },
   {
-    key: "contact-us",
+    key: "plan-your-stay",
     label: "Contact Us",
-    href: "/#contact-us",
+    href: "/#plan-your-stay",
   },
 ];
 
