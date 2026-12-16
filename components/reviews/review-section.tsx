@@ -1,7 +1,36 @@
+﻿"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GUEST_REVIEWS } from "@/data/data";
 import ReviewCard from "@/components/reviews/review-card";
 
 export default function ReviewSection() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollState = () => {
+    const element = carouselRef.current;
+    if (!element) return;
+    setCanScrollLeft(element.scrollLeft > 1);
+    setCanScrollRight(element.scrollLeft + element.clientWidth < element.scrollWidth - 1);
+  };
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener("resize", updateScrollState);
+    return () => window.removeEventListener("resize", updateScrollState);
+  }, []);
+
+  const scrollReviews = (direction: "left" | "right") => {
+    const element = carouselRef.current;
+    if (!element) return;
+    const card = element.querySelector<HTMLElement>("[data-review-card]");
+    const distance = (card?.offsetWidth ?? 320) + 16;
+    element.scrollBy({ left: direction === "left" ? -distance : distance, behavior: "smooth" });
+  };
+
   return (
     <section
       id="reviews"
@@ -40,10 +69,47 @@ export default function ReviewSection() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-4">
+        <div
+          ref={carouselRef}
+          onScroll={updateScrollState}
+          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5"
+          aria-label="Guest review carousel"
+        >
           {GUEST_REVIEWS.map((review) => (
-            <ReviewCard key={review.id} {...review} />
+            <div
+              key={review.id}
+              data-review-card
+              className="w-[18rem] shrink-0 snap-start sm:w-[21rem] lg:w-[22rem]"
+            >
+              <ReviewCard {...review} />
+            </div>
           ))}
+        </div>
+
+        <div className="mt-5 flex items-center justify-between gap-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-(--text-muted)">
+            {GUEST_REVIEWS.length} guest reviews
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollReviews("left")}
+              disabled={!canScrollLeft}
+              aria-label="Previous reviews"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--accent-primary) hover:bg-(--accent-tint) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="size-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollReviews("right")}
+              disabled={!canScrollRight}
+              aria-label="Next reviews"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-(--border-hairline) bg-(--bg-surface) text-(--text-primary) transition-colors hover:border-(--accent-primary) hover:bg-(--accent-tint) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
