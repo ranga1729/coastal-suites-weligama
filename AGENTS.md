@@ -1,16 +1,17 @@
 # AGENTS.md
 
 ## Commands
+- Use `npm` (`package-lock.json` is present; no other lockfile).
 - `npm run dev` - Next.js dev server at http://localhost:3000
-- `npm run build` - production build; also the only configured TypeScript/type-check gate (`tsconfig.json` has `noEmit`; there is no `typecheck` script)
+- `npm run build` - production build; also the only configured TypeScript/type-check gate (`tsconfig.json` has `strict`/`noEmit`; there is no `typecheck` script)
 - `npm run lint` - ESLint 10 flat config (`eslint.config.mjs`); focused lint: `npx eslint <path...>`
 - `npm run start` - serve the production build
-- No test script or test framework is configured.
+- No test script/framework and no CI workflow files are configured.
 
 ## Local setup / environment
-- `.env` is gitignored and required for `/calendar`: all six `SUITE_{1,2,3}_{AIRBNB,BOOKING}_ICAL_URL` must be valid http(s) URLs or `IcalEnvSchema` throws from `lib/ical-service.ts`.
-- Feed fetches use `use cache`, revalidate every 15 minutes, and are tagged `ical-availability`; one OTA source failing degrades that suite to `partial`/`error` instead of failing the whole availability map.
-- Google map rendering reads `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`; the external Maps link uses `PROPERTY_LOCATION.googleMapsUrl` from `data/data.ts`.
+- `.env*` is gitignored. `/calendar` requires all six `SUITE_{1,2,3}_{AIRBNB,BOOKING}_ICAL_URL` vars as valid http(s) URLs or `IcalEnvSchema` throws (`lib/ical-service.ts`).
+- iCal fetches are cached (`"use cache"`, 15-min revalidate, tag `ical-availability`). One OTA source failing degrades that suite to `partial`/`error` instead of failing the whole map.
+- Google map rendering reads `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`; the external Maps link comes from `PROPERTY_LOCATION.googleMapsUrl` in `data/data.ts`.
 
 ## Architecture / flow
 - `app/layout.tsx` loads fonts/analytics and renders fixed `Header`/`Footer`. `/` composes Hero, About, map, Host, and `MainCtaSection`; `/gallery` also uses `MainCtaSection`.
