@@ -44,6 +44,7 @@ export default function PropertyLocationMap() {
 
   return (
     <section
+      id="location"
       aria-label="Location"
       className="w-full border-b border-(--border-hairline) bg-(--bg-canvas) py-16 md:py-24"
     >

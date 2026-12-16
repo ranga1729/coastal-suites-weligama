@@ -1,12 +1,11 @@
 ﻿import Image from "next/image";
-import VillaFloorplan from "./villa-floorplan";
 import first_image from "@/public/other-images/afternoon-at-weligama.jpg";
 import overlapping_image from "@/public/other-images/people-with-surf-boards.jpg";
 
-export default function AboutSection() {
+export default function HomeSection() {
   return (
     <section
-      id="about"
+      id="home"
       className="w-full scroll-mt-24 border-b border-(--border-hairline) bg-(--bg-canvas) py-16 text-(--text-primary) sm:py-20 md:py-28"
     >
       <div className="mx-auto max-w-340 px-5 sm:px-6 md:px-12">
@@ -91,11 +90,6 @@ export default function AboutSection() {
               />
             </div>
           </div>
-        </div>
-
-        {/* Bottom Half: Interactive 2.5D Architectural Villa Plan */}
-        <div className="mt-14 sm:mt-16 md:mt-24">
-          <VillaFloorplan />
         </div>
       </div>
     </section>

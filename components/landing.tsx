@@ -1,7 +1,7 @@
 import ImageCarousel from "@/components/image-carousel";
 import { CarouselImages } from "@/data/images";
 
-export default function Hero() {
+export default function Landing() {
   return (
     <section
       id="hero"

@@ -44,14 +44,29 @@ export const AIRBNB_ROOM_LINKS: AirbnbRoomLink[] = [
 
 export const NavItems: NavItem[] = [
   {
-    key: "about",
-    label: "About Us",
-    href: "/#about",
+    key: "home",
+    label: "Home",
+    href: "/#home",
+  },
+  {
+    key: "rooms-setup",
+    label: "Rooms Setup",
+    href: "/#rooms-setup",
+  },
+  {
+    key: "location",
+    label: "Location",
+    href: "/#location",
   },
   {
     key: "gallery",
     label: "Gallery",
     href: "/gallery",
+  },
+  {
+    key: "contact-us",
+    label: "Contact Us",
+    href: "/#contact-us",
   },
 ];
 
