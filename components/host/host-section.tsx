@@ -13,7 +13,7 @@ export default function HostSection() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             {/* Left 4 Columns: Owner Portrait */}
             <div className="lg:col-span-4">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-(--border-hairline) bg-(--bg-subtle) lg:max-w-none">
+              <div className="relative mx-auto aspect-4/5 w-full max-w-sm overflow-hidden rounded-2xl border border-(--border-hairline) bg-(--bg-subtle) lg:max-w-none">
                 <Image
                   src={host}
                   alt="Madhuka Baduwalage, host of Coastal Suites Weligama"

@@ -1,33 +1,33 @@
 # AGENTS.md
 
-## Commands (npm / package-lock.json)
-- `npm run dev` - Next.js dev server (http://localhost:3000)
-- `npm run build` - production build; also the only configured TypeScript/type-check gate
-- `npm run start` - serve production build
-- `npm run lint` - runs `eslint` (ESLint 10 flat config: `eslint.config.mjs`)
-- Focused lint: `npx eslint components/hero.tsx` (or any path/glob)
+## Commands
+- `npm run dev` - Next.js dev server at http://localhost:3000
+- `npm run build` - production build; also the only configured TypeScript/type-check gate (`tsconfig.json` has `noEmit`; there is no `typecheck` script)
+- `npm run lint` - ESLint 10 flat config (`eslint.config.mjs`); focused lint: `npx eslint <path...>`
+- `npm run start` - serve the production build
 - No test script or test framework is configured.
 
-## Project shape (single Next.js app)
-- `app/` - App Router: `layout.tsx` loads fonts/analytics and renders fixed `Header`/`Footer`; `page.tsx` composes `Hero`, `AboutSection`, `PropertyLocationMap`, `HostSection`, `MainCtaSection`. `app/gallery/page.tsx` is the gallery route. `app/calendar/page.tsx` is the live-availability route (partial prerender: static shell + request-time OTA sync); its UI lives in `components/availability/`, server iCal sync in `lib/ical-service.ts`, pure matching in `lib/availability-engine.ts`, and shared types/schemas in `types/availability.ts`. The calendar route ends with the shared `MainCtaSection` (booking platforms, WhatsApp/email, social links).
-- `components/` - feature components; `components/ui/` is for shadcn/ui primitives (`components.json`: style `radix-vega`, RSC, `lucide` icons). Reusable booking CTAs live in `components/booking-com-button.tsx` and `components/airbnb-button.tsx` (uses `components/airbnb-room-selector.tsx`).
-- `data/data.ts` + `types/types.ts` - single source of truth for nav/carousel/suites/gallery/location/contact/social/developer content and shared types; update both when changing content shape.
-- `public/` holds static assets (`carousel-images/`, `gallery/`, `logo/`, `owner/`, `rental-platforms/`, `social-media/`, etc.). `@/*` maps to repo root (`tsconfig.json`).
+## Local setup / environment
+- `.env` is gitignored and required for `/calendar`: all six `SUITE_{1,2,3}_{AIRBNB,BOOKING}_ICAL_URL` must be valid http(s) URLs or `IcalEnvSchema` throws from `lib/ical-service.ts`.
+- Feed fetches use `use cache`, revalidate every 15 minutes, and are tagged `ical-availability`; one OTA source failing degrades that suite to `partial`/`error` instead of failing the whole availability map.
+- Google map rendering reads `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`; the external Maps link uses `PROPERTY_LOCATION.googleMapsUrl` from `data/data.ts`.
 
-## Design / code conventions
-- `DESIGN.md` is the brand source of truth ("Sunlit Coastal Sanctuary"). Prefer it over ad-hoc colors.
-- Tokens are CSS vars in `app/globals.css` (`--bg-canvas`, `--text-primary`, `--accent-primary`, etc.) mapped to shadcn semantic vars. Use tokens (e.g. `bg-(--bg-canvas)` / `text-(--text-primary)`) instead of hard-coded hex values.
-- Fonts: Inter (`--font-sans`) and Geist Mono (`--font-geist-mono`) load in `app/layout.tsx`; `--font-serif` is the display stack in `app/globals.css`.
-- `lib/utils.ts` re-exports `cn` from package `cn` (`export { cn } from "cn"`). Existing UI code imports `cn` from `"cn"` and `Slot` from `"radix-ui"`; follow the local pattern when editing/adding shadcn components.
+## Architecture / flow
+- `app/layout.tsx` loads fonts/analytics and renders fixed `Header`/`Footer`. `/` composes Hero, About, map, Host, and `MainCtaSection`; `/gallery` also uses `MainCtaSection`.
+- `/calendar` does not render `MainCtaSection`; its contextual inquiry actions live in `components/availability/availability-inquiry-actions.tsx` and are driven by `lib/availability-inquiry.ts` plus buttons that accept an `href` override. Build prefilled WhatsApp/Booking/Airbnb URLs in the lib, not in leaf components.
+- `/calendar` URL params (`checkIn`, `checkOut`, `guests`, `suite`) are the source of truth for the active search. `AvailabilityWorkspace` parses them with schemas from `types/availability.ts`, evaluates dates in pure `lib/availability-engine.ts`, and server-syncs iCal in `lib/ical-service.ts`.
+- Availability intervals are half-open `[checkIn, checkOut)`: checkout morning is available for the next check-in. Preserve this invariant in both `ical-service.ts` and `availability-engine.ts`.
+- Keep runtime-only values behind the `/calendar` partial-prerender boundary: `app/calendar/page.tsx` calls `await io()` before `new Date()` and `getAllSuitesAvailability()`.
+- `data/data.ts` + `types/types.ts` are the content/type source of truth; `types/availability.ts` derives suite IDs/schemas from `VILLA_SUITES`. Asset paths in `data/data.ts` must match `public/` exactly. `README.md` is the default create-next-app template, not product docs.
 
-## Gotchas
+## Conventions / gotchas
+- `DESIGN.md` is the brand source of truth ("Sunlit Coastal Sanctuary"). Use CSS vars from `app/globals.css` (e.g. `bg-(--bg-canvas)`, `text-(--text-primary)`) instead of hard-coded hex. `app/layout.tsx` loads Inter/Geist Mono; `--font-serif` is the display stack.
+- `components.json`: shadcn style `radix-vega`, RSC, lucide, CSS vars. `lib/utils.ts` re-exports `cn` from package `cn`; existing UI code imports `Slot` from `radix-ui` - follow the local pattern when editing/adding shadcn components.
 - `next.config.ts`: `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, and a Turbopack rule mapping `*.css` to `@tailwindcss/turbopack` (Tailwind v4). Keep changes consistent.
-- No test framework/script is configured; `npm run build` is the type-check gate (this config has hit prerender issues with runtime-only values like `new Date()` in static pages).
 - `components/image-carousel.tsx` is a client component with an SSR/static first-slide fallback; preserve a no-runtime-error first render (Swiper mounts client-side only).
-- Hero is full-viewport (`min-h-svh`) under a fixed `Header`. Header is transparent at top over the hero, then becomes frosted on scroll/hover; mobile nav uses `components/ui/sheet.tsx`. Keep this behavior when editing header/hero.
-- `components/property-location-map.tsx.tsx` is the real filename (double extension) but is imported as `@/components/property-location-map.tsx` in `app/page.tsx`; confirm before renaming/moving.
-- There is no `app/contact` route; booking/contact CTAs point to the home `/#plan-your-stay` section (Booking.com, Airbnb, WhatsApp, email, social links). Use that target for new inquiry CTAs.
-- Asset paths in `data/data.ts` must match `public/` exactly. `README.md` is the default create-next-app template (not product/spec). Repo-local skills live in `.opencode/skills/`.
+- Hero is full-viewport (`min-h-svh`) under a fixed `Header`. Header is transparent at top over the hero, then frosted on scroll/hover; mobile nav uses `components/ui/sheet.tsx`.
+- `components/property-location-map.tsx.tsx` is the real filename (double extension) but is imported as `@/components/property-location-map.tsx`; confirm before renaming/moving.
+- There is no `app/contact` route; generic contact CTAs target `/#plan-your-stay`. `@/*` maps to the repo root (`tsconfig.json`). Repo-local skills live in `.opencode/skills/`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
