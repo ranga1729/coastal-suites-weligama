@@ -86,7 +86,7 @@ export default function HomeSection() {
                 alt="Weligama Beach waves just 500 meters from the villa"
                 fill
                 sizes="(max-width: 1024px) 66vw, 28vw"
-                className="object-cover"
+                className="object-cover rounded-2xl"
               />
             </div>
           </div>
