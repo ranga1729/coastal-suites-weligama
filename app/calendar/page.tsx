@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import AvailabilityWorkspace from "@/components/availability/availability-workspace";
 import AvailabilityWorkspaceSkeleton from "@/components/availability/availability-workspace-skeleton";
-import MainCtaSection from "@/components/main-cta-section";
 import {
   OTA_PLATFORM_LABELS,
   PROPERTY_NAME,
@@ -42,13 +41,11 @@ export default function AvailabilityPage() {
       </section>
 
       {/* Interactive Search, Tabs & Summary Workspace */}
-      <section className="mx-auto max-w-360 px-4 pb-6 sm:px-8 md:pb-8 lg:px-12">
+      <section className="mx-auto max-w-360 px-4 pb-12 sm:px-8 md:pb-16 lg:px-12">
         <Suspense fallback={<AvailabilityWorkspaceSkeleton />}>
           <AvailabilityWorkspaceLoader />
         </Suspense>
       </section>
-
-      <MainCtaSection />
     </main>
   );
 }

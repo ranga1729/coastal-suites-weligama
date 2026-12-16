@@ -22,7 +22,7 @@ export default function AvailabilityCombinationList({
             : "Available room combinations — select an option"}
         </p>
         <span className="text-xs text-(--text-muted)">
-          Click any suite badge to view its calendar above
+          Select an option to see inquiry actions
         </span>
       </div>
 

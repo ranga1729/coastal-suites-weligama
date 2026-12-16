@@ -21,7 +21,7 @@ export const OTA_PLATFORM_LABELS = {
   booking: "Booking.com",
 } as const;
 
-export const BOOKING_COM_URL = "https://www.booking.com/Share-cDy8KM";
+export const BOOKING_COM_URL = "https://www.booking.com/hotel/lk/coastal-suites-weligama.html";
 
 export const AIRBNB_ROOM_LINKS: AirbnbRoomLink[] = [
   {

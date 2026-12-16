@@ -4,7 +4,7 @@ import {
   SOCIAL_LINKS,
 } from "@/data/data";
 import type { ContactLink } from "@/types/types";
-import AirbnbButton from "@/components/airbnb-button";
+import AirbnbButton from "./airbnb-button";
 import BookingComButton from "@/components/booking-com-button";
 
 const platformButtonClass =

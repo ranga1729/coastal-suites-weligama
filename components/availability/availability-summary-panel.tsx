@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import AvailabilityCombinationList from "./availability-combination-list";
+import AvailabilityInquiryActions from "./availability-inquiry-actions";
 import AvailabilityStatusBanner from "./availability-status-banner";
 import AvailabilitySummaryEmpty from "./availability-summary-empty";
 import AvailabilitySummaryHeader from "./availability-summary-header";
 import AvailabilityUnavailableJumps from "./availability-unavailable-jumps";
+import { buildInquiryLinks } from "@/lib/availability-inquiry";
 import type { AvailabilitySummaryPanelProps } from "@/types/availability";
 
 export default function AvailabilitySummaryPanel({
@@ -17,6 +19,17 @@ export default function AvailabilitySummaryPanel({
   if (!searchResult) {
     return <AvailabilitySummaryEmpty />;
   }
+
+  const selectedCombination =
+    searchResult.combinations.find((combination) => combination.id === selectedCombinationId) ??
+    searchResult.combinations[0] ??
+    null;
+
+  const inquiryLinks = selectedCombination && searchResult.status !== "unavailable"
+      ? buildInquiryLinks(searchResult.query, selectedCombination)
+      : null;
+
+  console.log("test: ", inquiryLinks)
 
   return (
     <section
@@ -30,10 +43,17 @@ export default function AvailabilitySummaryPanel({
 
       <AvailabilityCombinationList
         searchResult={searchResult}
-        selectedCombinationId={selectedCombinationId}
+        selectedCombinationId={selectedCombination?.id ?? null}
         onSelectCombination={setSelectedCombinationId}
         onInspectSuite={onInspectSuite}
       />
+
+      {selectedCombination && inquiryLinks && (
+        <AvailabilityInquiryActions
+          combination={selectedCombination}
+          links={inquiryLinks}
+        />
+      )}
 
       {searchResult.status === "unavailable" && (
         <AvailabilityUnavailableJumps

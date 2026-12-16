@@ -1,15 +1,18 @@
 ﻿import Image from "next/image";
 import { BOOKING_COM_URL, OTA_PLATFORM_LABELS } from "@/data/data";
 import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 
 type BookingComButtonProps = {
   className?: string;
+  href?: string;
+  hideArrow?: boolean;
 };
 
-export default function BookingComButton({ className }: BookingComButtonProps) {
+export default function BookingComButton({ className, href, hideArrow }: BookingComButtonProps) {
   return (
     <a
-      href={BOOKING_COM_URL}
+      href={href ?? BOOKING_COM_URL}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
@@ -30,6 +33,7 @@ export default function BookingComButton({ className }: BookingComButtonProps) {
       <span className="truncate text-[13px] font-medium">
         {OTA_PLATFORM_LABELS.booking}
       </span>
+      {hideArrow ?? <ArrowUpRight className="size-3.5 text-(--text-muted)" aria-hidden="true" /> }
     </a>
   );
 }

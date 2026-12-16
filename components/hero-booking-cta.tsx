@@ -1,6 +1,6 @@
 ﻿import { cn } from "@/lib/utils";
-import AirbnbButton from "@/components/airbnb-button";
 import BookingComButton from "@/components/booking-com-button";
+import AirbnbButton from "./airbnb-button";
 
 const platformButtonClass =
   "w-full justify-center border border-white/25 bg-[rgba(252,251,247,0.94)] text-(--text-primary) shadow-[0_2px_12px_rgba(24,23,21,0.10)] backdrop-blur-md hover:border-(--accent-primary) hover:bg-white focus-visible:ring-offset-transparent sm:w-auto sm:justify-start";

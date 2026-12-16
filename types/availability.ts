@@ -270,3 +270,12 @@ export type AvailabilityUnavailableJumpsProps = {
   onInspectSuite: (suiteId: SuiteId) => void;
 };
 
+export type InquiryActionLinks = {
+  whatsappHref: string;
+  bookingHref: string;
+  airbnbLinks: Array<{
+    suiteId: SuiteId;
+    label: string;
+    href: string;
+  }>;
+};
