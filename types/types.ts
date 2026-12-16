@@ -1,3 +1,5 @@
+import { LucideIcon } from "lucide-react";
+
 export type NavItem = {
   key: string,
   label: string,
@@ -94,4 +96,10 @@ export type DeveloperCredit = {
   role: string;
   linkedinUrl: string;
   websiteUrl: string;
+};
+
+export type Feature = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
 };

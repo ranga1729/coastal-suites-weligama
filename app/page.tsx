@@ -1,5 +1,6 @@
 import HomeSection from "@/components/about/home-section";
 import VillaFloorplanSection from "@/components/about/villa-floorplan-section";
+import WhyChooseSection from "@/components/why-choose-section";
 import HostSection from "@/components/host/host-section";
 import MainCtaSection from "@/components/main-cta-section";
 import PropertyLocationMap from "@/components/property-location-map.tsx";
@@ -10,6 +11,7 @@ export default function Home() {
     <main className="w-full bg-(--bg-canvas) text-(--text-primary)">
       <Landing />
       <HomeSection />
+      <WhyChooseSection />
       <VillaFloorplanSection />
       <PropertyLocationMap />
       <HostSection />

@@ -8,7 +8,9 @@ import {
   PropertyLocation,
   VillaSuite,
   BedType,
+  Feature,
 } from "@/types/types";
+import { Bath, DoorOpen, Maximize2, Snowflake, TreePalm, Waves } from "lucide-react";
 
 export const PROPERTY_NAME = "Coastal Suites Weligama";
 
@@ -194,3 +196,42 @@ export const SUITE_LABELS: Record<SuiteId, string> = {
   "room-2": "Suite 2",
   "room-3": "Suite 3",
 };
+
+export const FEATURES: Feature[] = [
+  {
+    icon: Maximize2,
+    title: "Spacious suites",
+    description:
+      "Bright 20–22 sqm rooms with room to unpack, unwind, and settle in comfortably.",
+  },
+  {
+    icon: Snowflake,
+    title: "Air-conditioned comfort",
+    description:
+      "Cool, restful interiors waiting for you after warm Weligama beach days.",
+  },
+  {
+    icon: Bath,
+    title: "Private attached bathrooms",
+    description:
+      "Every suite has its own ensuite bathroom for easy, private routines.",
+  },
+  {
+    icon: DoorOpen,
+    title: "Your own garden entrance",
+    description:
+      "Independent external entry to each suite, with no shared indoor hallways.",
+  },
+  {
+    icon: Waves,
+    title: "Walk to the bay",
+    description:
+      "Just 500m from Weligama Beach, surf breaks, and seaside cafes.",
+  },
+  {
+    icon: TreePalm,
+    title: "Calm tropical setting",
+    description:
+      "A quiet garden pocket tucked away from the busy main road.",
+  },
+];
