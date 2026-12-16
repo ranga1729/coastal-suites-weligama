@@ -1,4 +1,5 @@
-﻿import {
+﻿import { SuiteId } from "@/types/availability";
+import {
   AirbnbRoomLink,
   ContactLink,
   DeveloperCredit,
@@ -27,17 +28,17 @@ export const AIRBNB_ROOM_LINKS: AirbnbRoomLink[] = [
   {
     key: "room-1",
     label: "Suite 1 - West Garden Room",
-    href: "https://www.airbnb.com/rooms/1801578927283094920?adults=1&s=67&unique_share_id=6d8087aa-901d-4e92-a9dc-24e8d8869a15",
+    href: "https://www.airbnb.com/rooms/1801568392747410828",
   },
   {
     key: "room-2",
     label: "Suite 2 - Center Sanctuary Room",
-    href: "https://www.airbnb.com/rooms/1801578927283094920?adults=1&s=67&unique_share_id=6d8087aa-901d-4e92-a9dc-24e8d8869a15",
+    href: "https://www.airbnb.com/rooms/1801575979423114320",
   },
   {
     key: "room-3",
     label: "Suite 3 - East Garden Room",
-    href: "https://www.airbnb.com/rooms/1801578927283094920?adults=1&s=67&unique_share_id=6d8087aa-901d-4e92-a9dc-24e8d8869a15",
+    href: "https://www.airbnb.com/rooms/1801578927283094920",
   },
 ];
 
@@ -171,3 +172,10 @@ export const SUITE_COUNT = VILLA_SUITES.length;
 export const GUESTS_PER_SUITE = Math.min(...VILLA_SUITES.map((suite) => suite.guests));
 
 export const TOTAL_GUEST_CAPACITY = VILLA_SUITES.reduce((total, suite) => total + suite.guests, 0);
+
+
+export const SUITE_LABELS: Record<SuiteId, string> = {
+  "room-1": "Suite 1",
+  "room-2": "Suite 2",
+  "room-3": "Suite 3",
+};

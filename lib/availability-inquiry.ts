@@ -3,6 +3,7 @@ import {
   AIRBNB_ROOM_LINKS,
   BOOKING_COM_URL,
   PROPERTY_CONTACT,
+  SUITE_LABELS,
 } from "@/data/data";
 import type {
   AvailabilitySearchInput,
@@ -49,6 +50,8 @@ export function buildInquiryLinks(
   const message = `Hi Coastal Suites Weligama, I would like to inquire about *${combination.label}* for *${guestLabel}*, from *${checkInLabel}* to *${checkOutLabel}*. Is it available?`;
   const whatsappHref = `https://wa.me/${getWhatsAppPhone()}?text=${encodeURIComponent(message)}`;
 
+  const guestAllocation = distributeGuests(query.guests, combination.suiteIds);
+
   const bookingUrl = new URL(BOOKING_COM_URL);
   bookingUrl.searchParams.set("checkin", query.checkIn);
   bookingUrl.searchParams.set("checkout", query.checkOut);
@@ -58,13 +61,23 @@ export function buildInquiryLinks(
   bookingUrl.searchParams.set("req_adults", String(query.guests));
   bookingUrl.searchParams.set("req_children", "0");
 
-  const guestAllocation = distributeGuests(query.guests, combination.suiteIds);
+  // Optional: encode adults per room (e.g., room1=A,A)
+  combination.suiteIds.forEach((suiteId, idx) => {
+    const count = guestAllocation[suiteId] ?? 1;
+    bookingUrl.searchParams.set(
+      `room${idx + 1}`,
+      Array(count).fill("A").join(",")
+    );
+  });
 
   const airbnbLinks = combination.suiteIds.map((suiteId, index) => {
     const room = AIRBNB_ROOM_LINKS.find((link) => link.key === suiteId);
     const baseHref = room?.href ?? AIRBNB_ROOM_LINKS[0]?.href ?? "https://www.airbnb.com/";
     const url = new URL(baseHref);
 
+    // Strip share-specific params so clean listing params take effect
+    url.searchParams.delete("s");
+    url.searchParams.delete("unique_share_id");
     url.searchParams.set("check_in", query.checkIn);
     url.searchParams.set("check_out", query.checkOut);
     url.searchParams.set("adults", String(guestAllocation[suiteId] ?? Math.min(2, query.guests)));
@@ -77,7 +90,7 @@ export function buildInquiryLinks(
       label:
         combination.suiteIds.length === 1
           ? "Airbnb"
-          : `Airbnb · Suite ${index + 1}`,
+          : `Airbnb · ${SUITE_LABELS[suiteId]}`,
       href: url.toString(),
     };
   });

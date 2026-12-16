@@ -29,8 +29,6 @@ export default function AvailabilitySummaryPanel({
       ? buildInquiryLinks(searchResult.query, selectedCombination)
       : null;
 
-  console.log("test: ", inquiryLinks)
-
   return (
     <section
       id="availability-summary"
