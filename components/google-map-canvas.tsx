@@ -5,7 +5,7 @@ import { GoogleMapsEmbed } from "@next/third-parties/google";
 import { PROPERTY_LOCATION } from "@/data/data";
 
 export default function GoogleMapCanvas() {
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? "";
+  const apiKey = process.env.NEXT_GOOGLE_MAPS_API_KEY ?? "";
 
   if (!apiKey) {
     return (
@@ -17,11 +17,7 @@ export default function GoogleMapCanvas() {
           {PROPERTY_LOCATION.coordinatesLabel}
         </p>
         <p className="max-w-sm text-sm leading-relaxed text-(--text-secondary)">
-          Add{" "}
-          <span className="font-mono text-[12px]">
-            NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
-          </span>{" "}
-          to preview the live map.
+          Erro loading Google Maps Api.
         </p>
       </div>
     );
