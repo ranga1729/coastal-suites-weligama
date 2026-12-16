@@ -63,13 +63,13 @@ export const PROPERTY_CONTACT: PropertyContact = {
 
 export const PROPERTY_LOCATION: PropertyLocation = {
   name: PROPERTY_NAME,
-  address: "No 549/2, Pelena, Weligama, Sri Lanka",
-  lat: 5.9617659,
-  lng: 80.4322604,
-  embedQuery: "Coastal Suites Weligama, Pelena, Weligama, Sri Lanka",
-  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=5.9617659,80.4322604",
+  address: "No 57/1, Sangananda Road, Walliwala, Weligama, Sri Lanka",
+  lat: 5.9663709,
+  lng: 80.4188433,
+  embedQuery: "Coastal Suites Weligama, Weligama, Sri Lanka",
+  googleMapsUrl: "https://maps.app.goo.gl/9m1PZQUH2QoaFo2F7",
   badge: "500m from Weligama Beach",
-  coordinatesLabel: "5.9618 N, 80.4323 E",
+  coordinatesLabel: "5.9663709 N, 80.4188433 E",
 };
 
 export const DEVELOPER_CREDIT: DeveloperCredit = {
