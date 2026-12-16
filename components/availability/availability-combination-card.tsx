@@ -70,7 +70,7 @@ export default function AvailabilityCombinationCard({
       </button>
 
       {/* Quick Tab Jump Pills for Each Suite in the Combination */}
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-(--border-hairline) pt-3">
+      {/* <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-(--border-hairline) pt-3">
         {combination.suiteIds.map((suiteId) => (
           <button
             key={suiteId}
@@ -81,7 +81,7 @@ export default function AvailabilityCombinationCard({
             Inspect {SUITE_SHORT_LABELS[suiteId]} ↑
           </button>
         ))}
-      </div>
+      </div> */}
     </div>
   );
 }

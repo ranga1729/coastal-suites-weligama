@@ -12,9 +12,7 @@ export default function AvailabilitySummaryPanel({
   searchResult,
   onInspectSuite,
 }: AvailabilitySummaryPanelProps) {
-  const [selectedCombinationId, setSelectedCombinationId] = useState<
-    string | null
-  >(null);
+  const [selectedCombinationId, setSelectedCombinationId] = useState<string | null>(null);
 
   if (!searchResult) {
     return <AvailabilitySummaryEmpty />;

@@ -231,5 +231,7 @@ export async function getAllSuitesAvailability(
     })
   );
 
+  console.log("test: ", entries[2])
+
   return Object.fromEntries(entries) as PropertyAvailabilityMap;
 }

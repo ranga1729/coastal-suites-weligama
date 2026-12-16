@@ -65,8 +65,9 @@ export default function SuiteCalendarPanel({
           numberOfMonths={showTwoMonths ? 2 : 1}
           disabled={{ before: today }}
           classNames={{
-            month_grid:
-              "rdp-month_grid w-[calc(var(--cell-size)*7)] border-collapse",
+            month_grid: "rdp-month_grid w-[calc(var(--cell-size)*7)] border-collapse",
+            week: "mt-1.5 sm:mt-2 flex w-full gap-1.5 sm:gap-0.5",
+            root: "rounded-xl",
           }}
           modifiers={{
             booked: bookedDateObjects,
@@ -82,13 +83,15 @@ export default function SuiteCalendarPanel({
             searchedConflict:
               "!bg-(--status-danger-bg) !text-(--status-danger-text) font-semibold line-through ring-1 ring-inset ring-(--status-danger-border) rounded-md",
             checkOutDay:
-              "ring-1 ring-dashed ring-(--accent-botanical) rounded-md",
+              // "ring-1 ring-dashed ring-(--accent-botanical) rounded-md",
+              "!bg-(--accent-tint) !text-(--text-primary) font-semibold ring-1 ring-inset ring-(--accent-hover) rounded-md",
+
           }}
-          className="p-0 [--cell-size:--spacing(9)] sm:[--cell-size:--spacing(11)] lg:[--cell-size:--spacing(12)]"
+          className="[--cell-size:--spacing(9)] sm:[--cell-size:--spacing(11)] lg:[--cell-size:--spacing(12)] border p-3 "
         />
       </div>
 
-      <div className="mt-4 border-t border-(--border-hairline) pt-4">
+      <div className="mt-4 border-(--border-hairline) pt-4">
         <CalendarLegend showSearchLegend={searchResult !== null} />
       </div>
     </div>

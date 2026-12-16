@@ -11,8 +11,7 @@ export default function AvailabilityCombinationList({
     return null;
   }
 
-  const selectedId =
-    selectedCombinationId ?? searchResult.combinations[0]?.id ?? null;
+  const selectedId = selectedCombinationId ?? searchResult.combinations[0]?.id ?? null;
 
   return (
     <div className="mt-6">
