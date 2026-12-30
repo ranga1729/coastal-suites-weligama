@@ -3,22 +3,21 @@ import { CarouselImage, GalleryCategory, GalleryPhoto } from "@/types/types";
 export const CarouselImages: CarouselImage[] = [
   {
     src: "/carousel-images/room-overview.jpg",
-    alt: "Weligama Bay coastline at golden hour",
-    title: "Where the southern swell meets quiet coastal living",
-    subtitle: "Three private suites tucked 500 meters from Weligama Beach.",
-  },
-  {
-    src: "/carousel-images/boat.jpg",
     alt: "Private suite veranda opening to tropical garden",
     title: "Sun-drenched rooms with private garden entrances",
     subtitle: "Designed as an unhurried surf and slow-travel base-camp.",
   },
   {
+    src: "/carousel-images/boat.jpg ",
+    alt: "Weligama Bay coastline at golden hour",
+    title: "Where the southern swell meets quiet coastal living",
+    subtitle: "Three private suites tucked 500 meters from Weligama Beach.",
+  },
+  {
     src: "/carousel-images/outdoor-overview.jpg",
     alt: "Illuminated glass-front suites opening onto a lush tropical garden walkway at twilight",
     title: "Warm lantern light and unhurried tropical evenings",
-    subtitle:
-      "Three independent glass-fronted suites with private garden access, set back from the bustle of town.",
+    subtitle: "Three independent glass-fronted suites with private garden access, set back from the bustle of town.",
   },
   {
     src: "/carousel-images/girl-with-surf-board.jpg",

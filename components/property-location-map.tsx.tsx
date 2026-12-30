@@ -65,8 +65,8 @@ export default function PropertyLocationMap() {
         <div className="mt-8 overflow-hidden rounded-3xl border border-(--border-hairline) bg-(--bg-surface)">
           {/* Map Viewport - Swap to <GoogleMapCanvas /> if needed (see components/google-map-canvas.tsx). */}
           <div className="relative h-72 w-full bg-(--bg-subtle) sm:h-88 md:h-104">
-            {/* <LeafletMapCanvas /> */}
-            <GoogleMapCanvas />
+            <LeafletMapCanvas />
+            {/* <GoogleMapCanvas /> */}
           </div>
 
           <div className="flex flex-col justify-between gap-5 border-t border-(--border-hairline) bg-(--bg-canvas) p-5 sm:px-6 md:flex-row md:items-center">
