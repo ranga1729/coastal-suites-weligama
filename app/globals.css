@@ -235,3 +235,15 @@
     transition-duration: 0ms !important;
   }
 }
+
+.hero-pagination.swiper-pagination-horizontal.swiper-pagination-bullets {
+  position: static;
+  width: auto;
+  bottom: auto;
+  left: auto;
+  transform: none;
+}
+
+.hero-pagination .swiper-pagination-bullet {
+  margin: 0 !important;
+}

@@ -1,3 +1,4 @@
+// components/image-carousel.tsx
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
@@ -33,6 +34,10 @@ function subscribeReducedMotion(onStoreChange: () => void) {
   return () => media.removeEventListener("change", onStoreChange);
 }
 
+// Change to "h-[calc(100svh-3.5rem)]" (matching your header height)
+// if your <Header /> sits in normal flow above the hero instead of fixed/overlay.
+const HERO_HEIGHT_CLASS = "h-svh min-h-[540px]";
+
 export default function ImageCarousel({
   images,
   autoplay = true,
@@ -47,15 +52,18 @@ export default function ImageCarousel({
 
   if (!images || images.length === 0) return null;
 
-  // Static SSR fallback for instant LCP & zero Next.js 16 prerender errors
+  // Static SSR fallback — matches exact control height to prevent layout shift on mount
   if (!mounted) {
     const first = images[0];
     return (
-      <div className="relative h-full min-h-svh w-full overflow-hidden bg-(--bg-subtle)">
+      <div
+        className={`relative ${HERO_HEIGHT_CLASS} w-full overflow-hidden bg-(--bg-subtle)`}
+      >
         <Image
           src={first.src}
           alt={first.alt}
           fill
+          priority
           sizes="100vw"
           className="object-cover"
         />
@@ -65,13 +73,14 @@ export default function ImageCarousel({
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-t from-[rgba(24,23,21,0.48)] via-[rgba(24,23,21,0.18)] to-transparent"
+          className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-t from-[rgba(24,23,21,0.52)] via-[rgba(24,23,21,0.18)] to-transparent"
           aria-hidden="true"
         />
-        <SlideOverlay image={first} />
+        <SlideOverlay image={first} isHeroHeading />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 sm:pb-7">
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 sm:px-8 sm:pb-7">
             <HeroBookingCta className="pointer-events-auto" />
+            <div className="min-h-11" aria-hidden="true" />
           </div>
         </div>
       </div>
@@ -79,8 +88,11 @@ export default function ImageCarousel({
   }
 
   return (
-    <div className="relative h-full min-h-svh w-full overflow-hidden bg-(--bg-subtle) select-none">
+    <div
+      className={`relative ${HERO_HEIGHT_CLASS} w-full overflow-hidden bg-(--bg-subtle) select-none`}
+    >
       <Swiper
+        key={prefersReducedMotion ? "reduced" : "motion"}
         modules={[
           Navigation,
           Pagination,
@@ -98,20 +110,24 @@ export default function ImageCarousel({
           limitProgress: 2,
           prev: {
             shadow: false,
-            translate: ["-24%", 0, -1],
-            scale: 0.96,
-            opacity: 0.55,
+            translate: ["-20%", 0, -1],
+            scale: 0.98,
+            opacity: 0.65,
           },
           next: {
             translate: ["100%", 0, 0],
-            scale: 1.03,
+            scale: 1.02,
           },
         }}
         keyboard={{ enabled: true }}
         loop={images.length > 1}
         autoplay={
           autoplay && !prefersReducedMotion
-            ? { delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true }
+            ? {
+                delay: 5500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }
             : false
         }
         navigation={{
@@ -126,51 +142,52 @@ export default function ImageCarousel({
         className="super-flow-swiper h-full w-full"
       >
         {images.map((image, index) => (
-          <SwiperSlide key={`${image.src}-${index}`} className="overflow-hidden">
-            <div className="relative h-full min-h-svh w-full overflow-hidden">
-              {/* Parallax image layer */}
+          <SwiperSlide
+            key={`${image.src}-${index}`}
+            className="h-full overflow-hidden"
+          >
+            <div className="relative h-full w-full overflow-hidden">
+              {/* Parallax image layer: 1.22 scale = 11% bleed per side to cover 10% parallax shift */}
               <div
                 className="absolute inset-0 h-full w-full"
-                data-swiper-parallax="22%"
-                data-swiper-parallax-scale="1.08"
+                data-swiper-parallax={prefersReducedMotion ? undefined : "10%"}
+                data-swiper-parallax-scale={
+                  prefersReducedMotion ? undefined : "1.22"
+                }
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
+                  priority={index === 0}
                   sizes="100vw"
                   className="object-cover"
                 />
               </div>
 
-              {/* DESIGN.md: subtle translucent scrim for full-bleed hero legibility */}
               <div
                 className="absolute inset-0"
                 style={{ backgroundColor: "rgba(24, 23, 21, 0.28)" }}
                 aria-hidden="true"
               />
               <div
-                className="absolute inset-x-0 bottom-0 h-80 bg-linear-to-t from-[rgba(24,23,21,0.52)] via-[rgba(24,23,21,0.18)] to-transparent sm:h-72"
+                className="absolute inset-x-0 bottom-0 h-80 bg-linear-to-t from-[rgba(24,23,21,0.58)] via-[rgba(24,23,21,0.22)] to-transparent sm:h-72"
                 aria-hidden="true"
               />
 
-              <SlideOverlay
-                image={image}
-                isActive={activeIndex === index}
-                priority={index === 0}
-              />
+              <SlideOverlay image={image} isHeroHeading={index === 0} />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
 
-      {/* Fixed booking CTA + controls (single bottom stack; no overlap on short screens) */}
+      {/* Fixed booking CTA + balanced bottom controls */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-8 sm:px-8 sm:pb-7">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-6 sm:px-8 sm:pb-7">
           <HeroBookingCta className="pointer-events-auto" />
 
-          <div className="pointer-events-none flex items-end justify-between gap-4">
-            <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCFBF7]/80">
+          <div className="pointer-events-none flex items-center justify-between gap-4 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <div className="shrink-0 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-[#FCFBF7]/85 sm:justify-self-start">
               <span className="text-(--accent-primary)">
                 {String(activeIndex + 1).padStart(2, "0")}
               </span>{" "}
@@ -178,20 +195,20 @@ export default function ImageCarousel({
               {String(images.length).padStart(2, "0")}
             </div>
 
-            <div className="hero-pagination pointer-events-auto flex min-h-11 items-center gap-2.5" />
+            <div className="hero-pagination pointer-events-auto flex min-h-11 items-center justify-center gap-2.5 sm:justify-self-center" />
 
-            <div className="pointer-events-auto hidden items-center gap-3 sm:flex">
+            <div className="pointer-events-auto hidden shrink-0 items-center gap-3 sm:flex sm:justify-self-end">
               <button
                 type="button"
                 aria-label="Previous slide"
-                className="hero-prev inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 bg-[rgba(24,23,21,0.10)] text-[#FCFBF7] backdrop-blur-sm transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.10)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+                className="hero-prev inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#FCFBF7]/35 bg-[rgba(24,23,21,0.18)] text-[#FCFBF7] backdrop-blur-sm transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.12)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
               >
                 <ArrowLeft className="size-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 aria-label="Next slide"
-                className="hero-next inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#FCFBF7]/35 bg-[rgba(24,23,21,0.10)] text-[#FCFBF7] backdrop-blur-sm transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.10)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
+                className="hero-next inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#FCFBF7]/35 bg-[rgba(24,23,21,0.18)] text-[#FCFBF7] backdrop-blur-sm transition-colors duration-200 hover:border-(--accent-primary) hover:bg-[rgba(252,251,247,0.12)] hover:text-(--accent-primary) focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--accent-primary)"
               >
                 <ArrowRight className="size-4" aria-hidden="true" />
               </button>
@@ -205,35 +222,34 @@ export default function ImageCarousel({
 
 function SlideOverlay({
   image,
-  isActive = true,
-  priority = false,
+  isHeroHeading = false,
 }: {
   image: CarouselImage;
-  isActive?: boolean;
-  priority?: boolean;
+  isHeroHeading?: boolean;
 }) {
+  const HeadingTag = isHeroHeading ? "h1" : "h2";
+
   return (
-    <div className="relative z-10 flex h-full min-h-svh w-full items-end">
-      <div className="mx-auto w-full max-w-7xl px-5 pt-24 pb-54 sm:px-8 sm:pt-28 sm:pb-48 md:pb-52 md:pt-32">
+    <div className="relative z-10 flex h-full w-full items-end">
+      <div className="mx-auto w-full max-w-7xl px-5 pb-48 pt-20 sm:px-8 sm:pb-44 sm:pt-24">
         <div className="max-w-3xl">
-          <h1
-            data-swiper-parallax="-240"
-            className="font-serif text-[clamp(2.1rem,9.2vw,5.75rem)] font-medium leading-[0.96] tracking-tight text-[#FCFBF7] text-balance sm:text-[clamp(2.75rem,7vw,5.75rem)]"
+          <HeadingTag
+            data-swiper-parallax="-180"
+            className="font-serif text-[clamp(2.1rem,min(6.5vw,9svh),5rem)] font-medium leading-[0.98] tracking-tight text-balance text-[#FCFBF7]"
           >
             {image.title}
-          </h1>
+          </HeadingTag>
 
           {image.subtitle && (
             <p
-              data-swiper-parallax="-320"
-              className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-[#FCFBF7]/84 sm:mt-6 sm:text-base md:text-lg"
+              data-swiper-parallax="-240"
+              className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-[#FCFBF7]/85 sm:mt-5 sm:text-base md:text-lg"
             >
               {image.subtitle}
             </p>
           )}
         </div>
       </div>
-      {priority ? <span className="sr-only">{isActive ? "Active slide" : ""}</span> : null}
     </div>
   );
 }
