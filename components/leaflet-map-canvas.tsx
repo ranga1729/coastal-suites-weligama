@@ -1,69 +1,70 @@
+// components/leaflet-map-canvas.tsx
 "use client";
 
-import "leaflet/dist/leaflet.css";
+import { useEffect, useRef } from "react";
 import L from "leaflet";
-import { useSyncExternalStore } from "react";
-import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
 import { PROPERTY_LOCATION } from "@/data/data";
 
-const propertyPinIcon = L.divIcon({
-  className: "",
-  iconSize: [36, 44],
-  iconAnchor: [18, 44],
-  popupAnchor: [0, -40],
-  html: `
-    <div style="position:relative;width:36px;height:44px;display:flex;align-items:center;justify-content:center;">
-      <svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 1C9.163 1 2 8.163 2 17C2 28.25 18 43 18 43C18 43 34 28.25 34 17C34 8.163 26.837 1 18 1Z" fill="#F2B84B" stroke="#181715" stroke-width="2"/>
-        <circle cx="18" cy="17" r="6" fill="#181715"/>
-      </svg>
-    </div>
-  `,
-});
-
-function subscribeCoarsePointer(onStoreChange: () => void) {
-  const media = window.matchMedia("(pointer: coarse)");
-  media.addEventListener("change", onStoreChange);
-  return () => media.removeEventListener("change", onStoreChange);
-}
-
 export default function LeafletMapCanvas() {
-  const isCoarsePointer = useSyncExternalStore(
-    subscribeCoarsePointer,
-    () => window.matchMedia("(pointer: coarse)").matches,
-    () => false,
-  );
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const position: [number, number] = [
-    PROPERTY_LOCATION.lat,
-    PROPERTY_LOCATION.lng,
-  ];
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    // Extra guard if Fast Refresh aborts before the previous cleanup runs
+    const leafletNode = container as HTMLDivElement & {
+      _leaflet_id?: number;
+    };
+    if (leafletNode._leaflet_id != null) {
+      delete leafletNode._leaflet_id;
+      container.replaceChildren();
+    }
+
+    const { lat, lng } = PROPERTY_LOCATION;
+
+    const map = L.map(container, {
+      center: [lat, lng],
+      zoom: 16,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    // Custom divIcon avoids Next.js/Turbopack breaking Leaflet's default PNG icon paths
+    const pinIcon = L.divIcon({
+      className: "coastal-suites-map-pin",
+      html: `<span style="display:block;width:20px;height:20px;border-radius:9999px;background:#3E6359;border:3px solid #FCFBF7;box-shadow:0 2px 8px rgba(24,23,21,0.3);"></span>`,
+      iconSize: [20, 20],
+      iconAnchor: [10, 10],
+      popupAnchor: [0, -10],
+    });
+
+    const popupContent = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = "Coastal Suites Weligama";
+    popupContent.appendChild(title);
+    popupContent.appendChild(document.createElement("br"));
+    popupContent.appendChild(document.createTextNode(PROPERTY_LOCATION.badge));
+
+    L.marker([lat, lng], { icon: pinIcon }).addTo(map).bindPopup(popupContent);
+
+    return () => {
+      map.remove();
+    };
+  }, []);
 
   return (
-    <MapContainer
-      center={position}
-      zoom={16}
-      scrollWheelZoom={false}
-      dragging={!isCoarsePointer}
-      className="z-0 h-full w-full touch-pan-y"
+    <div
+      ref={containerRef}
+      role="region"
       aria-label="Map showing Coastal Suites Weligama location"
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <Marker position={position} icon={propertyPinIcon}>
-        <Popup>
-          <div className="text-xs leading-snug">
-            <p className="font-semibold text-(--text-primary)">
-              {PROPERTY_LOCATION.name}
-            </p>
-            <p className="mt-0.5 text-(--text-secondary)">
-              {PROPERTY_LOCATION.address}
-            </p>
-          </div>
-        </Popup>
-      </Marker>
-    </MapContainer>
+      className="h-full w-full"
+    />
   );
 }
